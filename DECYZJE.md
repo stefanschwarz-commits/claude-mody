@@ -525,3 +525,7 @@ Stefan po „/marka grupa”: „Jest OK, tylko ten fivkę i trójkącik do rozw
 ## 2026-11-24 – kolory-firmy 0.2.7, projekt 0.4.11: marki Akademia Opiekunów i Home Care Services
 Stefan: „Zapomnieliśmy jeszcze o brandzie Akademii i HCS.” Dopisane marki AKADEMIA („AKADEMIA OPIEKUNÓW”, pomarańcz #F39200 – jedyny pomarańcz Akademii z decyzji o wyglądzie z 2026-10-29, ciemny napis na pomarańczu; tło ciepły grafit) i HCS („HOME CARE SERVICES”, #04508D z logo hcs-logo.svg; tło granatowe, bliskie MED, bo takie są logotypy). Polecenia `/marka akademia`, `/marka hcs`.
 Stefan po restarcie (2026-11-24): „Super, wszystko idealnie.” – wygląd sześciu marek i paska potwierdzony u niego. Publikacja 0.2.7 w bibliotece ATERIMA nadal czeka na jego wyraźne „publikuj”.
+
+## 2026-12-02 – wyglad 0.48.7: samo /wyglad tylko pokazuje stan
+Zgłoszenie Stefana (przez GŁÓWNE CENTRUM): „wszystkie sesje znowu porzucaja mod i przyjmua niepoprawny sposob wyswietlania”. Przyczyna: stan moda (`~/.claude/plugins/store/wyglad_claude-mody-….json`, klucz `off`) jest jeden dla całego komputera i trzech kont (foldery `plugins` kont ELMI i ATERIMA to dowiązania do Personal), a samo `/wyglad` przełączało go; wpisane w sesji GIRA wieczorem 2026-12-02 zapisało `"off": true` i ramki zniknęły wszędzie. Decyzja Stefana: „1A” = samo `/wyglad` (i każdy inny argument niż on/off) tylko pokazuje stan, jak `/wyglad stan`; przełączają wyłącznie `/wyglad on` i `/wyglad off`. `/wyglad motyw` bez on/off nadal przełącza kolory (poza zakresem 1A).
+

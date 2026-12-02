@@ -629,7 +629,9 @@ export const register: Register = on => {
     }
     // "/wyglad stan": did the app hand this session's answers to the mod to draw?
     // Some sessions (e.g. ones run in the background) are shown by the app on its own.
-    if (arg === 'stan') {
+    // Decision 1A (2026-12-02): a bare "/wyglad" (or anything but on/off) only shows the state.
+    // It used to toggle, and typing it twice to check switched the frames off in every session.
+    if (arg !== 'on' && arg !== 'off') {
       const off = (await $.store.get(OFF)) === true
       const seen = drawn.count === 0
         ? 'Aplikacja w tej sesji jeszcze ani razu nie dała modowi odpowiedzi do narysowania. Ramek tu nie będzie: tę sesję aplikacja pokazuje sama, bez modów (tak bywa w sesjach w tle).'
@@ -638,7 +640,7 @@ export const register: Register = on => {
       const colours = themeOff ? 'Kolory aplikacji wyłączone (/wyglad motyw on).' : `Kolory aplikacji: konto ${motyw.account ?? 'nieznane'}, ${motyw.note}.`
       return { text: `Wygląd odpowiedzi ${off ? 'wyłączony (/wyglad on włącza)' : 'włączony'}. ${seen} ${colours}` }
     }
-    const isOff = arg === 'off' ? true : arg === 'on' ? false : (await $.store.get(OFF)) !== true
+    const isOff = arg === 'off'
     await $.store.set(OFF, isOff)
     await $.ui.invalidate('ui.render')
 

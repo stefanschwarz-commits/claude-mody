@@ -77,3 +77,18 @@ test('ATERIMA z modem kolory-firmy z biblioteki firmy: wyglad nie ustawia własn
   expect(JSON.stringify(out)).toContain('kolory-firmy')
   expect(sets.length).toBe(0)
 })
+
+test('samo /wyglad tylko pokazuje stan, nawet wpisane dwa razy; przełączają on i off (decyzja 1A)', async ($, on) => {
+  answers(on, undefined, [], [])
+  for (const _ of [1, 2]) {
+    const out = await $.command.run({ command: 'wyglad', args: '' } as never)
+    expect(JSON.stringify(out)).toContain('Wygląd odpowiedzi włączony')
+  }
+  const off = await $.command.run({ command: 'wyglad', args: 'off' } as never)
+  expect(JSON.stringify(off)).toContain('/wyglad on')
+  const still = await $.command.run({ command: 'wyglad', args: ' ' } as never)
+  expect(JSON.stringify(still)).toContain('wyłączony (/wyglad on włącza)')
+  await $.command.run({ command: 'wyglad', args: 'on' } as never)
+  const back = await $.command.run({ command: 'wyglad', args: '' } as never)
+  expect(JSON.stringify(back)).toContain('Wygląd odpowiedzi włączony')
+})
