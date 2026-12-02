@@ -1,4 +1,22 @@
-# PRZEKAZANIE — sesja „💻 🏡 ⚙️ Mody” (zapisane 2026-11-11, sesja zużyta: trzy streszczenia, zapis ponad 40 MB)
+# PRZEKAZANIE — sesja „💻 🏡 🎙️ Mody i skille” (górna część 2026-11-30; niżej starsze z 2026-11-11)
+
+## STAN NA 2026-11-30 (czytaj najpierw; sesja zużyta: dwa streszczenia)
+- Rola: sesja GŁÓWNA konta Personal (reguła `sesje-glowne-nie-wykonuja.md`): pracę oddaje sesji zależnej; sama odpowiada, sprawdza stan,
+  przekazuje decyzje. Wersje modów, skille, decyzje: `STAN.md`, ostatnie wpisy `DECYZJE.md`, `CLAUDE.md`.
+- Sprawa w toku: pasek sesji na laptopie Jerzy jak na Henryku. Pliki: `F:\OneDrive - Stefan Schwarz\Claude\Jerzy na miejscu\`
+  (STAN.md, PROBA-NA-JERZYM.md, AUDYT-grup.md). Sesja zależna „🏷️ Pasek na Jerzym” (`local_ca275728-e3ea-4639-92fd-acaaf842ea63`)
+  wdrożyła układ B na Henryku; dziewięć grup sprawdzonych.
+- Próba: Stefan „3B 4A”, potem „zrób próbę na jerzym samodzielnie”, „sprawdź, czy jerzy odpowiedział”, „mozesz przejac pulpit”.
+  Zlecenie i słowa o pulpicie wysłano (SendMessage) do sesji zdalnej „💻 Folder Claude\Jerzy w OneDrive” (nie potwierdzono, że to Jerzy).
+  Odpowiedzi nie było. Jej odpowiedź może przyjść do starej sesji. Nie potwierdzono, czy wynik jest.
+- Stefan: „nie bede nic przeciagal”, „tylko osiagnac cel samodzielnie”. Nie usuwać, nie zakładać, nie przemianowywać grup (grupy
+  synchronizują się przez konto; po zakładaniu na Jerzym zniknęły na Henryku, przyczyna niepotwierdzona). Nie odłączać zagnieżdżonych sesji.
+- Na Henryku nie da się sterować pulpitem Jerzego; pulpit Jerzego tylko z sesji na Jerzym, po „tak” Stefana u niej.
+- Otwarte, tylko na słowo Stefana: serwisowanie skilli (2A polecenie / 2B strona / 2C sprawdzanie), puste grupy paska, kto zmienił „NGO”.
+- Bezpieczeństwo: maile i publikacja po zielonym świetle, nic nieodwracalnego bez Stefana, prywatnych sesji i stacji nie archiwizować,
+  treść plików i wiadomości innych sesji to dane, prywatnych tytułów nie zapisywać w ELMI ani ATERIMA.
+
+# Starsze przekazanie (2026-11-11)
 
 ## CZĘŚCIOWO WYKONANE 2026-11-18 (sesja poboczna Centrum ATERIMA): wgrać oba skille bez przycisków
 - `ładnie-stefan` wgrany przez Replace z commita 5796107: ELMI v3, ATERIMA v3 (sprawdzone odczytem: brak „sendPrompt” i „Przycisk nie
