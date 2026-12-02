@@ -24,8 +24,8 @@ test('każde konto: Desktop maluje motyw w trybie jasnym i ciemnym', () => {
   }
 })
 
-function answers(on: On, org: string | undefined, sets: unknown[], clears: number[]): void {
-  mock.store(on)
+function answers(on: On, org: string | undefined, sets: unknown[], clears: number[], ownStore = false): void {
+  if (!ownStore) mock.store(on)
   on('env.get', ($, e) => ({ value: e.name === 'CLAUDE_CODE_ORGANIZATION_UUID' ? org : undefined }) as never)
   on('theme.set', ($, e) => {
     sets.push(e)
@@ -78,17 +78,20 @@ test('ATERIMA z modem kolory-firmy z biblioteki firmy: wyglad nie ustawia własn
   expect(sets.length).toBe(0)
 })
 
-test('samo /wyglad tylko pokazuje stan, nawet wpisane dwa razy; przełączają on i off (decyzja 1A)', async ($, on) => {
-  answers(on, undefined, [], [])
-  for (const _ of [1, 2]) {
-    const out = await $.command.run({ command: 'wyglad', args: '' } as never)
-    expect(JSON.stringify(out)).toContain('Wygląd odpowiedzi włączony')
+test('/wyglad nie ma wyłącznika: samo, on i off tylko pokazują stan, a stary znacznik „off” znika', async ($, on) => {
+  answers(on, undefined, [], [], true)
+  const kept: Record<string, unknown> = { off: true }
+  on('store.get', ($, e) => ({ value: kept[e.key] }) as never)
+  on('store.set', ($, e) => {
+    kept[e.key] = e.value
+    return { value: undefined } as never
+  })
+  for (const args of ['', '', 'off', 'on', 'stan']) {
+    const out = await $.command.run({ command: 'wyglad', args } as never)
+    expect(JSON.stringify(out)).toContain('Wygląd odpowiedzi włączony zawsze')
+    expect(JSON.stringify(out)).not.toContain('/wyglad on')
   }
+  expect(kept.off).toBe(false)
   const off = await $.command.run({ command: 'wyglad', args: 'off' } as never)
-  expect(JSON.stringify(off)).toContain('/wyglad on')
-  const still = await $.command.run({ command: 'wyglad', args: ' ' } as never)
-  expect(JSON.stringify(still)).toContain('wyłączony (/wyglad on włącza)')
-  await $.command.run({ command: 'wyglad', args: 'on' } as never)
-  const back = await $.command.run({ command: 'wyglad', args: '' } as never)
-  expect(JSON.stringify(back)).toContain('Wygląd odpowiedzi włączony')
+  expect(JSON.stringify(off)).toContain('nie da się wyłączyć')
 })

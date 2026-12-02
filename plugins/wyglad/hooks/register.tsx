@@ -70,6 +70,7 @@ function marked(els: unknown, text: string, mark: string | undefined, isDim: boo
   )
 }
 
+// Old frames on/off flag (shared by all sessions and accounts); ignored since 2026-12-02, only cleared.
 const OFF = 'off'
 // The app's colours by Claude account (decision "A: według konta", 2026-11-21); /wyglad motyw off|on.
 const THEME_OFF = 'motyw-off'
@@ -485,7 +486,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     await $.command.register({
       name: 'wyglad',
-      description: 'Wygląd odpowiedzi: /wyglad on, /wyglad off, /wyglad stan, /wyglad motyw on|off (kolory aplikacji według konta)',
+      description: 'Wygląd odpowiedzi jest włączony zawsze: /wyglad pokazuje stan, /wyglad motyw on|off (kolory aplikacji według konta)',
     })
     // The account's colours; on a reload too, and never a clear here (it would wipe any theme).
     if ((await $.store.get(THEME_OFF)) !== true) await setTheme($)
@@ -627,24 +628,19 @@ export const register: Register = on => {
       await setTheme($)
       return { text: `Kolory aplikacji według konta ${motyw.account ?? ''}: ${motyw.note}. Wyłączysz: /wyglad motyw off` }
     }
-    // "/wyglad stan": did the app hand this session's answers to the mod to draw?
-    // Some sessions (e.g. ones run in the background) are shown by the app on its own.
-    // Decision 1A (2026-12-02): a bare "/wyglad" (or anything but on/off) only shows the state.
-    // It used to toggle, and typing it twice to check switched the frames off in every session.
-    if (arg !== 'on' && arg !== 'off') {
-      const off = (await $.store.get(OFF)) === true
-      const seen = drawn.count === 0
-        ? 'Aplikacja w tej sesji jeszcze ani razu nie dała modowi odpowiedzi do narysowania. Ramek tu nie będzie: tę sesję aplikacja pokazuje sama, bez modów (tak bywa w sesjach w tle).'
-        : `Mod narysował w tej sesji ${count(drawn.count, 'odpowiedź', 'odpowiedzi', 'odpowiedzi')} (ekran: ${drawn.surfaces.join(', ')}).`
-      const themeOff = (await $.store.get(THEME_OFF)) === true
-      const colours = themeOff ? 'Kolory aplikacji wyłączone (/wyglad motyw on).' : `Kolory aplikacji: konto ${motyw.account ?? 'nieznane'}, ${motyw.note}.`
-      return { text: `Wygląd odpowiedzi ${off ? 'wyłączony (/wyglad on włącza)' : 'włączony'}. ${seen} ${colours}` }
-    }
-    const isOff = arg === 'off'
-    await $.store.set(OFF, isOff)
-    await $.ui.invalidate('ui.render')
-
-    return { text: isOff ? 'Wygląd odpowiedzi: zwykły. Włączysz: /wyglad on' : 'Wygląd odpowiedzi: kolorowy. Wyłączysz: /wyglad off' }
+    // Decision (2026-12-02, replaces 1A): "ja nie chce miec wybotu tylko chce miec to wlaczone wszedzie i zawsze".
+    // The frames have no switch any more: every "/wyglad" (stan, on, off, nothing) only shows the state.
+    // The old shared "off" flag is ignored everywhere and cleared here, so nothing can switch the frames off.
+    // "/wyglad stan" also says whether the app handed this session's answers to the mod to draw:
+    // some sessions (e.g. ones run in the background) are shown by the app on its own.
+    if ((await $.store.get(OFF)) !== undefined) await $.store.set(OFF, false)
+    const seen = drawn.count === 0
+      ? 'Aplikacja w tej sesji jeszcze ani razu nie dała modowi odpowiedzi do narysowania. Ramek tu nie będzie: tę sesję aplikacja pokazuje sama, bez modów (tak bywa w sesjach w tle).'
+      : `Mod narysował w tej sesji ${count(drawn.count, 'odpowiedź', 'odpowiedzi', 'odpowiedzi')} (ekran: ${drawn.surfaces.join(', ')}).`
+    const themeOff = (await $.store.get(THEME_OFF)) === true
+    const colours = themeOff ? 'Kolory aplikacji wyłączone (/wyglad motyw on).' : `Kolory aplikacji: konto ${motyw.account ?? 'nieznane'}, ${motyw.note}.`
+    const asked = arg === 'off' || arg === 'on' ? ' Wyglądu nie da się wyłączyć: jest włączony zawsze, we wszystkich sesjach.' : ''
+    return { text: `Wygląd odpowiedzi włączony zawsze.${asked} ${seen} ${colours}` }
   })
 
   // Remember the last answer for the band above the prompt.
@@ -677,12 +673,12 @@ export const register: Register = on => {
         ].slice(-100))
       }
       const needs = summary ? needsOf(summary.todos, summary.questions) : ''
-      if (needs && (await $.store.get(OFF)) !== true) $.ui.toast(`Gotowe. Potrzebuję od Ciebie: ${needs}`, { timeoutMs: 8000 })
+      if (needs) $.ui.toast(`Gotowe. Potrzebuję od Ciebie: ${needs}`, { timeoutMs: 8000 })
       // The status line keeps the count in view without scrolling.
       $.ui.status(needs ? `czeka: ${needs}` : undefined)
       // A question stops the work until Stefan answers, so it is the one thing
       // that leaves the window: a system notification, not just a toast.
-      if (summary && summary.questions > 0 && (await $.store.get(OFF)) !== true) {
+      if (summary && summary.questions > 0) {
         const where = await placeOf($)
         await notify($, `Claude czeka na Twoją odpowiedź${where ? ` · ${where}` : ''}`, `${summary.headline} Czeka: ${count(summary.questions, 'pytanie', 'pytania', 'pytań')}.`)
       }
@@ -719,7 +715,7 @@ export const register: Register = on => {
   on('prompt.autocomplete', { token: /^\d/ }, async ($, e, next) => {
     const below = await next(e)
     const answer = await read($, last)
-    if (!answer || (await $.store.get(OFF)) === true) return below
+    if (!answer) return below
     const mine = (await read($, sprawy)).filter(one => one.id.startsWith(`${answer.key}:`))
     const tasks = mine.filter(one => one.kind === 'todo')
     const letters = mine.flatMap(one => one.letters)
@@ -732,7 +728,6 @@ export const register: Register = on => {
 
   // The working row speaks Polish: "Myślę", "Pracuję", "Piszę odpowiedź".
   on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
-    if ((await $.store.get(OFF)) === true) return next(e)
     const word = DOING[e.props.mode]
     return word ? next({ ...e, props: { ...e.props, word } }) : next(e)
   })
@@ -744,7 +739,7 @@ export const register: Register = on => {
   // Work steps: a run of calls is one faint line, a single call too. Errors and
   // running calls keep the engine's own drawing, so nothing that matters hides.
   on('ui.render', { component: 'ToolGroup' }, async ($, e, next) => {
-    if (e.props.isExpanded || (await $.store.get(OFF)) === true) return next(e)
+    if (e.props.isExpanded) return next(e)
     const els = $.ui.resolve(e)
     const { Box, Text } = els
     const ink = inkOf(await tintOf($, e.surface))
@@ -760,7 +755,7 @@ export const register: Register = on => {
 
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
     const { tool, isRunning, isErrored, isInterrupted } = e.props
-    if (isRunning || isErrored || isInterrupted || (await $.store.get(OFF)) === true) return next(e)
+    if (isRunning || isErrored || isInterrupted) return next(e)
     const els = $.ui.resolve(e)
     const { Box, Text } = els
     const ink = inkOf(await tintOf($, e.surface))
@@ -776,7 +771,7 @@ export const register: Register = on => {
     const { text, isSummary } = e.props
     drawn.count += 1
     if (!drawn.surfaces.includes(e.surface)) drawn.surfaces.push(e.surface)
-    if (isSummary || (await $.store.get(OFF)) === true) return next(e)
+    if (isSummary) return next(e)
 
     const els = $.ui.resolve(e)
     const { Box, Text, Markdown, Button } = els

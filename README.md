@@ -92,7 +92,7 @@ Odpowiedzi Claude'a w Claude Code, rysowane według sekcji odpowiedzi (linia ▶
 claude plugin install wyglad@claude-mody
 ```
 
-- `/wyglad off` – zwykły wygląd, `/wyglad on` – kolorowy
+- Wygląd jest włączony zawsze, bez wyłącznika; `/wyglad` (także `/wyglad stan`) tylko pokazuje stan
 - `/sprawy` – panel „Moje sprawy”
 
 ## komputer

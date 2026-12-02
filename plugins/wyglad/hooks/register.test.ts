@@ -47,8 +47,8 @@ const REPLY = [
 
 const message = (text: string) => ({ text, isFirstOfReply: true }) as never
 
-function setup(on: On) {
-  mock.store(on)
+function setup(on: On, ownStore = false) {
+  if (!ownStore) mock.store(on)
   const filled: string[] = []
   on('prompt.fill', ($, e) => {
     filled.push(e.text)
@@ -106,14 +106,19 @@ test('/wyglad stan mówi, czy aplikacja dała modowi coś do narysowania', async
   expect(after.text).not.toContain('ani razu')
 })
 
-test('/wyglad off przywraca zwykły wygląd', async ($, on) => {
-  setup(on)
-  on('ui.render', () => ({ type: 'Text', props: {}, children: ['zwykły'] }) as never)
-  on('ui.invalidate', () => ({ value: undefined }) as never)
+test('stary znacznik „off” w pamięci moda nie wyłącza ramek, /wyglad off też nie', async ($, on) => {
+  setup(on, true)
+  const kept: Record<string, unknown> = { off: true }
+  on('store.get', ($, e) => ({ value: kept[e.key] }) as never)
+  on('store.set', ($, e) => {
+    kept[e.key] = e.value
+    return { value: undefined } as never
+  })
   const out = await $.command.run({ command: 'wyglad', args: 'off' } as never)
-  expect(out.text).toContain('zwykły')
+  expect(out.text).toContain('włączony zawsze')
+  kept.off = true
   const ui = await $.ui.mount({ plugin: 'wyglad', surface: 'terminal', component: 'AssistantMessage', props: message(REPLY) })
-  expect(await ui.find({ type: 'Text', text: /^▶ / })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /^(Nowa )?[Oo]dpowiedź/ })).toBeDefined()
 })
 
 test('pytanie z tabelą opcji: tabela i przyciski z jej wierszy', async ($, on) => {

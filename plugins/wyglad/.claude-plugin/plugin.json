@@ -1,7 +1,7 @@
 {
   "name": "wyglad",
-  "version": "0.48.7",
-  "description": "Czytelniejsze odpowiedzi: najpierw to, czego Claude potrzebuje od Ciebie, reszta zwinięta; pasek nad polem wpisywania z przyciskiem do początku odpowiedzi. /wyglad pokazuje stan, /wyglad on|off przełącza; kolory aplikacji według konta Claude: /wyglad motyw on|off.",
+  "version": "0.49.0",
+  "description": "Czytelniejsze odpowiedzi: najpierw to, czego Claude potrzebuje od Ciebie, reszta zwinięta; pasek nad polem wpisywania z przyciskiem do początku odpowiedzi. Wygląd włączony zawsze, /wyglad pokazuje stan; kolory aplikacji według konta Claude: /wyglad motyw on|off.",
   "author": {
     "name": "Stefan Schwarz"
   },
