@@ -110,6 +110,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     gdy jest dostępne. Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Przy tabeli niczego nie chowasz ani nie przygaszasz.
 13. Decyzja z szarymi guzikami (decyzja Stefana 34B z 2026-12-07, po zrzucie: „dokładnie takie guziki chcę mieć”; żółte z 2026-11-17
     były „zbyt jaskrawe”): pod tabelą opcji spokojne guziki, jak w punkcie 17. Guzik zawsze ma zapasową linię „Napisz 25A albo 25B”.
+    Każda odpowiedź w Cowork idzie w obrazie z blokami (punkt 17), także krótka; nigdy zwykłym tekstem, gdy narzędzie do
+    wizualizacji jest dostępne (Stefan 2026-12-07: „Czemu nawet ty zgubiłeś wygląd?”).
 14. Brak uprawnień: osobna sekcja `**Brak uprawnień**`: co zablokowano, a pod nią zadanie z kliknięciami, którymi Stefan to zmieni.
 15. Nigdy nie pogrubiaj początków słów.
 16. Bez kolorowych kulek (🔵 🟤 🔴 🟢 🟠 ⚪) w nagłówkach sekcji i nigdzie indziej (Stefan 2026-11-14: „nie podobają mi się
