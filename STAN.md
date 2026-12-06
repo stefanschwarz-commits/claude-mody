@@ -7,7 +7,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 
 | Zmiana | Stan | Uwagi |
 |---|---|---|
-| Karta „Szkic WhatsApp” w modzie wyglad (blok `whatsapp`, białe tło, bez pól maila, przycisk „Kopiuj treść”) | Czeka na wybór Stefana (1A zostaje / 1B biała karta z zielonym dymkiem / 1C biała karta z zielonym paskiem); obraz z propozycjami pokazany 2026-12-06 | Po wyborze przygotować od razu, wydać w najbliższym tygodniowym wydaniu; od razu tylko, gdy Stefan przy wyborze tak powie. Potem wiadomość do sesji „Instrukcje dla Claude” o nowym bloku |
+| Karta „Szkic WhatsApp” w modzie wyglad | Przekazana 2026-12-06 sesji „📱 Wiadomości WhatsApp” (rozszerzy na wszystkie komunikatory i zasady treści); w repozytorium nic nie zaczęte | Prowadzi tamta sesja | — |
 | Reguła `wyglad-uklad-odpowiedzi.md` jako krótkie odesłanie do skilla ładnie-stefan (zmiana `do-reguly.py`) | Propozycja, czeka na brzmienie od „Instrukcji dla Claude” i „tak” Stefana | Ryzyko: reguła jest jedynym źródłem tekstu układu dla sesji, w których skill się nie wczyta (wpis 0.24.0) – skrót nie może usunąć części A |
 
 
