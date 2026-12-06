@@ -553,3 +553,7 @@ Testy: wyglad 93, projekt 15, kolory-firmy 7, wszystkie przechodzą. Publikacja 
 - `kolory-firmy` 0.2.8: PublishPlugin odmawia modu instalowanego domyślnie („only from claude.ai”), ale wywołanie z `replace` wgrało 0.2.8 na półkę; opublikowane przyciskiem „Publish to org” na stronie modu w „Your plugins”. Dostęp bez zmian: Added by default. Wgrywanie zipa przez „Upload new version” w panelu odrzuca plik – nie tą drogą.
 - Umiejętność organizacji „Ładnie” (w ELMI to plugin z jedną umiejętnością): v2 = `skills/uklad-odpowiedzi-zespol/SKILL.md` z f00e21e, wgrane przez Stefana („Upload new version”, plik .md); treść sprawdzona w panelu (część „Który układ” jest).
 - Nie publikowano `dzwiek`, `komputer`, `straznik`; instrukcja organizacji ELMI bez zmian.
+
+## 2026-12-06 – wygląd modów zamrożony, wydania raz w tygodniu (plan z przeglądu dwóch tygodni, punkt 7, Stefan: „2A”)
+Zmian wyglądu (mody wyglad i kolory-firmy oraz pasek z marką w modzie projekt) nie wydaje się na bieżąco. Zbiera się je w STAN.md w sekcji „Do wydania (tygodniowo)” i wydaje razem raz w tygodniu. Powód: kolory firm przeszły siedem wersji, a pasek z marką jedenaście w dwa dni. Wyjątek: naprawa, gdy wygląd przestaje działać, idzie od razu. Pierwsza pozycja: karta „Szkic WhatsApp” – po wyborze Stefana przygotowana od razu, wydana w najbliższym tygodniowym wydaniu, chyba że Stefan przy wyborze powie, że chce ją od razu.
+
