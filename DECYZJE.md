@@ -547,3 +547,9 @@ Testy: wyglad 93, projekt 15, kolory-firmy 7, wszystkie przechodzą. Publikacja 
 - „4A”: skill zespołu „ładnie” – ATERIMA v3 opublikowana w organizacji (skill_012dy7Q8roNWVt6N6JwJrKoQ, treść = commit f00e21e, sprawdzona porównaniem). Nieopublikowana v2 z 17.11 miała zdanie „Jeśli rozmawiasz ze Stefanem… wczytaj ładnie-stefan” (10A) – nie przeniesione, bo Stefan ma firmowe „ładnie” wyłączone (7A). ELMI: przez kolejkę.
 - „5A”: u Stefana ustępuje kopia z biblioteki (tak działa `kopia.ts`).
 - Pytanie 2 (mody `wyglad`, `projekt`, `kolory-firmy` 0.2.8 w bibliotece ATERIMA) – bez odpowiedzi.
+
+## 2026-12-06 – ELMI: widok dla pracowników wdrożony (kolejka „widok-modow-dla-zespolu-elmi”, decyzja Stefana „1A” w sesji „🧩 Mody zespołu ELMI”)
+- `wyglad` 0.50.0 i `projekt` 0.5.0 opublikowane w bibliotece ELMI (PublishPlugin) i ustawione „Added by default” dla członków organizacji (po „1A” Stefana; automat uprawnień wcześniej zatrzymał zmianę). Odnośniki: wyglad https://claude.ai/customize/plugins/plugin_01YVAMDA8u4Pi3VDSosu7h92, projekt https://claude.ai/customize/plugins/plugin_015vwX3cxSmtZPzKGiUWjpg8.
+- `kolory-firmy` 0.2.8: PublishPlugin odmawia modu instalowanego domyślnie („only from claude.ai”), ale wywołanie z `replace` wgrało 0.2.8 na półkę; opublikowane przyciskiem „Publish to org” na stronie modu w „Your plugins”. Dostęp bez zmian: Added by default. Wgrywanie zipa przez „Upload new version” w panelu odrzuca plik – nie tą drogą.
+- Umiejętność organizacji „Ładnie” (w ELMI to plugin z jedną umiejętnością): v2 = `skills/uklad-odpowiedzi-zespol/SKILL.md` z f00e21e, wgrane przez Stefana („Upload new version”, plik .md); treść sprawdzona w panelu (część „Który układ” jest).
+- Nie publikowano `dzwiek`, `komputer`, `straznik`; instrukcja organizacji ELMI bez zmian.
