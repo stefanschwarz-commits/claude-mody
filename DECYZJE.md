@@ -574,3 +574,6 @@ Wyjątek od zamrożenia wyglądu na wyraźne słowo Stefana: karta „Szkic wiad
 
 ## 2026-12-06 – projekt 0.6.0 wydany od razu: plakietka „długa” / „wymień” (Stefan: „Wydaj to od razu”)
 Wyjątek od tygodniowego zamrożenia na słowo Stefana. Łatkę `do-wydania/projekt-0.6.0-dluga-sesja.patch` nałożono na kod moda i usunięto; testy 17/17. Kartę „Szkic wiadomości” (wyglad 0.52.0) wydała w tym samym czasie sesja „📱 Wiadomości WhatsApp”. Hak `blokada-poczta-asystentow.py` bez zmian: zmiana przyjmująca nowe bloki wiadomości czeka na „tak” Stefana; do tego czasu szkice do wysłania idą w bloku ```mail.
+
+## 2026-12-07 skill ładnie-stefan, część B: szare guziki wracają (34B)
+Stefan w Cowork: „Gdzie są moje guziki?”, „Ja mówię o guzikach w coworku”, po obrazie z szarymi guzikami: „dokładnie takie guziki chcę mieć”. Guziki pod tabelą opcji wracają, ale spokojne: tło `--surface-2`, cienka ramka, zwykły tekst, polecany z ★; zapasowa linia „Guzik nie działa? Napisz 25A albo 25B.”. Żółte z 30C zostają wycofane.

@@ -108,8 +108,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     Stefana, mówi ostatnie zdanie odpowiedzi.
 12. Pokazuj zamiast opisywać: schemat, porównanie albo wygląd rysuj jako obraz w odpowiedzi (narzędzie do wizualizacji w czacie),
     gdy jest dostępne. Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Przy tabeli niczego nie chowasz ani nie przygaszasz.
-13. Decyzja bez przycisków (Stefan 2026-11-17: żółte guziki „zbyt jaskrawe”, „chciałem zrezygnować”, „często zgłaszają błąd”):
-    w obrazie nie rysujesz żadnych przycisków. Pytanie ma tabelę opcji, a Stefan odpisuje w czacie „25A”.
+13. Decyzja z szarymi guzikami (decyzja Stefana 34B z 2026-12-07, po zrzucie: „dokładnie takie guziki chcę mieć”; żółte z 2026-11-17
+    były „zbyt jaskrawe”): pod tabelą opcji spokojne guziki, jak w punkcie 17. Guzik zawsze ma zapasową linię „Napisz 25A albo 25B”.
 14. Brak uprawnień: osobna sekcja `**Brak uprawnień**`: co zablokowano, a pod nią zadanie z kliknięciami, którymi Stefan to zmieni.
 15. Nigdy nie pogrubiaj początków słów.
 16. Bez kolorowych kulek (🔵 🟤 🔴 🟢 🟠 ⚪) w nagłówkach sekcji i nigdzie indziej (Stefan 2026-11-14: „nie podobają mi się
@@ -130,8 +130,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
       ważne: …” 14px szare; potem tabela opcji z kolumnami Opcja | Co się stanie | Plus | Minus (Stefan 2026-11-16: „żeby plusy
       i minusy były tak ładnie i estetycznie rozdzielone”): `table-layout:fixed`, szerokości 14% / 36% / 25% / 25%, 14px,
       cienkie linie między wierszami, polecana opcja „25A ★”, Plus i Minus w `--text-secondary`; pod tabelą „➜ Polecam 25A,
-      bo …”; pod nią mała linia „Odpisz 25A albo 25B.”; bez przycisków (Stefan 2026-11-17: guziki „zbyt jaskrawe”
-      i „często zgłaszają błąd”);
+      bo …”; pod nią guziki w jednym rzędzie równej szerokości (siatka, wysokość 40px), szare i spokojne: tło `--surface-2`,
+      ramka `0.5px solid var(--border-strong)`, tekst `--text-primary`, polecany pierwszy z ★, bez koloru i bez grubszej ramki
+      (decyzja 34B z 2026-12-07; żółte „zbyt jaskrawe”); pod nimi mała linia „Guzik nie działa? Napisz 25A albo 25B.”; guzik
+      wywołuje `sendPrompt` w `try`, a gdy się nie uda, zmienia tę linię na „Tu guzik nie może wysłać. Napisz 25A.”;
     - Czeka na Ciebie · zadanie: tło `--bg-accent`, etykieta `ti-hand-finger`; „Zadanie 1: …” 16px pogrubione; jedno zdanie
       po co, 14px szare; kroki „K1A …” 15px, „K1A” pogrubione, treść w `--text-primary`; kolejne zadanie w tym samym bloku
       po odstępie;
