@@ -105,6 +105,23 @@ const sprawy = atom({ plugin: 'wyglad', key: 'sprawy' } as const, [] as Sprawa[]
 const finalText = atom({ plugin: 'wyglad', key: 'finalText' } as const, null as string | null)
 const PANE = 'sprawy'
 
+// Whether the engine draws a scrolling pane (Box overflowY="scroll", from Claude Code 2.1.337).
+// Unknown or older: false, so the pane is never refused as a whole.
+export function scrollsFrom(version: string | undefined): boolean {
+  const m = /^(\d+)\.(\d+)\.(\d+)/.exec(version ?? '')
+  if (!m) return false
+  const [a, b, c] = m.slice(1).map(Number)
+  return a > 2 || (a === 2 && (b > 1 || (b === 1 && c >= 337)))
+}
+async function canScroll($: { session: { version: () => Promise<{ version: string; base?: string }> } }): Promise<boolean> {
+  try {
+    const v = await $.session.version()
+    return scrollsFrom(v.base ?? v.version)
+  } catch {
+    return false
+  }
+}
+
 // A long explanation shows this many lines until opened.
 const SHORT = 12
 // …and folds at all only above this many lines.
@@ -594,8 +611,13 @@ export const register: Register = on => {
     const tick = (id: string) => () => void update($, doneTasks, l => (l.includes(id) ? l.filter(x => x !== id) : [...l, id]))
     const jump = (target: string) => () => void $.ui.scroll({ to: { key: target }, block: 'start' }).catch(() => undefined)
     const answerOf = (id: string) => id.split(':')[0]
+    // Decision (2026-12-06, Stefan: "Od razu"): a long list scrolls instead of being cut off.
+    // overflowY="scroll" exists from Claude Code 2.1.337; an older engine refuses the prop and would
+    // skip the whole pane, so there the list is drawn as before. The engine passes it to the terminal
+    // alone: the desktop app, VS Code and the phone drop it and scroll the pane by themselves.
+    const scrolls = await canScroll($)
 
-    return (
+    const list_ = (
       <Box flexDirection="column" gap={1}>
         <Text bold>{`Do zrobienia (${open.length})`}</Text>
         {open.length === 0 ? <Text dimColor>Nic nie czeka na Ciebie.</Text> : null}
@@ -623,6 +645,7 @@ export const register: Register = on => {
         ))}
       </Box>
     )
+    return scrolls ? <Box flexDirection="column" flexGrow={1} overflowY="scroll">{list_}</Box> : list_
   })
 
   on('command.run', { command: 'wyglad' }, async ($, e, next) => {
