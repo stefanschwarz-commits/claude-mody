@@ -8,19 +8,18 @@ Mody działają tylko w aplikacji Claude na komputerze, w części do pracy z ko
 - **dzwiek** – dźwięk, gdy Claude skończy albo o coś pyta (opcjonalnie).
 - Nie dla pracowników: **komputer** i **straznik** (blokady i narzędzia ustawione pod Stefana).
 
-## Instalacja (raz, w terminalu: PowerShell na Windows)
+## Instalacja
+Od wdrożenia (decyzja Stefana „1A”, 2026-12) mody **wyglad**, **projekt** i **kolory-firmy** są w bibliotece modów organizacji ELMI i ATERIMA jako „instalowane domyślnie”: pracownik nic nie instaluje, wystarczy, że raz zamknie i otworzy aplikację Claude. Kopia z biblioteki ustępuje kopii z tego repozytorium, gdy ktoś ma obie (komputer Stefana).
+
+Ręcznie (tylko dzwiek albo poza biblioteką), w terminalu:
 
 ```
 claude plugin marketplace add stefanschwarz-commits/claude-mody
-claude plugin install wyglad@claude-mody
-claude plugin install projekt@claude-mody
 claude plugin install dzwiek@claude-mody
 ```
 
-Potem zamknij i otwórz aplikację Claude. Aktualizacja: `claude plugin marketplace update claude-mody`, potem `claude plugin update <nazwa>@claude-mody`.
-
 ## Układ odpowiedzi
-Ramki rysują się tylko wtedy, gdy Claude zna układ odpowiedzi (linia ▶, sekcje „Zrobione”, „Zadania dla Ciebie”, „Pytania do Ciebie”). Dla pracowników układ ma trafić do instrukcji organizacji ELMI i ATERIMA w wersji bez spraw osobistych Stefana. Zmiana instrukcji organizacji tylko po jego „tak” do konkretnego tekstu (reguła „dobre praktyki do instrukcji firmowych”).
+Ramki rysują się tylko wtedy, gdy Claude pisze w układzie odpowiedzi (linia ▶, sekcje „Zrobione”, „Zadania dla Ciebie”, „Pytania do Ciebie”). Układ daje umiejętność organizacji „ładnie” (`skills/uklad-odpowiedzi-zespol`); instrukcja organizacji odsyła do niej jednym zdaniem, bo pole ma limit 3000 znaków. Gdy Claude ma narzędzie `odhacz` (mod wyglad), pisze tekstem, a mod rysuje ramki. Zmiana instrukcji organizacji tylko po „tak” Stefana do konkretnego tekstu.
 
 ## Organizacje na pasku
 Pasek rozpoznaje organizację po jej numerze: ELMI niebieski, ATERIMA czerwony, konto prywatne zielone.

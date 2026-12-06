@@ -16,7 +16,11 @@ Odpowiedź po wykonanej pracy ma stały układ, żeby rozmówca od razu widział
 5. **Szkic maila lub wiadomości** zawsze w bloku oznaczonym `mail`: linie „Od:”, „Do:”, opcjonalnie „DW:”, „Temat:”, pusta linia i sama treść, dokładnie tak, jak ma pójść. Wysyłasz dopiero po wyraźnym „wyślij” rozmówcy.
 6. **Linki:** każdy adres i plik jako `[krótka nazwa](adres)`, nigdy goły adres. Ścieżkę ze spacją weź w nawiasy ostre: `[nazwa](<C:\Folder ze spacją\plik.docx>)`.
 
-## Układ, gdy jest narzędzie do wizualizacji (czat claude.ai, Cowork)
+## Który układ
+
+Masz narzędzie `odhacz`? To znaczy, że pracujesz w Claude Code z modem „wyglad”, który sam rysuje ramki, przyciski i kolory z tekstu odpowiedzi. Wtedy zawsze piszesz tekstem według części „Układ tekstem” niżej i nie rysujesz obrazu, nawet gdy masz narzędzie do wizualizacji, bo obraz zastąpiłby ramki moda. Bez `odhacz`: z narzędziem do wizualizacji układ z obrazem, bez niego układ tekstem.
+
+## Układ z obrazem (czat claude.ai, Cowork)
 
 Całą odpowiedź rysujesz w jednym obrazie, jako ostatnie narzędzie przed odpowiedzią końcową.
 
@@ -32,7 +36,7 @@ Całą odpowiedź rysujesz w jednym obrazie, jako ostatnie narzędzie przed odpo
 - Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku. Punkty w blokach stanu do 8 słów. Kolory tylko ze zmiennych motywu, żeby działały w jasnym i ciemnym motywie.
 - **Pod obrazem** tylko jedno krótkie zdanie, czego potrzebujesz („Czekam na 1A albo 1B.”), albo „Nic nie musisz robić.”. Bloków nie powtarzasz tekstem.
 
-## Układ bez narzędzia do wizualizacji (Claude Code, telefon)
+## Układ tekstem (Claude Code z modem „wyglad”, telefon)
 
 1. Pierwsza linia: `▶ ` i jedno zdanie z wynikiem.
 2. Wyjaśnienie w punktach „- ”, każdy zaczęty od pogrubionego zdania.

@@ -1,6 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { quiet } from './kopia'
+
 import type { Status } from '../types'
 import { age, parse, plain, short, when } from './parse'
 
@@ -50,7 +52,8 @@ async function accountOf($: EngineInterface): Promise<{ account: string; dir: st
   // organization instead, so the organization decides first; the folder is the fallback.
   const org = (await $.env.get('CLAUDE_CODE_ORGANIZATION_UUID').catch(() => undefined)) ?? ''
   const byOrg = ORGS[org.toLowerCase()]
-  const account = byOrg ?? (/aterima/.test(name) ? 'ATERIMA' : /elmi/.test(name) ? 'ELMI' : 'Personal')
+  // Another organization (not one of Stefan's three) gets no badge: never the green "Personal".
+  const account = byOrg ?? (org.trim() ? '' : /aterima/.test(name) ? 'ATERIMA' : /elmi/.test(name) ? 'ELMI' : 'Personal')
   return { account, dir }
 }
 
@@ -192,7 +195,9 @@ function table(s: Status): string {
 }
 
 export const register: Register = on => {
+  // Every handler first asks quiet(): the library's copy gives way to the repository's copy on Stefan's computer (kopia.ts).
   on('session.start', async ($, e, next) => {
+    if (await quiet($, 'projekt')) return next(e)
     await $.command.register({
       name: 'stan',
       description: 'Pokaż stan projektu z STAN.md (/stan nowy zakłada plik)',
@@ -204,6 +209,7 @@ export const register: Register = on => {
 
   // Stefan wrote: the band's "ostatnio" counts from this moment, also after a restart.
   on('prompt.submit', async ($, e, next) => {
+    if (await quiet($, 'projekt')) return next(e)
     const sessionId = await $.session.id().catch(() => '')
     const now = await $.clock.now().catch(() => Date.now())
     if (sessionId) await $.store.set(LAST(sessionId), now).catch(() => undefined)
@@ -212,7 +218,8 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'stan' }, async ($, e) => {
+  on('command.run', { command: 'stan' }, async ($, e, next) => {
+    if (await quiet($, 'projekt')) return next(e)
     if (e.args.trim().toLowerCase() === 'nowy') {
       if (await $.fs.exists(FILE)) return { text: 'STAN.md już jest w tym folderze. Wpisz /stan, żeby go zobaczyć.' }
       await $.fs.write(FILE, TEMPLATE)
@@ -230,6 +237,7 @@ export const register: Register = on => {
   // Claude may have just updated STAN.md, and the app may have renamed the session:
   // read both again when the turn ends.
   on('turn.complete', async ($, e, next) => {
+    if (await quiet($, 'projekt')) return next(e)
     const done = await next(e)
     if (e.agentId === undefined) {
       const asks = countAsks(typeof e.answer === 'string' ? e.answer : '')
@@ -243,6 +251,7 @@ export const register: Register = on => {
   // One line above the prompt (Stefan, 2026-11-07): the account, the session's title,
   // when he last wrote here, and the most urgent matter of STAN.md with its state.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (await quiet($, 'projekt')) return next(e)
     // The band is shared: draw this line and keep what the other mods draw.
     const below = await next(e)
     const s = await read($, status)
@@ -261,8 +270,8 @@ export const register: Register = on => {
     ].filter(Boolean)
     // On ATERIMA the brand label of kolory-firmy (GRUPA ATERIMA, ATERIMA MED…) already names the
     // account, so a second "ATERIMA" badge here would say it twice (Stefan, 2026-11-23, „1A”).
-    const badge = s.account !== 'ATERIMA'
-    const brand = badge ? null : await brandOf($)
+    const badge = s.account !== 'ATERIMA' && s.account !== ''
+    const brand = s.account === 'ATERIMA' ? await brandOf($) : null
     const room = width - (badge ? s.account.length + 9 : brand ? brand.name.length + 9 : 4) - head.length
 
     return (

@@ -121,3 +121,11 @@ test('ATERIMA: wybrana marka z kolory-firmy na początku tej samej linii co tytu
   const row = rows.find(b => { const t = JSON.stringify(b); return t.includes('ATERIMA MED') && t.includes('Mody') && !t.includes('"column"') })
   expect(row).toBeDefined()
 })
+
+test('inna organizacja (nie ELMI, nie ATERIMA, nie Personal): bez znaczka konta, nigdy zielone „Personal”', async ($, on) => {
+  folder(on, { 'STAN.md': STAN, '101.json': RECORD }, { CLAUDE_CODE_ORGANIZATION_UUID: '00000000-1111-2222-3333-444444444444' })
+  await $.command.run({ command: 'stan', args: '' } as never)
+  const ui = await $.ui.mount({ plugin: 'projekt', surface: 'desktop', component: 'AbovePrompt', props: BAND })
+  expect(await ui.find({ type: 'Text', text: 'Personal' })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /Mody/ })).toBeDefined()
+})

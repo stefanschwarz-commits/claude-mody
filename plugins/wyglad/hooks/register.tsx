@@ -1,6 +1,8 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
+import { quiet } from './kopia'
+
 import type { Last, Sprawa, Stamp } from '../types'
 import { firstLine, isProgress, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
 import type { Part, Reply } from './split'
@@ -463,6 +465,10 @@ async function setTheme($: EngineInterface): Promise<void> {
     const dir = await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)
     const account = accountOf(org, dir)
     motyw.account = account
+    if (account === null) {
+      motyw.note = 'nie ustawiony: organizacja spoza ELMI i ATERIMA'
+      return
+    }
     if (account !== 'Personal' && (await hasTeamMod($, org))) {
       motyw.note = 'kolory daje mod firmy „kolory-firmy” (marka: /marka)'
       return
@@ -481,9 +487,11 @@ async function setTheme($: EngineInterface): Promise<void> {
 }
 
 export const register: Register = on => {
+  // Every handler first asks quiet(): the library's copy gives way to the repository's copy on Stefan's computer (kopia.ts).
   // How often this session asked the mod to draw an answer, and on which screens (for "/wyglad stan").
   const drawn: { count: number; surfaces: string[] } = { count: 0, surfaces: [] }
   on('session.start', async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     await $.command.register({
       name: 'wyglad',
       description: 'Wygląd odpowiedzi jest włączony zawsze: /wyglad pokazuje stan, /wyglad motyw on|off (kolory aplikacji według konta)',
@@ -509,7 +517,8 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('tool.call', { tool: 'mcp__wyglad__odhacz' }, async ($, e) => {
+  on('tool.call', { tool: 'mcp__wyglad__odhacz' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const input = e as unknown as { numery?: number[]; tekst?: string; stan?: string }
     const tasks = await tasksOfLast($)
     const stan = input.stan ?? 'zrobione'
@@ -533,6 +542,7 @@ export const register: Register = on => {
   // "1 zrobiłem, 3 odpada": the model reads which tasks those numbers name.
   const SAID = /(\d+(?:\s*(?:,|i|oraz)\s*\d+)*)\s*(zrobi[łl][ae]m|zrobione|gotowe|załatwione|odpada|odpad[łl]o|pomijam|rezygnuj[eę]|nie zrobi[eę])/giu
   on('prompt.submit', async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     if (e.text.length > 400) return next(e)
     const tasks = await tasksOfLast($)
     const notes: string[] = []
@@ -561,7 +571,8 @@ export const register: Register = on => {
     return next({ ...e, context: [...(e.context ?? []), note] })
   })
 
-  on('command.run', { command: 'sprawy' }, async $ => {
+  on('command.run', { command: 'sprawy' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     await $.ui.open({ id: PANE, title: 'Moje sprawy' })
 
     return { text: 'Otworzyłem panel „Moje sprawy”.' }
@@ -569,7 +580,8 @@ export const register: Register = on => {
 
   // The pane is a table of contents: one line per task or question, a tick box
   // for tasks, and ↗ to jump to the full text in the answer, where it is answered.
-  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
+  on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const { Box, Text, Button } = $.ui.resolve(e)
     const list = await read($, sprawy)
     const ticked = await read($, doneTasks)
@@ -613,7 +625,8 @@ export const register: Register = on => {
     )
   })
 
-  on('command.run', { command: 'wyglad' }, async ($, e) => {
+  on('command.run', { command: 'wyglad' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const arg = e.args.trim().toLowerCase()
     // "/wyglad motyw on|off": the app's colours by account, apart from the frames' on/off.
     if (arg === 'motyw' || arg.startsWith('motyw ')) {
@@ -645,6 +658,7 @@ export const register: Register = on => {
 
   // Remember the last answer for the band above the prompt.
   on('turn.complete', async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const done = await next(e)
     if (e.reason === 'answer' && e.agentId === undefined) {
       await update($, finalText, () => e.answer.trim() || null)
@@ -690,6 +704,7 @@ export const register: Register = on => {
   // A compaction keeps what waits on Stefan: the summarizer is told the open tasks
   // and questions of the latest answer, so their numbers survive the summary.
   on('session.compact', async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     if (e.agentId !== undefined || e.trigger === 'precompute') return next(e)
     const answer = await read($, last)
     if (!answer) return next(e)
@@ -713,6 +728,7 @@ export const register: Register = on => {
   // Typing "1" after an answer offers its buttons' names ("1A", "1B") and
   // "1 zrobiłem" for its tasks, so a reply is two keystrokes.
   on('prompt.autocomplete', { token: /^\d/ }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const below = await next(e)
     const answer = await read($, last)
     if (!answer) return below
@@ -728,6 +744,7 @@ export const register: Register = on => {
 
   // The working row speaks Polish: "Myślę", "Pracuję", "Piszę odpowiedź".
   on('ui.render', { component: 'Spinner' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const word = DOING[e.props.mode]
     return word ? next({ ...e, props: { ...e.props, word } }) : next(e)
   })
@@ -739,6 +756,7 @@ export const register: Register = on => {
   // Work steps: a run of calls is one faint line, a single call too. Errors and
   // running calls keep the engine's own drawing, so nothing that matters hides.
   on('ui.render', { component: 'ToolGroup' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     if (e.props.isExpanded) return next(e)
     const els = $.ui.resolve(e)
     const { Box, Text } = els
@@ -754,6 +772,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'ToolUse' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const { tool, isRunning, isErrored, isInterrupted } = e.props
     if (isRunning || isErrored || isInterrupted) return next(e)
     const els = $.ui.resolve(e)
@@ -768,6 +787,7 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'AssistantMessage' }, async ($, e, next) => {
+    if (await quiet($, 'wyglad')) return next(e)
     const { text, isSummary } = e.props
     drawn.count += 1
     if (!drawn.surfaces.includes(e.surface)) drawn.surfaces.push(e.surface)

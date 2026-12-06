@@ -16,10 +16,13 @@ const ORGS: Record<string, Account> = {
   '1f6c04b3-9eb2-479b-aa75-d2b914e7e274': 'ATERIMA',
 }
 
-/** The account: the desktop app names the organization; the config folder is the fallback. */
-export function accountOf(org: string | undefined, configDir: string | undefined): Account {
-  const byOrg = ORGS[(org ?? '').trim().toLowerCase()]
+/** The account: the desktop app names the organization; the config folder is the fallback. Another
+ *  organization (not one of these three) gets no account, so no colours: never Stefan's green "Personal". */
+export function accountOf(org: string | undefined, configDir: string | undefined): Account | null {
+  const id = (org ?? '').trim().toLowerCase()
+  const byOrg = ORGS[id]
   if (byOrg) return byOrg
+  if (id) return null
   const name = (configDir ?? '').replace(/\\/g, '/').replace(/\/$/, '').split('/').pop()?.toLowerCase() ?? ''
   return /aterima/.test(name) ? 'ATERIMA' : /elmi/.test(name) ? 'ELMI' : 'Personal'
 }

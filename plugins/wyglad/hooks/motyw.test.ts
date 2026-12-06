@@ -11,7 +11,7 @@ test('konto: najpierw organizacja z aplikacji, potem folder ustawień', () => {
   expect(accountOf(undefined, 'C:\\Users\\x\\.claude-elmi')).toBe('ELMI')
   expect(accountOf('', 'C:/Users/x/.claude-aterima/')).toBe('ATERIMA')
   expect(accountOf(undefined, undefined)).toBe('Personal')
-  expect(accountOf('obca-organizacja', 'C:/Users/x/.claude')).toBe('Personal')
+  expect(accountOf('obca-organizacja', 'C:/Users/x/.claude')).toBe(null)
 })
 
 test('każde konto: Desktop maluje motyw w trybie jasnym i ciemnym', () => {

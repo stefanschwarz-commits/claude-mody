@@ -29,9 +29,38 @@ async function isSecondCopy($: EngineInterface, org: string): Promise<boolean> {
 
 async function hasProjekt($: EngineInterface): Promise<boolean> {
   const home = (await $.env.get('USERPROFILE').catch(() => undefined)) ?? (await $.env.get('HOME').catch(() => undefined))
-  const dir = (await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)) ?? `${home}/.claude`
-  const text = await $.fs.read(`${dir.split('\\').join('/')}/plugins/installed_plugins.json`).catch(() => undefined)
-  return typeof text === 'string' && text.includes('"projekt@claude-mody"')
+  const dir = ((await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)) ?? `${home}/.claude`).split('\\').join('/')
+  const text = await $.fs.read(`${dir}/plugins/installed_plugins.json`).catch(() => undefined)
+  if (typeof text === 'string' && text.includes('"projekt@claude-mody"')) return true
+  // An employee gets "projekt" from the organization's library, not from claude-mody (2026-12-06): it is then
+  // synced under plugins/synced/<org>_… or loaded by the desktop app from …/rpm/<user>/<org8>/plugin_*.
+  const org = ((await $.env.get('CLAUDE_CODE_ORGANIZATION_UUID').catch(() => undefined)) ?? '').trim().toLowerCase()
+  if (!org) return false
+  const isProjekt = async (path: string) => {
+    const json = await $.fs.read(`${path}/.claude-plugin/plugin.json`).catch(() => undefined)
+    return typeof json === 'string' && /"name"\s*:\s*"projekt"/.test(json)
+  }
+  const synced = `${dir}/plugins/synced`
+  for (const o of await $.fs.list(synced).catch(() => [])) {
+    if (o.kind !== 'dir' || !o.name.toLowerCase().startsWith(org)) continue
+    for (const p of await $.fs.list(`${synced}/${o.name}`).catch(() => [])) {
+      if (p.kind === 'dir' && (await isProjekt(`${synced}/${o.name}/${p.name}`))) return true
+    }
+  }
+  const local = await $.env.get('LOCALAPPDATA').catch(() => undefined)
+  if (!local) return false
+  const data = `${local.split('\\').join('/')}/Claude-Data`
+  for (const app of await $.fs.list(data).catch(() => [])) {
+    if (app.kind !== 'dir') continue
+    for (const user of await $.fs.list(`${data}/${app.name}/rpm`).catch(() => [])) {
+      if (user.kind !== 'dir') continue
+      const base = `${data}/${app.name}/rpm/${user.name}/${org.slice(0, 8)}`
+      for (const p of await $.fs.list(base).catch(() => [])) {
+        if (p.kind === 'dir' && p.name.startsWith('plugin_') && (await isProjekt(`${base}/${p.name}`))) return true
+      }
+    }
+  }
+  return false
 }
 
 // The company of this session, from the organization the app names (null: nothing to do here).

@@ -59,3 +59,29 @@ test('/marka work i /marka care zmieniają napis, nieznana marka dostaje podpowi
   const bad = await $.command.run({ command: 'marka', args: 'hr' } as never)
   expect(bad.text).toContain('/marka med')
 })
+
+test('pracownik ATERIMA: pasek projekt z biblioteki (folder rpm) pokazuje markę, więc kolory-firmy nie rysuje drugiego napisu', async ($, on) => {
+  mock.store(on)
+  on('ui.invalidate', () => ({ value: undefined }) as never)
+  on('ui.render', () => ({ type: 'Text', props: {}, children: ['zwykły pasek'] }) as never)
+  const env: Record<string, string> = { CLAUDE_CODE_ORGANIZATION_UUID: ATERIMA, USERPROFILE: 'C:\Users\a', LOCALAPPDATA: 'C:\Users\a\AppData\Local' }
+  on('env.get', ($, e) => ({ value: env[e.name] }) as never)
+  const dir = (name: string) => ({ name, kind: 'dir', size: 0, mtimeMs: 0, isLink: false })
+  on('fs.list', ($, e) => {
+    const path = String(e.path).split('\\').join('/')
+    if (path.endsWith('/Claude-Data')) return { value: [dir('app')] } as never
+    if (path.endsWith('/app/rpm')) return { value: [dir('383692c1')] } as never
+    if (path.endsWith('/rpm/383692c1/1f6c04b3')) return { value: [dir('plugin_01AB')] } as never
+    return { value: [] } as never
+  })
+  on('fs.read', ($, e) => {
+    const path = String(e.path).split('\\').join('/')
+    if (path.endsWith('/plugin_01AB/.claude-plugin/plugin.json')) return { value: '{ "name": "projekt", "version": "0.5.0" }' } as never
+    if (path.endsWith('/installed_plugins.json')) return { value: '{ "version": 2, "plugins": {} }' } as never
+    return { deny: 'ENOENT' } as never
+  })
+  await $.command.run({ command: 'marka', args: 'med' } as never)
+  const ui = await $.ui.mount({ plugin: 'kolory-firmy', surface: 'desktop', component: 'AbovePrompt', props: { hasSurvey: false, isWorking: false } as never })
+  expect(await ui.find({ type: 'Text', text: /ATERIMA MED/ })).toBeUndefined()
+  expect(await ui.find({ type: 'Text', text: /zwykły pasek/ })).toBeDefined()
+})
