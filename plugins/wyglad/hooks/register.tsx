@@ -210,6 +210,51 @@ export function mailsOf(text: string): { rest: string; mails: Mail[] } {
   return { rest: rest.replace(/\n{3,}/g, '\n\n').trim(), mails }
 }
 
+// A messenger draft (WhatsApp, Teams…), written as a fenced block tagged `whatsapp`, `teams`
+// or `wiadomosc` with a "Przez: Signal" line: who it goes to, then the text. A line of only
+// "---" starts the next message, since each one is sent apart (Stefan 2026-12-06, „2A”).
+export type Chat = { app: string; headers: [string, string][]; messages: string[] }
+const CHAT_HEADER = /^(Do|Rozmowa|Grupa|Czat|Kanał|Kanal|Od|Przez|Komunikator)\s*:\s*(.*)$/i
+const CHAT_APPS: Record<string, string> = { whatsapp: 'WhatsApp', teams: 'Teams', signal: 'Signal', messenger: 'Messenger', telegram: 'Telegram', sms: 'SMS' }
+// The messenger's own colour for the badge, the frame and the bubbles.
+export const CHAT_COLORS: Record<string, { edge: string; bubble: string; badge: string }> = {
+  WhatsApp: { edge: '#25D366', bubble: '#D9FDD3', badge: '#1DA851' },
+  Teams: { edge: '#6264A7', bubble: '#E8EBFA', badge: '#6264A7' },
+}
+const CHAT_DEFAULT = { edge: '#5B8DEF', bubble: '#E7F0FD', badge: '#3D6FD1' }
+
+// Takes the messenger drafts out of a text, so they can be drawn as cards of their own.
+export function chatsOf(text: string): { rest: string; chats: Chat[] } {
+  const chats: Chat[] = []
+  const rest = text.replace(
+    /^[ \t]*```+[ \t]*(whatsapp|teams|signal|messenger|telegram|sms|wiadomo(?:ść|sc))[ \t]*\r?\n([\s\S]*?)\r?\n[ \t]*```+[ \t]*$/gim,
+    (_all, tag: string, inner: string) => {
+      const lines = inner.split(/\r?\n/)
+      const headers: [string, string][] = []
+      let app = CHAT_APPS[tag.toLowerCase()] ?? ''
+      let at = 0
+      while (at < lines.length && CHAT_HEADER.test(lines[at])) {
+        const m = CHAT_HEADER.exec(lines[at])!
+        const label = m[1].charAt(0).toUpperCase() + m[1].slice(1).toLowerCase()
+        const value = m[2].trim()
+        if (/^(przez|komunikator)$/i.test(label)) app = app || CHAT_APPS[value.toLowerCase()] || value
+        else headers.push([label === 'Kanal' ? 'Kanał' : label, value])
+        at++
+      }
+      while (at < lines.length && lines[at].trim() === '') at++
+      const messages = lines
+        .slice(at)
+        .join('\n')
+        .split(/\r?\n[ \t]*---+[ \t]*(?=\r?\n|$)/)
+        .map(m => m.replace(/^\s+|\s+$/g, ''))
+        .filter(m => m !== '')
+      chats.push({ app: app || 'Komunikator', headers, messages })
+      return ''
+    },
+  )
+  return { rest: rest.replace(/\n{3,}/g, '\n\n').trim(), chats }
+}
+
 // One-line places (the pane, a struck task, a folded gist) cannot draw a link, so
 // "[nazwa](adres)" becomes its name and the markers go; nothing raw is shown.
 function plainOf(text: string): string {
@@ -898,7 +943,7 @@ export const register: Register = on => {
           <Markdown text={`**${fileLinksOf(reply.headline).replace(/\*\*/g, '')}**`} />
         {(() => {
           // A long explanation shows its first lines until opened.
-          const lines = mailsOf(plain.map(part => part.body).join('\n\n')).rest.split('\n')
+          const lines = chatsOf(mailsOf(plain.map(part => part.body).join('\n\n')).rest).rest.split('\n')
           if (lines.length === 1 && lines[0] === '') return null
           // Cut only at a blank line outside a table, so no table is ever split.
           // …and never right after a heading ("Zrobię sam:", "**Na ciebie**"), which would leave it empty.
@@ -994,6 +1039,59 @@ export const register: Register = on => {
             </Box>
           </Box>
         ))}
+        {/* A messenger draft is not a mail (Stefan 2026-12-06, „2A”): a white card in the messenger's colour,
+            on top only its name and the conversation, then each message as its own bubble with its own copy. */}
+        {chatsOf(mailsOf(plain.map(part => part.body).join('\n\n')).rest).chats.map((chat, i) => {
+          const c = CHAT_COLORS[chat.app] ?? CHAT_DEFAULT
+          const many = chat.messages.length > 1
+          return (
+            <Box key={`${key}-chat${i}`} flexDirection="column" borderStyle="round" borderColor={c.edge} backgroundColor="#FFFFFF" paddingX={1} gap={1}>
+              <Box flexDirection="row" gap={1}>
+                {icon(els, e.surface, 'message', c.edge, '💬')}
+                <Text bold color={PAPER.ink}>Szkic wiadomości</Text>
+                <Box backgroundColor={c.badge} paddingX={1}>
+                  <Text bold color="#FFFFFF">{chat.app}</Text>
+                </Box>
+              </Box>
+              {chat.headers.length > 0 ? (
+                <Box flexDirection="column">
+                  {chat.headers.map(([label, value], j) => (
+                    <Box key={`${key}-chat${i}-h${j}`} flexDirection="row" gap={1}>
+                      <Text color={PAPER.label}>{`${label}:`}</Text>
+                      <Text color={PAPER.ink} bold={label !== 'Od'}>{value}</Text>
+                    </Box>
+                  ))}
+                </Box>
+              ) : null}
+              {chat.messages.map((message, j) => (
+                <Box key={`${key}-chat${i}-m${j}`} flexDirection="column" gap={1}>
+                  <Box flexDirection="row">
+                    <Box width={4} flexShrink={0} />
+                    <Box flexDirection="column" flexGrow={1} backgroundColor={c.bubble} paddingX={1} paddingY={1} gap={1}>
+                      {message.split(/\r?\n[ \t]*\r?\n/).map((paragraph, k) => (
+                        <Text key={`${key}-chat${i}-m${j}-p${k}`} color={PAPER.ink}>{paragraph}</Text>
+                      ))}
+                    </Box>
+                  </Box>
+                  {many || j === chat.messages.length - 1 ? (
+                    <Box>
+                      <Button
+                        key={`${key}-chat${i}-m${j}-copy`}
+                        label={many ? `Kopiuj wiadomość ${j + 1}` : 'Kopiuj treść'}
+                        onPress={(press: { surface?: string }) =>
+                          void $.ui
+                            .copy({ text: message, surface: press?.surface as never })
+                            .then(out => $.ui.toast(out.isCopied ? 'Skopiowałem treść wiadomości.' : 'Nie udało się skopiować; zaznacz treść myszą.'))
+                            .catch(() => undefined)
+                        }
+                      />
+                    </Box>
+                  ) : null}
+                </Box>
+              ))}
+            </Box>
+          )
+        })}
         {todos.length + questions.length > 0 ? (
           <Box flexDirection="column" gap={1}>
             {/* Each question is its own frame, in the same form as a task: "Pytanie 7: title", why, options, advice, buttons. */}
