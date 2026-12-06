@@ -540,3 +540,10 @@ Stefan: „Mody wyglądu i paska w bibliotekach ELMI i ATERIMA, instalowane domy
 - Organizacja spoza trzech kont Stefana nie dostaje już zielonego „Personal” (motyw i znaczek paska); bez organizacji w zmiennej (terminal Stefana) jak dotąd.
 - Skill zespołu `ładnie` (`skills/uklad-odpowiedzi-zespol`): nowa część „Który układ” – z narzędziem `odhacz` (mod wyglad w Claude Code) zawsze układ tekstem, bo w Claude Code jest też narzędzie do wizualizacji i obraz zastępował ramki moda. Test `zespol.test.ts`: odpowiedź napisana dokładnie według tekstowego układu skilla daje ramkę zadania, pytania i przyciski.
 Testy: wyglad 93, projekt 15, kolory-firmy 7, wszystkie przechodzą. Publikacja w bibliotekach, Replace skilla i zmiana instrukcji ATERIMA dopiero po „tak” Stefana do pokazanej treści; ELMI przez kolejkę konta ELMI.
+
+## 2026-12-06 – decyzje Stefana do wdrożenia widoku: 1A, 3A, 4A, 5A
+- „1A”: instrukcja ATERIMA dostaje zdanie o „ładnie” (tekst na stronie „Kopiuj” ATERIMA; wkleja Stefan).
+- „3A”: ELMI – `wyglad` i `projekt` instalowane domyślnie, `kolory-firmy` 0.2.8 (już domyślny od 2026-12-02); polecenie w kolejce `polecenia-dla-elmi\2026-12-06-1940-widok-modow-dla-zespolu-elmi.md`.
+- „4A”: skill zespołu „ładnie” – ATERIMA v3 opublikowana w organizacji (skill_012dy7Q8roNWVt6N6JwJrKoQ, treść = commit f00e21e, sprawdzona porównaniem). Nieopublikowana v2 z 17.11 miała zdanie „Jeśli rozmawiasz ze Stefanem… wczytaj ładnie-stefan” (10A) – nie przeniesione, bo Stefan ma firmowe „ładnie” wyłączone (7A). ELMI: przez kolejkę.
+- „5A”: u Stefana ustępuje kopia z biblioteki (tak działa `kopia.ts`).
+- Pytanie 2 (mody `wyglad`, `projekt`, `kolory-firmy` 0.2.8 w bibliotece ATERIMA) – bez odpowiedzi.
