@@ -102,18 +102,31 @@ export function countAsks(answer: string): { questions: number; tasks: number } 
   return { questions, tasks }
 }
 
-// The long-session guard hook keeps per-session counts; same thresholds as the hook.
-async function tooLongOf($: EngineInterface, sessionId: string): Promise<boolean> {
+// The long-session guard hook keeps per-session counts. Two levels (Stefan, 2026-12-06, „2A”): yellow „długa” after
+// one summary or 25 MB, red „wymień” at the hook's own threshold (two summaries or 40 MB). The hook is unchanged.
+export function lengthLevel(s: { offset?: number; streszczenia?: number }): 'długa' | 'wymień' | undefined {
+  const mb = (s.offset ?? 0) / 1048576
+  const sums = s.streszczenia ?? 0
+  if (sums >= 2 || mb >= 40) return 'wymień'
+  if (sums >= 1 || mb >= 25) return 'długa'
+  return undefined
+}
+async function lengthOf($: EngineInterface, sessionId: string): Promise<'długa' | 'wymień' | undefined> {
   const home = (await $.env.get('USERPROFILE').catch(() => undefined)) ?? (await $.env.get('HOME').catch(() => undefined)) ?? ''
   const text = await $.fs.read(`${home.replace(/\\/g, '/')}/.claude/hooks/stan-sesji/dlugosc/${sessionId}.jsonl.json`).catch(() => undefined)
-  if (typeof text !== 'string') return false
+  if (typeof text !== 'string') return undefined
   try {
-    const s = JSON.parse(text) as { offset?: number; streszczenia?: number }
-    return (s.streszczenia ?? 0) >= 2 || (s.offset ?? 0) / 1048576 >= 40
+    return lengthLevel(JSON.parse(text) as { offset?: number; streszczenia?: number })
   } catch {
-    return false
+    return undefined
   }
 }
+
+const LONG_SCOPE = 'projekt-dluga-sesja'
+const LONG_MARK = {
+  'długa': { color: '#E8B323', ink: '#1A1A1A', text: '#F0C24B', lead: 'Sesja się wydłuża.', rest: 'Przy następnym streszczeniu rozmowy przejdzie na nową.' },
+  'wymień': { color: '#E5484D', ink: '#FFFFFF', text: '#FF7B7F', lead: 'Sesja zużyta.', rest: 'Sama zakłada następczynię – nic nie klikasz.' },
+} as const
 
 // STAN.md in the working folder, else the nearest one above it.
 // The ATERIMA brand the person picked in the kolory-firmy mod (GRUPA, MED, WORK, CARE), read from its store
@@ -163,9 +176,9 @@ async function refresh($: EngineInterface): Promise<Status> {
   const { name, startedAt } = await sessionNameOf($, dir, sessionId)
   const lastAt = await lastAtOf($, dir, cwd, sessionId, startedAt)
   const found = await locate($)
-  const tooLong = sessionId ? await tooLongOf($, sessionId) : false
+  const long = sessionId ? await lengthOf($, sessionId) : undefined
   const asks = (await read($, status).catch(() => null))?.asks
-  const base = { project: folderName(cwd), account, session: name, lastAt, tooLong, asks }
+  const base = { project: folderName(cwd), account, session: name, lastAt, long, asks }
   const next: Status = found
     ? await (async () => {
         const parsed = parse(found.text)
@@ -272,7 +285,9 @@ export const register: Register = on => {
     // account, so a second "ATERIMA" badge here would say it twice (Stefan, 2026-11-23, „1A”).
     const badge = s.account !== 'ATERIMA' && s.account !== ''
     const brand = s.account === 'ATERIMA' ? await brandOf($) : null
-    const room = width - (badge ? s.account.length + 9 : brand ? brand.name.length + 9 : 4) - head.length
+    // The length mark stands right after the title and keeps its room: on a narrow band „ostatnio…” is cut, not the mark.
+    const mark = s.long ? LONG_MARK[s.long] : undefined
+    const room = width - (badge ? s.account.length + 9 : brand ? brand.name.length + 9 : 4) - head.length - (mark ? s.long!.length + 3 : 0)
 
     return (
       <Box flexDirection="column">
@@ -293,9 +308,22 @@ export const register: Register = on => {
             </Box>
           ) : null}
           <Text bold>{badge || brand ? `  ·  ${head}` : head}</Text>
+          {mark ? (
+            <Box marginLeft={1} hover={{ scope: LONG_SCOPE }}>
+              <Box backgroundColor={mark.color} paddingX={1}>
+                <Text color={mark.ink} bold>{s.long}</Text>
+              </Box>
+            </Box>
+          ) : null}
           <Text dimColor>{`  ·  ${short(parts.join('  ·  '), room)}`}</Text>
         </Box>
-        {s.tooLong ? <Text color="warning" bold>{'⚠ Sesja jest za długa – trzeba ją wymienić na nową.'}</Text> : null}
+        {/* The full sentence only while the pointer is on the mark (no tooltip exists; a hover reveals it). */}
+        {mark ? (
+          <Box display="none" hover={{ scope: LONG_SCOPE, display: 'flex' }}>
+            <Text color={mark.text} bold>{mark.lead}</Text>
+            <Text>{` ${mark.rest}`}</Text>
+          </Box>
+        ) : null}
       </Box>
     )
   })

@@ -1,5 +1,6 @@
 import type { On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
+import { lengthLevel } from './register'
 
 const NOW = Date.UTC(2026, 10, 7, 12)
 const STAN = '# STAN\n\n**Zrobione:** mod dzwiek.\n\n**W toku:** pasek projektu.\n\n**Dalej:**\n- powiadomienia\n- bezpiecznik\n'
@@ -110,7 +111,32 @@ test('pasek: liczba pytań i zadań z ostatniej odpowiedzi oraz ostrzeżenie o d
   await $.turn.complete({ answer } as never)
   const ui = await $.ui.mount({ plugin: 'projekt', surface: 'desktop', component: 'AbovePrompt', props: BAND })
   expect(await ui.find({ type: 'Text', text: /na Ciebie: 1 pyt\., 2 zad\./ })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /Sesja jest za długa/ })).toBeDefined()
+  // 50 MB: the red mark in the same line, the sentence only on hover (Stefan, 2026-12-06, „2A”).
+  expect(await ui.find({ type: 'Text', text: 'wymień' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /Sesja jest za długa/ })).toBeUndefined()
+  const hidden = (await ui.findAll({ type: 'Box' })).find(b => b.props.display === 'none')
+  expect(JSON.stringify(hidden)).toContain('Sama zakłada następczynię')
+})
+
+test('długa sesja: żółte „długa” po jednym streszczeniu albo 25 MB, czerwone „wymień” po dwóch albo 40 MB', async () => {
+  expect(lengthLevel({ offset: 0, streszczenia: 0 })).toBeUndefined()
+  expect(lengthLevel({ offset: 24 * 1048576 })).toBeUndefined()
+  expect(lengthLevel({ streszczenia: 1 })).toBe('długa')
+  expect(lengthLevel({ offset: 25 * 1048576 })).toBe('długa')
+  expect(lengthLevel({ streszczenia: 2 })).toBe('wymień')
+  expect(lengthLevel({ offset: 40 * 1048576, streszczenia: 1 })).toBe('wymień')
+})
+
+test('długa sesja na wąskim pasku: znacznik zostaje w linii, skraca się „ostatnio…”', async ($, on) => {
+  folder(on, { 'STAN.md': STAN, '101.json': RECORD, [`${SESSION}.jsonl.json`]: '{"offset": 0, "streszczenia": 1}' })
+  await $.command.run({ command: 'stan', args: '' } as never)
+  const ui = await $.ui.mount({ plugin: 'projekt', surface: 'desktop', component: 'AbovePrompt', props: { ...(BAND as object), bodyColumns: 60 } as never })
+  expect(await ui.find({ type: 'Text', text: 'długa' })).toBeDefined()
+  const row = (await ui.findAll({ type: 'Box' })).find(b => JSON.stringify(b).includes('długa') && JSON.stringify(b).includes('Mody') && b.props.display !== 'none' && !JSON.stringify(b).includes('Sesja się wydłuża'))
+  expect(row).toBeDefined()
+  const line = JSON.stringify(row)
+  expect(line).toContain('…')
+  expect(line).not.toContain('w toku: pasek projektu')
 })
 
 test('ATERIMA: wybrana marka z kolory-firmy na początku tej samej linii co tytuł sesji', async ($, on) => {

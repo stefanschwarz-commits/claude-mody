@@ -21,7 +21,9 @@ export type Status = {
   ageDays: number | null
   // What the last answer left for Stefan: numbered questions and tasks.
   asks?: { questions: number; tasks: number }
-  // The long-session guard says this session should be swapped for a successor.
+  // The long-session guard's counts as a mark: „długa” (one summary or 25 MB), „wymień” (two or 40 MB).
+  long?: 'długa' | 'wymień'
+  // Before 0.6.0: true at „wymień”. Kept so an older stored value still reads; no longer written.
   tooLong?: boolean
 }
 

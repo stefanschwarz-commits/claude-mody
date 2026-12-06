@@ -571,3 +571,6 @@ Wydanie: w najbliższym tygodniowym wydaniu (zamrożenie wyglądu); do tego czas
 
 ## 2026-12-06 – wyglad 0.52.0 wydany od razu (Stefan: „Wydaj od razu”)
 Wyjątek od zamrożenia wyglądu na wyraźne słowo Stefana: karta „Szkic wiadomości” wydana od razu, bez czekania na tygodniowe wydanie. Zasady i hak blokady wysyłki nadal używają bloku ```mail; przejście na nowe bloki prowadzi „Instrukcje dla Claude” (hak tylko po „tak” Stefana).
+
+## 2026-12-06 – projekt 0.6.0 wydany od razu: plakietka „długa” / „wymień” (Stefan: „Wydaj to od razu”)
+Wyjątek od tygodniowego zamrożenia na słowo Stefana. Łatkę `do-wydania/projekt-0.6.0-dluga-sesja.patch` nałożono na kod moda i usunięto; testy 17/17. Kartę „Szkic wiadomości” (wyglad 0.52.0) wydała w tym samym czasie sesja „📱 Wiadomości WhatsApp”. Hak `blokada-poczta-asystentow.py` bez zmian: zmiana przyjmująca nowe bloki wiadomości czeka na „tak” Stefana; do tego czasu szkice do wysłania idą w bloku ```mail.
