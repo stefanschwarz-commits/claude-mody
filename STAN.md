@@ -7,7 +7,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 
 | Zmiana | Stan | Uwagi |
 |---|---|---|
-| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory) w modzie wyglad 0.52.0 | Gotowa na gałęzi `karta-wiadomosci`, testy przechodzą (Stefan wybrał zielone dymki: „B”, „2A”) | Wydać w tygodniowym wydaniu: scalić gałąź, zainstalować; razem z tym hak `blokada-poczta-asystentow.py` musi przyjmować nowe bloki, a reguły i skill stylu przechodzą na nowy blok (zgłoszone „Instrukcjom dla Claude”) |
+| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory) w modzie wyglad 0.52.0 | Wydana od razu 2026-12-06 (Stefan: „Wydaj od razu”), zainstalowana na trzech kontach | Przejście reguł, skilla stylu i haka `blokada-poczta-asystentow.py` na nowy blok – „Instrukcje dla Claude”, hak po „tak” Stefana |
 | Ostrzeżenie o długiej sesji w modzie projekt 0.6.0: plakietka „długa” (żółta) / „wymień” (czerwona) w linii z nazwą sesji, pełne zdanie po najechaniu (Stefan: „2A”) | Gotowe z testami (17/17), łatka `do-wydania/projekt-0.6.0-dluga-sesja.patch`; hak bez zmian | Wydać w najbliższym tygodniowym wydaniu: `git apply` łatki, testy, commit, instalacja na trzech kontach, usunąć łatkę |
 | Reguła `wyglad-uklad-odpowiedzi.md` jako krótkie odesłanie do skilla ładnie-stefan (zmiana `do-reguly.py`) | Propozycja, czeka na brzmienie od „Instrukcji dla Claude” i „tak” Stefana | Ryzyko: reguła jest jedynym źródłem tekstu układu dla sesji, w których skill się nie wczyta (wpis 0.24.0) – skrót nie może usunąć części A |
 
