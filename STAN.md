@@ -8,6 +8,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 | Zmiana | Stan | Uwagi |
 |---|---|---|
 | Karta „Szkic WhatsApp” w modzie wyglad | Przekazana 2026-12-06 sesji „📱 Wiadomości WhatsApp” (rozszerzy na wszystkie komunikatory i zasady treści); w repozytorium nic nie zaczęte | Prowadzi tamta sesja | — |
+| Ostrzeżenie o długiej sesji w modzie projekt 0.6.0: plakietka „długa” (żółta) / „wymień” (czerwona) w linii z nazwą sesji, pełne zdanie po najechaniu (Stefan: „2A”) | Gotowe z testami (17/17), łatka `do-wydania/projekt-0.6.0-dluga-sesja.patch`; hak bez zmian | Wydać w najbliższym tygodniowym wydaniu: `git apply` łatki, testy, commit, instalacja na trzech kontach, usunąć łatkę |
 | Reguła `wyglad-uklad-odpowiedzi.md` jako krótkie odesłanie do skilla ładnie-stefan (zmiana `do-reguly.py`) | Propozycja, czeka na brzmienie od „Instrukcji dla Claude” i „tak” Stefana | Ryzyko: reguła jest jedynym źródłem tekstu układu dla sesji, w których skill się nie wczyta (wpis 0.24.0) – skrót nie może usunąć części A |
 
 
