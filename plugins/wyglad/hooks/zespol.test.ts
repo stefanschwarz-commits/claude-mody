@@ -47,7 +47,7 @@ test('odpowiedź w układzie umiejętności „ładnie” dla zespołu: ramki za
   expect(await ui.find({ type: 'Button', text: 'Wybierz 1A' })).toBeDefined()
 })
 
-test('kopia z biblioteki organizacji ustępuje kopii z claude-mody; u pracownika działa', () => {
+test('kopia z biblioteki organizacji nigdy się nie wycisza (aplikacja wczytuje wtedy tylko ją)', () => {
   const rpm = 'C:\\Users\\a\\AppData\\Local\\Claude-Data\\x\\rpm\\383692c1\\1f6c04b3\\plugin_01AB'
   const synced = 'C:/Users/a/.claude/plugins/synced/1f6c04b3-x_y/wyglad'
   const repo = 'C:\\Users\\a\\.claude\\plugins\\cache\\claude-mody\\wyglad\\0.50.0'
@@ -55,8 +55,8 @@ test('kopia z biblioteki organizacji ustępuje kopii z claude-mody; u pracownika
   expect(isLibraryRoot(rpm)).toBe(true)
   expect(isLibraryRoot(synced)).toBe(true)
   expect(isLibraryRoot(repo)).toBe(false)
-  expect(givesWay(rpm, stefan, 'wyglad')).toBe(true)
-  expect(givesWay(synced, stefan, 'wyglad')).toBe(true)
+  expect(givesWay(rpm, stefan, 'wyglad')).toBe(false)
+  expect(givesWay(synced, stefan, 'wyglad')).toBe(false)
   expect(givesWay(repo, stefan, 'wyglad')).toBe(false)
   expect(givesWay(rpm, '{ "plugins": {} }', 'wyglad')).toBe(false)
   expect(givesWay(rpm, undefined, 'wyglad')).toBe(false)

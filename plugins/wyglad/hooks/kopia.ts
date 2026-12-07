@@ -1,8 +1,10 @@
 // Two copies of one mod on one computer: Stefan has the mods from the claude-mody repository, and from
-// 2026-12 the organization libraries of ELMI and ATERIMA install the same mods for everyone. Without a
-// guard he would get every frame, band and tool twice. The library's copy gives way to the repository's
-// copy (proposal for Stefan, 2026-12-06), so Stefan keeps his own, newer version and employees, who never
-// install from the repository, keep the library's.
+// 2026-12 the organization libraries of ELMI and ATERIMA install the same mods for everyone.
+// 0.50.0 made the library's copy silent whenever installed_plugins.json named the repository's copy. That was
+// wrong: when an organization publishes a mod, the desktop app drops the local copy ("--plugin-dir copy of
+// "wyglad" ignored: your organization requires its own copy", app log 2026-12-06), so the library's copy is the
+// only one loaded – and it went silent too. Stefan saw no frames in any session of the ELMI app (2026-12-08,
+// „mody wyświetlają się prawidłowo na wszystkich kontach, zawsze bez wyjątku”). The library's copy never gives way now.
 import type { EngineInterface } from 'claude-code'
 
 /** Was this copy loaded from an organization library (the app's rpm folder or plugins/synced)? */
@@ -11,23 +13,12 @@ export function isLibraryRoot(root: string): boolean {
   return path.includes('/rpm/') || path.includes('/plugins/synced/')
 }
 
-/** The library's copy stays silent when installed_plugins.json also names the repository's copy. */
-export function givesWay(root: string, installed: string | undefined, name: string): boolean {
-  return isLibraryRoot(root) && typeof installed === 'string' && installed.includes(`"${name}@claude-mody"`)
+/** Never: the app loads only one copy when the organization has one, so silencing it leaves no copy at all. */
+export function givesWay(_root: string, _installed: string | undefined, _name: string): boolean {
+  return false
 }
 
-async function silentOf($: EngineInterface, name: string): Promise<boolean> {
-  const root = String($.plugin.root ?? "")
-  if (!isLibraryRoot(root)) return false
-  const home = (await $.env.get('USERPROFILE').catch(() => undefined)) ?? (await $.env.get('HOME').catch(() => undefined))
-  const dir = ((await $.env.get('CLAUDE_CONFIG_DIR').catch(() => undefined)) ?? `${home}/.claude`).split('\\').join('/')
-  const installed = await $.fs.read(`${dir}/plugins/installed_plugins.json`).catch(() => undefined)
-  return givesWay(root, typeof installed === 'string' ? installed : undefined, name)
-}
-
-/** Does this copy give way? Asked once per loaded copy (the answer does not change while the app runs). */
-let asked: Promise<boolean> | undefined
-export function quiet($: EngineInterface, name: string): Promise<boolean> {
-  asked ??= silentOf($, name).catch(() => false)
-  return asked
+/** Does this copy give way? Kept as one place for every handler; always false (see above). */
+export function quiet(_$: EngineInterface, _name: string): Promise<boolean> {
+  return Promise.resolve(false)
 }
