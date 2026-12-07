@@ -577,3 +577,6 @@ Wyjątek od tygodniowego zamrożenia na słowo Stefana. Łatkę `do-wydania/proj
 
 ## 2026-12-07 skill ładnie-stefan, część B: szare guziki wracają (34B)
 Stefan w Cowork: „Gdzie są moje guziki?”, „Ja mówię o guzikach w coworku”, po obrazie z szarymi guzikami: „dokładnie takie guziki chcę mieć”. Guziki pod tabelą opcji wracają, ale spokojne: tło `--surface-2`, cienka ramka, zwykły tekst, polecany z ★; zapasowa linia „Guzik nie działa? Napisz 25A albo 25B.”. Żółte z 30C zostają wycofane.
+
+## 2026-12-07 – podwójne kopie modów w bibliotece ELMI: zostają obie (1A)
+Sprawdzone w przeglądarce na koncie „Stefan · ELMI” (tylko odczyt). Biblioteka organizacji ma każdy mod raz, wszystkie „Everyone · added by default”: wyglad 0.50.0 `plugin_01YVAMDA8u4Pi3VDSosu7h92`, projekt 0.5.0 `plugin_015vwX3cxSmtZPzKGiUWjpg8`, kolory-firmy 0.2.8 `plugin_01KMARLGMZnTC6gcHpyRTVeL`. Drugie kopie (`plugin_016f1J8T…`, `plugin_01AKcwQ3…`, `plugin_01HZXzrj…`) to „Your plugins” Stefana: wczytują się tylko u niego i są źródłem „Publish to org”. Pracownicy dostają tylko kopie z biblioteki, więc podwójnych ramek u nich nie ma. Stefan: „A: zostawić obie” – niczego nie usuwamy ani nie odpinamy.
