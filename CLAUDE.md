@@ -19,6 +19,22 @@ kontach nie muszą sobie nic przesyłać, wystarczy że obie pracują tutaj wed�
    druga instalacja modów i bez tego sesje z folderu domowego rysują starą wersją. Na koniec sprawdź w
    `~/.claude/plugins/installed_plugins.json`, że oba wpisy mają nowy numer.
 7. Stefanowi: jedno zadanie „zamknij i otwórz aplikację Claude”, bo mod ładuje się przy starcie.
+8. **Biblioteki organizacji (wyglad, projekt, kolory-firmy).** Gdy organizacja ma mod w bibliotece, aplikacja wczytuje
+   u Stefana WYŁĄCZNIE kopię z biblioteki (dziennik: „exists in both remote and local. Using remote.”, „your organization
+   requires its own copy”). Dopóki nowej wersji nie ma w bibliotece ELMI (i ATERIMA, jeśli tam jest), to konto i wszyscy
+   pracownicy zostają na starej. Każde wydanie = pytanie do Stefana o „tak” do podmiany w bibliotece (stara → nowa wersja);
+   bez tego zmiana NIE jest gotowa. Stan bibliotek na komputerze: `%LOCALAPPDATA%\Packages\Claude_*\LocalCache\Local\Claude-okno-ELMI\rpm`,
+   `%LOCALAPPDATA%\Claude-Data\*\rpm`, `~/.claude/plugins/synced`.
+9. **Sprawdzenie w żywej sesji, zanim zmiana jest gotowa** (zasada Stefana 2026-12-08: „te mody wyświetlają się prawidłowo
+   na wszystkich kontach, zawsze bez wyjątku”). Na każdym z trzech kont (Personal, ELMI, ATERIMA) w sesji aplikacji po
+   restarcie: `/wyglad stan` musi pokazać nową wersję i właściwą kopię („z repozytorium” albo „z biblioteki organizacji”)
+   oraz że mod narysował odpowiedź; do tego narzędzie `odhacz` w sesji. Szybki odpowiednik z terminala (nie zastępuje
+   aplikacji): `claude -p "/wyglad stan"` z `CLAUDE_CONFIG_DIR` każdego konta. Dziennik aplikacji
+   (`%LOCALAPPDATA%\Claude\Logs\main.log`, ELMI: `…\Claude-okno-ELMI\logs\main.log`) – którą kopię wybrała.
+   Pracownik ELMI/ATERIMA: prawdziwej sesji pracownika nie otworzymy, więc najbliższy odpowiednik, nazwany wprost w raporcie:
+   wersja w folderze `rpm` danej organizacji = nowa wersja, a kopia z biblioteki uruchomiona sama (`claude -p "/wyglad stan"
+   --plugin-dir <folder rpm modu>` w czystym folderze bez claude-mody) mówi „kopia z biblioteki organizacji” i rysuje.
+   Gdy któreś konto nie przechodzi, zmiana nie jest gotowa i Stefan dostaje to w „Nie udało się”.
 
 ## Ustalenia wyglądu (nie zmieniać bez decyzji Stefana)
 Kolorowe kropki zamiast kolorowego tekstu; tytuł ramki wewnątrz ramki z ikoną Tabler; opcje nazywane jak

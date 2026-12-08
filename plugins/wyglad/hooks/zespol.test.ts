@@ -1,7 +1,7 @@
 import { expect, mock, test } from 'claude-code/testing'
 
 import { bolds } from './drzewo'
-import { givesWay, isLibraryRoot } from './kopia'
+import { copyOf, givesWay, isLibraryRoot } from './kopia'
 
 // An answer written exactly by the text rules of the team skill "ładnie" (skills/uklad-odpowiedzi-zespol):
 // plain bold section headers, tasks "1. … – …" with steps "a)", questions "**1. …?**" with "- **A)**".
@@ -61,4 +61,13 @@ test('kopia z biblioteki organizacji nigdy się nie wycisza (aplikacja wczytuje 
   expect(givesWay(rpm, '{ "plugins": {} }', 'wyglad')).toBe(false)
   expect(givesWay(rpm, undefined, 'wyglad')).toBe(false)
   expect(givesWay(rpm, stefan, 'projekt')).toBe(false)
+})
+
+test('/wyglad stan mówi, która kopia rysuje i w jakiej wersji', () => {
+  const rpm = 'C:/Users/a/AppData/Local/Claude-Data/x/rpm/383692c1/6de9bd9f/plugin_01YV'
+  const repo = 'C:/Users/a/.claude/plugins/cache/claude-mody/wyglad/0.52.2'
+  expect(copyOf(rpm, '{ "name": "wyglad", "version": "0.52.2" }')).toBe('wersja 0.52.2, kopia z biblioteki organizacji')
+  expect(copyOf(repo, '{ "version": "0.52.2" }')).toBe('wersja 0.52.2, kopia z repozytorium')
+  expect(copyOf(repo, undefined)).toBe('wersja ?, kopia z repozytorium')
+  expect(copyOf(repo, 'zepsute')).toBe('wersja ?, kopia z repozytorium')
 })

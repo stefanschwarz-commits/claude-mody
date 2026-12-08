@@ -13,6 +13,13 @@ export function isLibraryRoot(root: string): boolean {
   return path.includes('/rpm/') || path.includes('/plugins/synced/')
 }
 
+/** Which copy is this, for "/wyglad stan": the organization library's or the repository's, and its version. */
+export function copyOf(root: string, pluginJson: string | undefined): string {
+  let version = '?'
+  try { version = String(JSON.parse(pluginJson ?? '{}').version ?? '?') } catch { /* unreadable: '?' */ }
+  return `wersja ${version}, kopia ${isLibraryRoot(root) ? 'z biblioteki organizacji' : 'z repozytorium'}`
+}
+
 /** Never: the app loads only one copy when the organization has one, so silencing it leaves no copy at all. */
 export function givesWay(_root: string, _installed: string | undefined, _name: string): boolean {
   return false

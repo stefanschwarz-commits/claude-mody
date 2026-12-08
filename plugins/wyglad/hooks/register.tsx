@@ -1,7 +1,7 @@
 import { atom, read, update } from 'claude-code'
 import type { EngineInterface, Register } from 'claude-code'
 
-import { quiet } from './kopia'
+import { copyOf, quiet } from './kopia'
 
 import type { Last, Sprawa, Stamp } from '../types'
 import { firstLine, isProgress, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
@@ -721,7 +721,11 @@ export const register: Register = on => {
     const themeOff = (await $.store.get(THEME_OFF)) === true
     const colours = themeOff ? 'Kolory aplikacji wyłączone (/wyglad motyw on).' : `Kolory aplikacji: konto ${motyw.account ?? 'nieznane'}, ${motyw.note}.`
     const asked = arg === 'off' || arg === 'on' ? ' Wyglądu nie da się wyłączyć: jest włączony zawsze, we wszystkich sesjach.' : ''
-    return { text: `Wygląd odpowiedzi włączony zawsze.${asked} ${seen} ${colours}` }
+    // Which copy draws (library or repository) and its version: the live check after every release (CLAUDE.md).
+    const root = String($.plugin.root ?? '')
+    const manifest = await $.fs.read(`${root}/.claude-plugin/plugin.json`).catch(() => undefined)
+    const copy = copyOf(root, typeof manifest === 'string' ? manifest : undefined)
+    return { text: `Wygląd odpowiedzi włączony zawsze (${copy}).${asked} ${seen} ${colours}` }
   })
 
   // Remember the last answer for the band above the prompt.
