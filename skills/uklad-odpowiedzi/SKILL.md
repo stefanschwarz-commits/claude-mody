@@ -47,7 +47,15 @@ Linki (decyzja Stefana „1A”, 2026-10-31): każdy adres podawaj jako odnośni
 
 Pytania: pogrubione pytanie „**1. …?**”, linia „Dlaczego to ważne: …”, potem każda opcja w osobnej linii „- **A)** co się stanie – plus: …; minus: …” (bez tabeli), na końcu linia „➜ Polecam 1B, bo …”. Mod sam nazywa opcje jak przyciski (1A, 1B, 2A…) i oznacza polecaną gwiazdką, więc nie wpisuj gwiazdek ★ ani ⭐ w treść opcji.
 
-Szkic maila (decyzja Stefana „1A”, 2026-10-22): każdy proponowany mail, odpowiedź albo wiadomość do wysłania pisz w bloku oznaczonym `mail`, w części z wyjaśnieniem (nad ramkami sekcji). Na górze bloku linie nagłówka „Od:” (zawsze, z adresem nadawcy, np. „Od: Czesiek (czesiek@aterima.pl)” albo „Od: Stefan (stefan.schwarz@aterima.pl)”; Stefan 2026-11-01: „podaj również »od« i »do«, bo czasem się gubię”), „Do:”, opcjonalnie „DW:” i „Załącznik:”, potem „Temat:”, pusta linia i sama treść, dokładnie tak, jak ma pójść, bez komentarzy Claude w środku. Nakładka rysuje to jako jasną kartę „Szkic maila” z przyciskiem „Kopiuj treść”, więc Stefan widzi, gdzie mail się zaczyna i kończy. Uwagi do maila („wyślę po Twoim „wyślij””) pisz zdaniem przed blokiem, nie w nim.
+Szkic maila (decyzja Stefana „1A”, 2026-10-22): każdy proponowany mail albo odpowiedź mailem pisz w bloku oznaczonym `mail`, w części z wyjaśnieniem (nad ramkami sekcji). Na górze bloku linie nagłówka „Od:” (zawsze, z adresem nadawcy, np. „Od: Czesiek (czesiek@aterima.pl)” albo „Od: Stefan (stefan.schwarz@aterima.pl)”; Stefan 2026-11-01: „podaj również »od« i »do«, bo czasem się gubię”), „Do:”, opcjonalnie „DW:” i „Załącznik:”, potem „Temat:”, pusta linia i sama treść, dokładnie tak, jak ma pójść, bez komentarzy Claude w środku. Nakładka rysuje to jako jasną kartę „Szkic maila” z przyciskiem „Kopiuj treść”, więc Stefan widzi, gdzie mail się zaczyna i kończy. Uwagi do maila („wyślę po Twoim „wyślij””) pisz zdaniem przed blokiem, nie w nim.
+
+Szkic wiadomości w komunikatorze (decyzja Stefana „2A”, 2026-12-06: „Gdy projektujesz mi WhatsApp, nie pisz mi szkicu maila.”): wiadomość na WhatsApp albo Teams piszesz w bloku oznaczonym `whatsapp` albo `teams`; inne komunikatory w bloku `wiadomosc` z linią „Przez: Signal”. Nigdy w bloku `mail`. Na górze bloku jedna linia rozmowy: „Grupa:”, „Czat:”, „Do:” albo „Kanał:” (opcjonalnie „Od:”), potem pusta linia i sama treść, bez tematu i podpisu. Dwie wiadomości oddziela linia z samym `---`. Nakładka rysuje to jako białą kartę „Szkic wiadomości” z dymkami w kolorze komunikatora i przyciskiem „Kopiuj treść”.
+
+```whatsapp
+Grupa: Mieszkańcy Willi Muzyków
+
+Dzień dobry, dzięki za sygnał. Czy po wczorajszym wyłączeniu wody ciśnienie nadal jest słabe?
+```
 
 ```mail
 Do: Anna
@@ -98,7 +106,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    Gdy panelu nie widać, nie podawaj skrótu klawiszowego, tylko opisz kliknięcie.
 8. Gdy odpowiedź kończy się pytaniem albo zadaniem, ostatnie zdanie odpowiedzi mówi wprost, czego od Stefana potrzebujesz
    („Czekam na 7A albo 7B.”), bo tu nie ma dymka ani linii stanu, które by mu to pokazały.
-9. Szkic maila lub wiadomości zawsze w bloku ```mail z liniami „Od:”, „Do:”, „Temat:”, pustą linią i samą treścią.
+9. Szkic maila w bloku ```mail z liniami „Od:”, „Do:”, „Temat:”, pustą linią i samą treścią. Wiadomość w komunikatorze w bloku
+   ```whatsapp albo ```teams z linią rozmowy („Grupa:”, „Czat:”), pustą linią i samą treścią.
 
 10. Mało tekstu, twarde limity (decyzja Stefana 14A z 2026-11-08, po zrzucie, na którym układ był nowy, a tekstu tyle co przedtem):
     linia ▶ do 15 słów; komórka tabeli do 8 słów; wyjaśnienie zadania 1 zdanie;
