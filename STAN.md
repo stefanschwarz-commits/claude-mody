@@ -13,7 +13,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 
 | Sprawa | Status | Następny krok | Kto |
 |---|---|---|---|
-| Mody zawsze widoczne (2026-12-08) | Przyczyna: biblioteka ELMI ma wyglad 0.50.0/projekt 0.5.0 (wyciszanie), aplikacja ELMI wczytuje tylko ją; ATERIMA bez wyglad/projekt w bibliotece. wyglad 0.52.2 (`/wyglad stan` mówi, która kopia) | Podmiana w bibliotece ELMI 0.50.0→0.52.2 i 0.5.0→0.6.1 po „tak” Stefana; ATERIMA – osobna decyzja | Stefan |
+| Mody zawsze widoczne (2026-12-08) | Przyczyna: biblioteka ELMI ma wyglad 0.50.0/projekt 0.5.0 (wyciszanie), aplikacja ELMI wczytuje tylko ją; ATERIMA bez wyglad/projekt w bibliotece. wyglad 0.52.2 (`/wyglad stan` mówi, która kopia) | „Tak” Stefana (1A) jest; polecenie w kolejce konta ELMI – Centrum ELMI wykonuje po „Wykonaj polecenia z kolejki”; ATERIMA – osobna decyzja | Centrum ELMI |
 | Mod `dzwiek` 0.1.0 (dźwięk na koniec pracy i przy pytaniu) | Działa | — | — |
 | Mod `projekt` 0.2.0 (pasek nad polem: konto Claude, tytuł sesji, „ostatnio” od ostatniej wiadomości Stefana, najpilniejsza sprawa z STAN.md ze stanem czeka / w toku; sekcje „Czeka”, „W toku / czeka”, „Następne tematy”) | Działa, dzieli pasek z innymi modami | — | — |
 | Mod `komputer` 0.2.0 (bez hooków; znaczek 💻 i kółeczko ◦ za tytułem sesji otwartych przez Claude robi hook z ustawień `~/.claude/hooks/znaczek-komputer.js`) | Zainstalowany; do sprawdzenia w nowej sesji i w sesji z zadania zaplanowanego | Stefan otwiera nową sesję, pisze dwie wiadomości i patrzy na tytuł | Stefan |
