@@ -28,12 +28,13 @@ kontach nie muszą sobie nic przesyłać, wystarczy że obie pracują tutaj wed�
 9. **Sprawdzenie w żywej sesji, zanim zmiana jest gotowa** (zasada Stefana 2026-12-08: „te mody wyświetlają się prawidłowo
    na wszystkich kontach, zawsze bez wyjątku”). Na każdym z trzech kont (Personal, ELMI, ATERIMA) w sesji aplikacji po
    restarcie: `/wyglad stan` musi pokazać nową wersję i właściwą kopię („z repozytorium” albo „z biblioteki organizacji”)
-   oraz że mod narysował odpowiedź; do tego narzędzie `odhacz` w sesji. Szybki odpowiednik z terminala (nie zastępuje
-   aplikacji): `claude -p "/wyglad stan"` z `CLAUDE_CONFIG_DIR` każdego konta. Dziennik aplikacji
-   (`%LOCALAPPDATA%\Claude\Logs\main.log`, ELMI: `…\Claude-okno-ELMI\logs\main.log`) – którą kopię wybrała.
+   oraz że mod narysował odpowiedź; do tego narzędzie `odhacz` w sesji. Terminal tego nie zastąpi (`claude -p` nie wykonuje
+   poleceń modów), daje tylko wstęp: `claude plugin list` (wersja) i `claude -p "Wypisz narzędzia mcp__wyglad"` z `CLAUDE_CONFIG_DIR`
+   każdego konta. Którą kopię wybrała aplikacja: dziennik `%LOCALAPPDATA%\Claude\Logs\main.log` (ELMI:
+   `%LOCALAPPDATA%\Packages\Claude_*\LocalCache\Local\Claude-okno-ELMI\logs\main.log`). Sesje aplikacji z ostatniej doby bez `odhacz`
+   w zapisie (`~/.claude/projects/**/*.jsonl`, pomijając subagents) = mod tam nie działa.
    Pracownik ELMI/ATERIMA: prawdziwej sesji pracownika nie otworzymy, więc najbliższy odpowiednik, nazwany wprost w raporcie:
-   wersja w folderze `rpm` danej organizacji = nowa wersja, a kopia z biblioteki uruchomiona sama (`claude -p "/wyglad stan"
-   --plugin-dir <folder rpm modu>` w czystym folderze bez claude-mody) mówi „kopia z biblioteki organizacji” i rysuje.
+   folder `rpm` danej organizacji ma nową wersję, a jej `hooks/kopia.ts` ma `givesWay` = false (kopia z biblioteki sama rysuje).
    Gdy któreś konto nie przechodzi, zmiana nie jest gotowa i Stefan dostaje to w „Nie udało się”.
 
 ## Ustalenia wyglądu (nie zmieniać bez decyzji Stefana)
