@@ -1,5 +1,9 @@
 # PRZEKAZANIE — sesja „💻 🏡 🎙️ Mody i skille” (górna część 2026-11-30; niżej starsze z 2026-11-11)
 
+## DO ZROBIENIA (2026-12-08 02:50): szare guziki na ELMI i ATERIMA (34B)
+- Stefan: „Żądam przywrócenia przycisków.” Wgrać przez Replace aktualne `ładnie-stefan` (punkt 13 i 17 części B: szare guziki,
+  zawsze w blokach) oraz `ładnie` zespołu (szare guziki) na ELMI i ATERIMA. Personal dostaje kartą w sesji chmurowej.
+
 ## STAN NA 2026-11-30 (czytaj najpierw; sesja zużyta: dwa streszczenia)
 - Rola: sesja GŁÓWNA konta Personal (reguła `sesje-glowne-nie-wykonuja.md`): pracę oddaje sesji zależnej; sama odpowiada, sprawdza stan,
   przekazuje decyzje. Wersje modów, skille, decyzje: `STAN.md`, ostatnie wpisy `DECYZJE.md`, `CLAUDE.md`.
