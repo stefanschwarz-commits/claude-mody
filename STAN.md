@@ -7,7 +7,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 
 | Zmiana | Stan | Uwagi |
 |---|---|---|
-| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory), ciemne okno komunikatora w wyglad 0.54.0 | 0.53.0 (jasne okno „1C”) wydana 2026-12-10; tego samego dnia Stefan chciał ciemny WhatsApp – „1B” (szary pasek, czarne tło rozmowy, plakietka „Szkic – jeszcze nie wysłany”) wydany jako 0.54.0 | Podmiana w bibliotece ELMI 0.52.2 → 0.54.0: Stefan „Tak, podmień”, polecenie w kolejce konta ELMI (czeka na wykonanie przez Centrum ELMI); sprawdzenie w żywej sesji na trzech kontach po restarcie |
+| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory), ciemne okno komunikatora w wyglad 0.54.0 | 0.53.0 (jasne okno „1C”) wydana 2026-12-10; tego samego dnia Stefan chciał ciemny WhatsApp – „1B” (szary pasek, czarne tło rozmowy, plakietka „Szkic – jeszcze nie wysłany”) wydany jako 0.54.0 | Biblioteka ELMI: wyglad 0.54.0 opublikowany 2026-12-10 (Stefan „Tak, podmień”; Publish to org z kopii Stefana, „No change to access”, Added by default); sprawdzenie w żywej sesji ELMI po restarcie aplikacji czeka na Stefana |
 | Reguła `wyglad-uklad-odpowiedzi.md` jako krótkie odesłanie do skilla ładnie-stefan (zmiana `do-reguly.py`) | Propozycja, czeka na brzmienie od „Instrukcji dla Claude” i „tak” Stefana | Ryzyko: reguła jest jedynym źródłem tekstu układu dla sesji, w których skill się nie wczyta (wpis 0.24.0) – skrót nie może usunąć części A |
 
 

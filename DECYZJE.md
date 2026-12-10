@@ -612,3 +612,6 @@ Stefan o 0.53.0: „Nie wiem, jakoś to nie wygląda dobrze. Poza tym niech wygl
 
 ## 2026-12-10 – zgoda na podmianę wyglad 0.54.0 w bibliotece ELMI
 Stefan: „Tak, podmień” (odpowiedź na pytanie o podmianę 0.52.2 → 0.54.0 w bibliotece ELMI). Polecenie zapisane w kolejce konta ELMI (`_przeprowadzka-elmi\skrzynka\polecenia-dla-elmi\2026-12-10-1200-podmiana-wyglad-0540-w-bibliotece-elmi.md`); wykonuje Centrum Dowodzenia ELMI po „Wykonaj polecenia z kolejki”. Poprawka blokady literówek zgody nadal czeka na osobne „tak”.
+
+## 2026-12-10 – biblioteka ELMI: wyglad 0.54.0 opublikowany (Stefan: „Tak, podmień”)
+Wykonanie polecenia z kolejki konta ELMI (sesja poboczna Centrum Dowodzenia ELMI). `git pull`: d577d03/fb32829, plugin.json = 0.54.0. PublishPlugin (replace) wgrał 0.54.0 na półkę Stefana (`plugin_016f1J8TCVNqHGjyeewmSQAA`), a publikację do organizacji odrzucił („installs-for-members”), jak przy 0.52.2. Potem na stronie kopii „Publish to org”: wersja 0.54.0, „No change to access”. Strona modu organizacji (`plugin_01YVAMDA8u4Pi3VDSosu7h92`): v0.54.0, Added by default. Innych modów nie ruszano, biblioteki ATERIMA też nie. Sprawdzenie w żywej sesji (krok 9 CLAUDE.md) po restarcie aplikacji ELMI.
