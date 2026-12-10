@@ -609,3 +609,6 @@ Sprawdzenie po restarcie aplikacji ELMI (2026-12-10): folder `rpm` ma wyglad 0.5
 
 ## 2026-12-10 – wyglad 0.54.0: karta „Szkic wiadomości” jak WhatsApp w trybie ciemnym (Stefan: „1B”)
 Stefan o 0.53.0: „Nie wiem, jakoś to nie wygląda dobrze. Poza tym niech wygląda jak WhatsApp w trybie ciemnym.” Pokazane obok siebie: obecna 0.53.0, A (jedna ciemna karta) i B (okno z szarym paskiem i czarnym tłem rozmowy, plakietka „Szkic – jeszcze nie wysłany”); wybrał B. Kolory WhatsApp ciemny: ramka i pasek #202C33, rozmowa #0B141A, dymek #005C4B, tekst #E9EDEF, szary #8696A0; Teams ciemny analogicznie (#292929, #1F1F1F, dymek #3D3E66). Dymek najwyżej 65% szerokości z dopiskiem „szkic 🕓”; ramka w kolorze tła (bez podwójnej ramki z 0.53.0); przycisk kopiowania zwykły, nie biały „primary”. Biblioteka ELMI (dziś 0.52.2) dopiero po „tak” Stefana, od razu do 0.54.0.
+
+## 2026-12-10 – zgoda na podmianę wyglad 0.54.0 w bibliotece ELMI
+Stefan: „Tak, podmień” (odpowiedź na pytanie o podmianę 0.52.2 → 0.54.0 w bibliotece ELMI). Polecenie zapisane w kolejce konta ELMI (`_przeprowadzka-elmi\skrzynka\polecenia-dla-elmi\2026-12-10-1200-podmiana-wyglad-0540-w-bibliotece-elmi.md`); wykonuje Centrum Dowodzenia ELMI po „Wykonaj polecenia z kolejki”. Poprawka blokady literówek zgody nadal czeka na osobne „tak”.
