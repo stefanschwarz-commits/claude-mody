@@ -1,7 +1,7 @@
 import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
-import { chatsOf, mailsOf } from './register'
+import { chatsOf, initialsOf, mailsOf } from './register'
 
 const WODA = [
   '▶ **Odpowiedź do sąsiadów gotowa.**',
@@ -76,7 +76,25 @@ for (const surface of ['terminal', 'desktop'] as const) {
     expect(await ui.find({ type: 'Text', text: 'Anna' })).toBeDefined()
     expect(await ui.find({ type: 'Button', text: 'Kopiuj treść' })).toBeDefined()
   })
+
+  test(`karta jak okno komunikatora: pasek z inicjałami, rozmowa na górze, wyraźny przycisk (${surface})`, async ($, on) => {
+    setup(on)
+    const text = ['▶ **Poprawka adresu.**', '', '```whatsapp', 'Czat: Piotr Stolarczyk', '', 'Poprawka: mieszkam pod numerem 4.', '```'].join('\n')
+    const ui = await $.ui.mount({ plugin: 'wyglad', surface, component: 'AssistantMessage', props: { text, isFirstOfReply: true } as never })
+    expect(await ui.find({ type: 'Text', text: 'PS' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'Piotr Stolarczyk' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'Czat:' })).toBeUndefined()
+    const button = (await ui.find({ type: 'Button', text: 'Kopiuj treść' })) as { props?: { variant?: string } } | undefined
+    expect(button?.props?.variant).toBe('primary')
+  })
 }
+
+test('inicjały do kółka w pasku', () => {
+  expect(initialsOf('Piotr Stolarczyk')).toBe('PS')
+  expect(initialsOf('Mieszkańcy Willi Muzyków')).toBe('MM')
+  expect(initialsOf('Anna')).toBe('A')
+  expect(initialsOf('„Zespół ELMI”')).toBe('ZE')
+})
 
 test('„Kopiuj wiadomość 2” kopiuje samą drugą wiadomość', async ($, on) => {
   setup(on)

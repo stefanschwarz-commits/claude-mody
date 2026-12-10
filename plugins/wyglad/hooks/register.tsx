@@ -216,12 +216,19 @@ export function mailsOf(text: string): { rest: string; mails: Mail[] } {
 export type Chat = { app: string; headers: [string, string][]; messages: string[] }
 const CHAT_HEADER = /^(Do|Rozmowa|Grupa|Czat|Kanał|Kanal|Od|Przez|Komunikator)\s*:\s*(.*)$/i
 const CHAT_APPS: Record<string, string> = { whatsapp: 'WhatsApp', teams: 'Teams', signal: 'Signal', messenger: 'Messenger', telegram: 'Telegram', sms: 'SMS' }
-// The messenger's own colour for the badge, the frame and the bubbles.
-export const CHAT_COLORS: Record<string, { edge: string; bubble: string; badge: string }> = {
-  WhatsApp: { edge: '#25D366', bubble: '#D9FDD3', badge: '#1DA851' },
-  Teams: { edge: '#6264A7', bubble: '#E8EBFA', badge: '#6264A7' },
+// The messenger's own window (Stefan 2026-12-10, „1C”): its dark bar with the conversation on top,
+// its chat background below, the bubbles on the right as sent messages.
+export const CHAT_COLORS: Record<string, { bar: string; barSub: string; wall: string; bubble: string }> = {
+  WhatsApp: { bar: '#075E54', barSub: '#BFE3DC', wall: '#EFEAE2', bubble: '#D9FDD3' },
+  Teams: { bar: '#464775', barSub: '#D4D5EE', wall: '#F5F5F5', bubble: '#E8EBFA' },
 }
-const CHAT_DEFAULT = { edge: '#5B8DEF', bubble: '#E7F0FD', badge: '#3D6FD1' }
+const CHAT_DEFAULT = { bar: '#2F5DA8', barSub: '#D3E0F5', wall: '#F2F4F8', bubble: '#E7F0FD' }
+
+// Initials for the round avatar in the bar: „Piotr Stolarczyk” → „PS”, „Mieszkańcy Willi Muzyków” → „MW”.
+export function initialsOf(name: string): string {
+  const words = name.replace(/[„”"]/g, '').split(/\s+/).filter(w => /^\p{L}/u.test(w))
+  return ((words[0]?.[0] ?? '?') + (words.length > 1 ? words[words.length - 1][0] : '')).toUpperCase()
+}
 
 // Takes the messenger drafts out of a text, so they can be drawn as cards of their own.
 export function chatsOf(text: string): { rest: string; chats: Chat[] } {
@@ -1048,39 +1055,41 @@ export const register: Register = on => {
         {chatsOf(mailsOf(plain.map(part => part.body).join('\n\n')).rest).chats.map((chat, i) => {
           const c = CHAT_COLORS[chat.app] ?? CHAT_DEFAULT
           const many = chat.messages.length > 1
+          // The conversation names the bar; „Od:” and other lines go small under it.
+          const talk = chat.headers.find(([label]) => label !== 'Od')
+          const others = chat.headers.filter(h => h !== talk)
+          const name = talk?.[1] ?? chat.app
           return (
-            <Box key={`${key}-chat${i}`} flexDirection="column" borderStyle="round" borderColor={c.edge} backgroundColor="#FFFFFF" paddingX={1} gap={1}>
-              <Box flexDirection="row" gap={1}>
-                {icon(els, e.surface, 'message', c.edge, '💬')}
-                <Text bold color={PAPER.ink}>Szkic wiadomości</Text>
-                <Box backgroundColor={c.badge} paddingX={1}>
-                  <Text bold color="#FFFFFF">{chat.app}</Text>
+            <Box key={`${key}-chat${i}`} flexDirection="column" borderStyle="round" borderColor={c.bar} overflow="hidden">
+              <Box flexDirection="row" gap={1} backgroundColor={c.bar} paddingX={1} alignItems="center">
+                <Box borderStyle="round" borderColor={c.barSub} backgroundColor={c.barSub} paddingX={1} flexShrink={0}>
+                  <Text bold color={c.bar}>{initialsOf(name)}</Text>
+                </Box>
+                <Box flexDirection="column">
+                  <Text bold color="#FFFFFF">{name}</Text>
+                  <Box flexDirection="row" gap={1}>
+                    <Text color={c.barSub}>Szkic wiadomości</Text>
+                    <Text color={c.barSub}>·</Text>
+                    <Text color={c.barSub}>{chat.app}</Text>
+                    {others.map(([label, value], j) => (
+                      <Text key={`${key}-chat${i}-h${j}`} color={c.barSub}>{`· ${label}: ${value}`}</Text>
+                    ))}
+                  </Box>
                 </Box>
               </Box>
-              {chat.headers.length > 0 ? (
-                <Box flexDirection="column">
-                  {chat.headers.map(([label, value], j) => (
-                    <Box key={`${key}-chat${i}-h${j}`} flexDirection="row" gap={1}>
-                      <Text color={PAPER.label}>{`${label}:`}</Text>
-                      <Text color={PAPER.ink} bold={label !== 'Od'}>{value}</Text>
-                    </Box>
-                  ))}
-                </Box>
-              ) : null}
+              <Box flexDirection="column" backgroundColor={c.wall} paddingX={1} paddingY={1} gap={1}>
               {chat.messages.map((message, j) => (
-                <Box key={`${key}-chat${i}-m${j}`} flexDirection="column" gap={1}>
-                  <Box flexDirection="row">
-                    <Box width={4} flexShrink={0} />
-                    <Box flexDirection="column" flexGrow={1} backgroundColor={c.bubble} paddingX={1} paddingY={1} gap={1}>
-                      {message.split(/\r?\n[ \t]*\r?\n/).map((paragraph, k) => (
-                        <Text key={`${key}-chat${i}-m${j}-p${k}`} color={PAPER.ink}>{paragraph}</Text>
-                      ))}
-                    </Box>
+                <Box key={`${key}-chat${i}-m${j}`} flexDirection="column" alignItems="flex-end" gap={1}>
+                  <Box flexDirection="column" width="75%" backgroundColor={c.bubble} borderStyle="round" borderColor={c.bubble} paddingX={1} gap={1}>
+                    {message.split(/\r?\n[ \t]*\r?\n/).map((paragraph, k) => (
+                      <Text key={`${key}-chat${i}-m${j}-p${k}`} color={PAPER.ink}>{paragraph}</Text>
+                    ))}
                   </Box>
                   {many || j === chat.messages.length - 1 ? (
                     <Box>
                       <Button
                         key={`${key}-chat${i}-m${j}-copy`}
+                        variant="primary"
                         label={many ? `Kopiuj wiadomość ${j + 1}` : 'Kopiuj treść'}
                         onPress={(press: { surface?: string }) =>
                           void $.ui
@@ -1093,6 +1102,7 @@ export const register: Register = on => {
                   ) : null}
                 </Box>
               ))}
+              </Box>
             </Box>
           )
         })}

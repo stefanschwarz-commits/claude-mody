@@ -7,7 +7,7 @@ Wygląd modów (wyglad, kolory-firmy, pasek z marką w modzie projekt) jest zamr
 
 | Zmiana | Stan | Uwagi |
 |---|---|---|
-| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory) w modzie wyglad 0.52.0 | Wydana od razu 2026-12-06 (Stefan: „Wydaj od razu”), zainstalowana na trzech kontach | Przejście reguł, skilla stylu i haka `blokada-poczta-asystentow.py` na nowy blok – „Instrukcje dla Claude”, hak po „tak” Stefana |
+| Karta „Szkic wiadomości” (WhatsApp, Teams i inne komunikatory), wygląd okna komunikatora w wyglad 0.53.0 | 0.52.0 wydana 2026-12-06; 2026-12-10 nowy wygląd „1C” (pasek z inicjałami, tło rozmowy, dymek z prawej) wydany na trzech kontach | Podmiana w bibliotece ELMI przez kolejkę konta ELMI; hak i reguły przeszły na nowy blok 2026-12-08 |
 | Reguła `wyglad-uklad-odpowiedzi.md` jako krótkie odesłanie do skilla ładnie-stefan (zmiana `do-reguly.py`) | Propozycja, czeka na brzmienie od „Instrukcji dla Claude” i „tak” Stefana | Ryzyko: reguła jest jedynym źródłem tekstu układu dla sesji, w których skill się nie wczyta (wpis 0.24.0) – skrót nie może usunąć części A |
 
 
