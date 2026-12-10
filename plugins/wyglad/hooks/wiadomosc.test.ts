@@ -77,7 +77,7 @@ for (const surface of ['terminal', 'desktop'] as const) {
     expect(await ui.find({ type: 'Button', text: 'Kopiuj treść' })).toBeDefined()
   })
 
-  test(`karta jak okno komunikatora: pasek z inicjałami, rozmowa na górze, wyraźny przycisk (${surface})`, async ($, on) => {
+  test(`karta jak ciemne okno komunikatora: pasek z inicjałami, plakietka szkicu, spokojny przycisk (${surface})`, async ($, on) => {
     setup(on)
     const text = ['▶ **Poprawka adresu.**', '', '```whatsapp', 'Czat: Piotr Stolarczyk', '', 'Poprawka: mieszkam pod numerem 4.', '```'].join('\n')
     const ui = await $.ui.mount({ plugin: 'wyglad', surface, component: 'AssistantMessage', props: { text, isFirstOfReply: true } as never })
@@ -85,7 +85,9 @@ for (const surface of ['terminal', 'desktop'] as const) {
     expect(await ui.find({ type: 'Text', text: 'Piotr Stolarczyk' })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: 'Czat:' })).toBeUndefined()
     const button = (await ui.find({ type: 'Button', text: 'Kopiuj treść' })) as { props?: { variant?: string } } | undefined
-    expect(button?.props?.variant).toBe('primary')
+    expect(button).toBeDefined()
+    expect(button?.props?.variant).not.toBe('primary')
+    expect(await ui.find({ type: 'Text', text: 'Szkic – jeszcze nie wysłany' })).toBeDefined()
   })
 }
 

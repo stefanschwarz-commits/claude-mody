@@ -216,13 +216,15 @@ export function mailsOf(text: string): { rest: string; mails: Mail[] } {
 export type Chat = { app: string; headers: [string, string][]; messages: string[] }
 const CHAT_HEADER = /^(Do|Rozmowa|Grupa|Czat|Kanał|Kanal|Od|Przez|Komunikator)\s*:\s*(.*)$/i
 const CHAT_APPS: Record<string, string> = { whatsapp: 'WhatsApp', teams: 'Teams', signal: 'Signal', messenger: 'Messenger', telegram: 'Telegram', sms: 'SMS' }
-// The messenger's own window (Stefan 2026-12-10, „1C”): its dark bar with the conversation on top,
-// its chat background below, the bubbles on the right as sent messages.
-export const CHAT_COLORS: Record<string, { bar: string; barSub: string; wall: string; bubble: string }> = {
-  WhatsApp: { bar: '#075E54', barSub: '#BFE3DC', wall: '#EFEAE2', bubble: '#D9FDD3' },
-  Teams: { bar: '#464775', barSub: '#D4D5EE', wall: '#F5F5F5', bubble: '#E8EBFA' },
+// The messenger's own window in dark mode (Stefan 2026-12-10: „niech wygląda jak WhatsApp w trybie ciemnym”, „1B”):
+// a grey bar with the avatar and the conversation, under it the black chat inside the same frame,
+// a „Szkic” badge like a date in the chat, the bubbles on the right as sent messages.
+type ChatPalette = { frame: string; wall: string; bubble: string; ink: string; sub: string; avatar: string; badge: string }
+export const CHAT_COLORS: Record<string, ChatPalette> = {
+  WhatsApp: { frame: '#202C33', wall: '#0B141A', bubble: '#005C4B', ink: '#E9EDEF', sub: '#8696A0', avatar: '#6A7175', badge: '#182229' },
+  Teams: { frame: '#292929', wall: '#1F1F1F', bubble: '#3D3E66', ink: '#FFFFFF', sub: '#ADADAD', avatar: '#4F52B2', badge: '#2E2E2E' },
 }
-const CHAT_DEFAULT = { bar: '#2F5DA8', barSub: '#D3E0F5', wall: '#F2F4F8', bubble: '#E7F0FD' }
+const CHAT_DEFAULT: ChatPalette = { frame: '#1F2A3A', wall: '#111822', bubble: '#2F5DA8', ink: '#EEF2F8', sub: '#93A1B5', avatar: '#5B6B82', badge: '#1A2433' }
 
 // Initials for the round avatar in the bar: „Piotr Stolarczyk” → „PS”, „Mieszkańcy Willi Muzyków” → „MW”.
 export function initialsOf(name: string): string {
@@ -1050,8 +1052,8 @@ export const register: Register = on => {
             </Box>
           </Box>
         ))}
-        {/* A messenger draft is not a mail (Stefan 2026-12-06, „2A”): a white card in the messenger's colour,
-            on top only its name and the conversation, then each message as its own bubble with its own copy. */}
+        {/* A messenger draft is not a mail (Stefan 2026-12-06, „2A”): the messenger's dark window (2026-12-10, „1B”),
+            on top its name and the conversation, then each message as its own bubble with its own copy. */}
         {chatsOf(mailsOf(plain.map(part => part.body).join('\n\n')).rest).chats.map((chat, i) => {
           const c = CHAT_COLORS[chat.app] ?? CHAT_DEFAULT
           const many = chat.messages.length > 1
@@ -1060,48 +1062,57 @@ export const register: Register = on => {
           const others = chat.headers.filter(h => h !== talk)
           const name = talk?.[1] ?? chat.app
           return (
-            <Box key={`${key}-chat${i}`} flexDirection="column" borderStyle="round" borderColor={c.bar} overflow="hidden">
-              <Box flexDirection="row" gap={1} backgroundColor={c.bar} paddingX={1} alignItems="center">
-                <Box borderStyle="round" borderColor={c.barSub} backgroundColor={c.barSub} paddingX={1} flexShrink={0}>
-                  <Text bold color={c.bar}>{initialsOf(name)}</Text>
+            <Box key={`${key}-chat${i}`} flexDirection="column" backgroundColor={c.frame} borderStyle="round" borderColor={c.frame} overflow="hidden">
+              <Box flexDirection="row" gap={1} paddingX={1} alignItems="center">
+                <Box borderStyle="round" borderColor={c.avatar} backgroundColor={c.avatar} paddingX={1} flexShrink={0}>
+                  <Text bold color={c.ink}>{initialsOf(name)}</Text>
                 </Box>
                 <Box flexDirection="column">
-                  <Text bold color="#FFFFFF">{name}</Text>
+                  <Text bold color={c.ink}>{name}</Text>
                   <Box flexDirection="row" gap={1}>
-                    <Text color={c.barSub}>Szkic wiadomości</Text>
-                    <Text color={c.barSub}>·</Text>
-                    <Text color={c.barSub}>{chat.app}</Text>
+                    <Text color={c.sub}>Szkic wiadomości</Text>
+                    <Text color={c.sub}>·</Text>
+                    <Text color={c.sub}>{chat.app}</Text>
                     {others.map(([label, value], j) => (
-                      <Text key={`${key}-chat${i}-h${j}`} color={c.barSub}>{`· ${label}: ${value}`}</Text>
+                      <Text key={`${key}-chat${i}-h${j}`} color={c.sub}>{`· ${label}: ${value}`}</Text>
                     ))}
                   </Box>
                 </Box>
               </Box>
-              <Box flexDirection="column" backgroundColor={c.wall} paddingX={1} paddingY={1} gap={1}>
-              {chat.messages.map((message, j) => (
-                <Box key={`${key}-chat${i}-m${j}`} flexDirection="column" alignItems="flex-end" gap={1}>
-                  <Box flexDirection="column" width="75%" backgroundColor={c.bubble} borderStyle="round" borderColor={c.bubble} paddingX={1} gap={1}>
-                    {message.split(/\r?\n[ \t]*\r?\n/).map((paragraph, k) => (
-                      <Text key={`${key}-chat${i}-m${j}-p${k}`} color={PAPER.ink}>{paragraph}</Text>
-                    ))}
+              <Box flexDirection="column" backgroundColor={c.wall} borderStyle="round" borderColor={c.wall} paddingX={1} paddingY={1} gap={1}>
+                <Box flexDirection="row" justifyContent="center">
+                  <Box backgroundColor={c.badge} borderStyle="round" borderColor={c.badge} paddingX={1}>
+                    <Text color={c.sub}>Szkic – jeszcze nie wysłany</Text>
                   </Box>
-                  {many || j === chat.messages.length - 1 ? (
-                    <Box>
-                      <Button
-                        key={`${key}-chat${i}-m${j}-copy`}
-                        variant="primary"
-                        label={many ? `Kopiuj wiadomość ${j + 1}` : 'Kopiuj treść'}
-                        onPress={(press: { surface?: string }) =>
-                          void $.ui
-                            .copy({ text: message, surface: press?.surface as never })
-                            .then(out => $.ui.toast(out.isCopied ? 'Skopiowałem treść wiadomości.' : 'Nie udało się skopiować; zaznacz treść myszą.'))
-                            .catch(() => undefined)
-                        }
-                      />
-                    </Box>
-                  ) : null}
                 </Box>
-              ))}
+                {chat.messages.map((message, j) => (
+                  <Box key={`${key}-chat${i}-m${j}`} flexDirection="column" alignItems="flex-end" gap={1}>
+                    <Box flexDirection="row" width="65%" justifyContent="flex-end">
+                      <Box flexDirection="column" backgroundColor={c.bubble} borderStyle="round" borderColor={c.bubble} paddingX={1} gap={1}>
+                        {message.split(/\r?\n[ \t]*\r?\n/).map((paragraph, k) => (
+                          <Text key={`${key}-chat${i}-m${j}-p${k}`} color={c.ink}>{paragraph}</Text>
+                        ))}
+                        <Box flexDirection="row" justifyContent="flex-end">
+                          <Text color={c.sub}>szkic 🕓</Text>
+                        </Box>
+                      </Box>
+                    </Box>
+                    {many || j === chat.messages.length - 1 ? (
+                      <Box>
+                        <Button
+                          key={`${key}-chat${i}-m${j}-copy`}
+                          label={many ? `Kopiuj wiadomość ${j + 1}` : 'Kopiuj treść'}
+                          onPress={(press: { surface?: string }) =>
+                            void $.ui
+                              .copy({ text: message, surface: press?.surface as never })
+                              .then(out => $.ui.toast(out.isCopied ? 'Skopiowałem treść wiadomości.' : 'Nie udało się skopiować; zaznacz treść myszą.'))
+                              .catch(() => undefined)
+                          }
+                        />
+                      </Box>
+                    ) : null}
+                  </Box>
+                ))}
               </Box>
             </Box>
           )
