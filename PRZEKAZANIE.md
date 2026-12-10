@@ -1,4 +1,23 @@
-# PRZEKAZANIE — sesja „💻 🏡 🎙️ Mody i skille” (górna część 2026-11-30; niżej starsze z 2026-11-11)
+# PRZEKAZANIE — sesja „💻 🏡 🎙️ Mody i skille” (górna część 2026-12-08; niżej starsze)
+
+## STAN NA 2026-12-08 (czytaj najpierw; poprzedniczka zużyta: dwa streszczenia)
+- Rola bez zmian: sesja GŁÓWNA, pracę oddaje sesjom zależnym (hak granica-centrum blokuje jej Bash).
+- Wydane i na trzech kontach: wyglad 0.49.0 (zawsze włączony), 0.51.0 (przewijany panel „Moje sprawy”), 0.52.0/0.52.1 (karta
+  „Szkic wiadomości” dla WhatsApp/Teams, blok `whatsapp`/`teams`), projekt 0.6.0/0.6.1 (plakietka długiej sesji żółta/czerwona w jednej
+  linii, decyzja „2A”). Stefan: „Wydaj to od razu” (wyjątek od zamrożenia tygodniowego z planu przeglądu, punkt 7).
+- Sesja zależna 📱 Wiadomości WhatsApp (`local_2b47ab55-1ab0-4c90-b661-245fb8d9257a`): skończyła; hak wysyłki przyjmuje bloki whatsapp/teams,
+  reguły przestawione (commit a08aef7). Zostało TYLKO: wgrać `ładnie-stefan` (i szare guziki 34B, sekcja niżej) w claude.ai na ELMI
+  i ATERIMA – po „tak” Stefana; o zgodę pyta ta sesja sama.
+- NOWE ZGŁOSZENIE (2026-12-08, od sesji „Przegląd uwag”), słowa Stefana: „Chciałbym raz na zawsze, żebyś nauczył się, że te mody
+  wyświetlają się prawidłowo na wszystkich kontach, zawsze bez wyjątku, ponieważ obecnie sytuacja jest dramatyczna. Systematycznie
+  poszczególne sesje na różnych kontach nie wyświetlają mi modów, a z tego, co wiem, nikt ich nie widzi w moich organizacjach.”
+  Zasada już wpisana (mody-tylko-w-repozytorium.md pkt 4). Dla nas: (1) przyczyna – kopia modów z biblioteki organizacji wycisza się,
+  gdy prywatna kopia jest tylko zainstalowana, a nie działa (tło: `C:\Projekty\_przeprowadzka-elmi\skrzynka\uwagi-stefana\wpisane\2026-12-08-1000-mody-zawsze-widoczne.md`);
+  naprawić tak, żeby wygląd był w każdej sesji Stefana na trzech kontach i u pracowników ELMI i ATERIMA; (2) od teraz każdą zmianę modu
+  sprawdzać w żywej sesji Stefana i pracownika (ELMI, ATERIMA), zanim uznamy ją za gotową. ZLECIĆ od razu nowej sesji zależnej
+  (np. „🔧 Mody zawsze widoczne”). Powiązane: sesja „Wygląd porzucony” czekała na nazwy sesji bez ramek i wynik `/wyglad stan`.
+- Inne otwarte: skrót reguły wyglądu (do-reguly.py, część B tylko w skillu) czeka na „tak” Stefana przez „Instrukcje dla Claude”;
+  Stefan ma zamknąć i otworzyć aplikację po wydaniach; pasek na Jerzym czeka na zrzut.
 
 ## DO ZROBIENIA (2026-12-08 02:50): szare guziki na ELMI i ATERIMA (34B)
 - Stefan: „Żądam przywrócenia przycisków.” Wgrać przez Replace aktualne `ładnie-stefan` (punkt 13 i 17 części B: szare guziki,
