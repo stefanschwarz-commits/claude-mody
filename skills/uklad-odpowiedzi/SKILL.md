@@ -43,7 +43,7 @@ W „Zadania dla Ciebie” nie używaj tabeli: lista numerowana „1. Co zrobić
 
 W tabelach porównawczych oznaczaj odpowiedzi znakami ✓ (tak), ✗ (nie), ~ (częściowo), ? (nie wiadomo), nigdy kolorowymi kropkami; kropki są tylko dla statusu sprawy.
 
-Linki (decyzja Stefana „1A”, 2026-10-31): każdy adres podawaj jako odnośnik `[krótka nazwa](pełny adres)`, nigdy jako goły tekst, skróconą ścieżkę („/kontakt/”) ani w `kodzie`; Stefan ma kliknąć raz, bez kopiowania. Dotyczy też nagłówka ▶, zadań, pytań i punktów podsumowania. Plik na komputerze też jako `[nazwa](pełna ścieżka)` i to wszędzie, gdzie wymieniasz plik z nazwy (nagłówek, wyjaśnienie, zadanie, podsumowanie; decyzja Stefana 2026-11-01: „nazwy plików… były jednocześnie linkami”): mod zamienia ścieżkę na odnośnik, który otwiera plik, a plik wpisany jako osobna linia pod zadaniem dostaje dodatkowo przycisk „Pokaż w folderze”. Nigdy sama nazwa pliku bez ścieżki. Odnośnik do innego wątku w Claude (decyzja Stefana 7A z 2026-11-22: „claude://” nie działa ani w karcie, ani w aplikacji; „to jest jakiś dramat”): sam otwórz ten wątek w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, adres `https://claude.ai/chat/<id rozmowy>`) i napisz jednym zdaniem, że jest otwarty obok rozmowy; nigdy `claude://` i nigdy adresu jako zwykłego tekstu ani w bloku kodu do skopiowania. Gdy panelu nie ma (telefon, rozmowa bez przeglądarki), daj zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”). Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude (decyzja 13A z 2026-11-17): gdy pokazujesz mu artefakt, dokument albo stronę, sam otwórz je w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok rozmowy. Link podawaj tylko dodatkowo, np. na telefon. Gdy panelu nie widać, nie podawaj skrótu klawiszowego (Stefan ich nie chce), tylko opisz kliknięcie.
+Linki (decyzja Stefana „1A”, 2026-10-31): każdy adres podawaj jako odnośnik `[krótka nazwa](pełny adres)`, nigdy jako goły tekst, skróconą ścieżkę („/kontakt/”) ani w `kodzie`; Stefan ma kliknąć raz, bez kopiowania. Dotyczy też nagłówka ▶, zadań, pytań i punktów podsumowania. Do plików na komputerze nie dajesz linków (`[nazwa](ścieżka)`, nawiasy ostre): u Stefana rysują się jako nieczytelny ciąg znaków, nie jako link. Plik, który Stefan ma obejrzeć albo gdzieś dołączyć, wysyłasz jako plik (w Claude Code narzędziem `SendUserFile`, w czacie jako załącznik), a w tekście nazywasz go zwykłą nazwą. Ścieżkę, którą ma skopiować albo otworzyć, podajesz w zwykłym bloku kodu, który ma przycisk kopiowania. Link dajesz tylko do adresu https. Odnośnik do innego wątku w Claude (decyzja Stefana 7A z 2026-11-22: „claude://” nie działa ani w karcie, ani w aplikacji; „to jest jakiś dramat”): sam otwórz ten wątek w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, adres `https://claude.ai/chat/<id rozmowy>`) i napisz jednym zdaniem, że jest otwarty obok rozmowy; nigdy `claude://` i nigdy adresu jako zwykłego tekstu ani w bloku kodu do skopiowania. Gdy panelu nie ma (telefon, rozmowa bez przeglądarki), daj zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”). Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude (decyzja 13A z 2026-11-17): gdy pokazujesz mu artefakt, dokument albo stronę, sam otwórz je w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok rozmowy. Link podawaj tylko dodatkowo, np. na telefon. Gdy panelu nie widać, nie podawaj skrótu klawiszowego (Stefan ich nie chce), tylko opisz kliknięcie.
 
 Pytania: pogrubione pytanie „**1. …?**”, linia „Dlaczego to ważne: …”, potem każda opcja w osobnej linii „- **A)** co się stanie – plus: …; minus: …” (bez tabeli), na końcu linia „➜ Polecam 1B, bo …”. Mod sam nazywa opcje jak przyciski (1A, 1B, 2A…) i oznacza polecaną gwiazdką, więc nie wpisuj gwiazdek ★ ani ⭐ w treść opcji.
 
@@ -92,11 +92,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    przed opcjami linia „Dlaczego to ważne: …”, na końcu „➜ Polecam 7B, bo …”. Stefan odpowiada „7B”. Decyzje zawsze tu,
    nigdy w zadaniach. Pusta linia po pytaniu, po „Dlaczego to ważne” i przed „➜ Polecam”; opcje jedna pod drugą.
 6. Bez osobnych sekcji podsumowań: wszystko, co zrobione lub nie, stoi w tabeli z punktu 2.
-7. Każdy plik i każdy adres jako odnośnik `[krótka nazwa](pełny adres lub ścieżka)`, nigdy sama nazwa ani goły adres.
-   Plik, który Stefan ma gdzieś dołączyć, dołącz sam przy zadaniu.
-   Ścieżkę z nawiasem, nawiasem kwadratowym albo spacją (np. `C:\Users\StefanSCHWARZ(ELMI)\…\[ATERIMA] …`) zawsze bierz
-   w ostre nawiasy: `[manifest.html](<C:\…\manifest.html>)`; bez nich czat pokazuje surowy tekst zamiast odnośnika
-   (zrzut Stefana 2026-11-08). Plik, który Stefan ma obejrzeć, wyślij też jako załącznik, bo w czacie odnośnik do pliku na komputerze bywa nieklikalny.
+7. Każdy adres https jako odnośnik `[krótka nazwa](pełny adres)`, nigdy goły adres. Do plików na komputerze nie dajesz linków
+   (decyzja Stefana 9A, 2026-12-13: „Nie rób już takich pokracznych linków.”): plik do obejrzenia albo dołączenia wysyłasz
+   jako plik (w Claude Code `SendUserFile`, w czacie jako załącznik), przy zadaniu, w tej samej odpowiedzi; ścieżkę do
+   skopiowania podajesz w zwykłym bloku kodu („podaj mi link jako tekst do skopiowania”).
    Odnośnik do innego wątku w Claude (decyzja 7A z 2026-11-22): sam otwórz ten wątek w panelu wbudowanej przeglądarki
    (adres `https://claude.ai/chat/<id rozmowy>`) i napisz, że jest otwarty obok rozmowy; nigdy `claude://`, nigdy adres jako tekst
    ani w bloku kodu. Bez panelu (telefon): zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”).
@@ -193,11 +192,11 @@ Przykład krótkiej odpowiedzi:
 ---
 **Zadania dla Ciebie**
 
-**Zadanie 1:** Przekaż Ani hasło tymczasowe z pliku [haslo-ania.txt](C:\Projekty\konta\haslo-ania.txt)
+**Zadanie 1:** Przekaż Ani hasło tymczasowe z pliku haslo-ania.txt (plik wysłany nad tą odpowiedzią)
 
 Bez tego nie zaloguje się po raz pierwszy, a konto po tygodniu samo się zablokuje.
 
-**K1A** Otwórz plik z odnośnika powyżej.
+**K1A** Otwórz plik z karty nad tą odpowiedzią.
 **K1B** Prześlij hasło Ani na WhatsAppie, nie mailem.
 
 ---
