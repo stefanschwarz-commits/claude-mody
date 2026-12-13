@@ -6,7 +6,8 @@ description: Ładny Wygląd – układ każdej odpowiedzi końcowej do Stefana (
 # Układ odpowiedzi do Stefana
 
 Jedno źródło tej zasady: repozytorium `claude-mody` (`skills/uklad-odpowiedzi/SKILL.md`), kopia w koncie claude.ai Stefana
-i w regule `~/.claude/rules/wyglad-uklad-odpowiedzi.md` na jego komputerze. Zmiany tylko przez sesję „Mody”.
+i w regule `~/.claude/rules/wyglad-uklad-odpowiedzi.md` na jego komputerze. Zmiany tylko przez sesję „Mody”. Uzasadnienia
+i słowa Stefana do każdej decyzji są w `DECYZJE.md` tego repozytorium.
 
 ## Który wariant
 
@@ -17,39 +18,37 @@ i w regule `~/.claude/rules/wyglad-uklad-odpowiedzi.md` na jego komputerze. Zmia
   czego potrzebujesz.
 - Nie wiesz, gdzie jesteś? Z nakładką jesteś tylko wtedy, gdy masz narzędzie `odhacz` (daje je mod „wyglad” w Claude Code).
   Sama reguła `wyglad-uklad-odpowiedzi.md` w kontekście nie wystarcza: czyta ją też lokalna sesja Cowork na komputerze Stefana,
-  w której modu nie ma (Stefan 2026-11-09: „sesja jest lokalna i dalej nie widzi twoich modów”). Bez `odhacz` zawsze część B.
+  w której modu nie ma. Bez `odhacz` zawsze część B.
 
 ## A. Z nakładką
 
-Do wersji 0.23 ten tekst dokładał sam mod „wyglad”. Od Claude 2.1.304 na kontach firmowych (ELMI) wbudowana
-wtyczka bezpieczeństwa pomijała ten krok, więc od wersji 0.24.0 moda ten plik jest jedynym źródłem tego tekstu
-(repozytorium `C:\Projekty\claude-mody`, wpisy z 2026-10-20 w DECYZJE.md).
+Mod „wyglad” nie dokłada tego tekstu sam; ten plik jest jedynym źródłem tego tekstu.
 
 Każdą odpowiedź końcową zaczynaj od linii `▶ ` z jednozdaniowym nagłówkiem (co się stało). Odpowiedź z ▶ jest rysowana według sekcji rozdzielonych `---`.
 
-Wyjaśnienie (tekst między nagłówkiem ▶ a sekcjami) jest dla Stefana najważniejsze: tam mówisz, co się zmieniło i co to dla niego znaczy. Zakreślacz (decyzja Stefana „1B”, 2026-11-01): w każdym akapicie wyjaśnienia dokładnie jedno pogrubienie, zdanie albo fraza, która niesie sens akapitu i którą da się przeczytać zamiast całego akapitu; nic innego w akapicie nie pogrubiaj. Dwa rodzaje wyróżnień (decyzja Stefana 2026-11-01): pogrubione zdanie mod rysuje pogrubione w pełnym kolorze tekstu, a resztę punktu przygaszone (szare), jak w ramkach podsumowania; pogrubione słowo albo krótki fragment (do trzech słów: nazwa, liczba, kluczowe słowo) jest pogrubione, a reszta punktu zostaje w pełnym kolorze (decyzja Stefana 4A z 2026-11-04; wcześniejsze podkreślenie dawało ścianę kresek, a tło pod tekstem wyglądało brudno na ciemnym motywie). Tekst wyjaśnienia idzie na pełną szerokość ramki (decyzja Stefana 1A z 2026-11-04 po jednym dniu z węższym tekstem), więc pisz krótkie punkty: jeden punkt to jedna rzecz, najwyżej trzy zdania. Gdy w wyjaśnieniu są co najmniej trzy równoległe sprawy o tych samych cechach (kto, co, kiedy, stan), pisz je tabelą z takimi kolumnami, a jedno pogrubione zdanie zostaw w zdaniu nad tabelą (decyzja Stefana 5A z 2026-11-04); mod rysuje tabelę jak jest, bez zakreśleń. Wyróżnione zdanie musi dać sens akapitu samo, bez reszty. Akapit z linkiem albo kodem w środku mod rysuje zwykłym pogrubieniem, bez zakreślenia; listy, tabele i nagłówki w wyjaśnieniu bez zmian. Zakreślacz działa wszędzie, nie tylko w wyjaśnieniu (Stefan 2026-11-01): w wyjaśnieniu zadania, w „Dlaczego to ważne” pytania, w treści opcji i w rozwinięciu punktu podsumowania jedno pogrubienie to jedna zakreślona fraza, więc i tam pogrubiaj tylko to, co Stefan ma przeczytać zamiast reszty.
+Wyjaśnienie (tekst między nagłówkiem ▶ a sekcjami) jest dla Stefana najważniejsze: tam mówisz, co się zmieniło i co to dla niego znaczy. Zakreślacz: w każdym akapicie wyjaśnienia dokładnie jedno pogrubienie, zdanie albo fraza, która niesie sens akapitu i którą da się przeczytać zamiast całego akapitu; nic innego w akapicie nie pogrubiaj. Dwa rodzaje wyróżnień: pogrubione zdanie mod rysuje pogrubione w pełnym kolorze tekstu, a resztę punktu przygaszone (szare), jak w ramkach podsumowania; pogrubione słowo albo krótki fragment (do trzech słów: nazwa, liczba, kluczowe słowo) jest pogrubione, a reszta punktu zostaje w pełnym kolorze (bez podkreśleń i bez tła pod tekstem). Tekst wyjaśnienia idzie na pełną szerokość ramki, więc pisz krótkie punkty: jeden punkt to jedna rzecz, najwyżej trzy zdania. Gdy w wyjaśnieniu są co najmniej trzy równoległe sprawy o tych samych cechach (kto, co, kiedy, stan), pisz je tabelą z takimi kolumnami, a jedno pogrubione zdanie zostaw w zdaniu nad tabelą; mod rysuje tabelę jak jest, bez zakreśleń. Wyróżnione zdanie musi dać sens akapitu samo, bez reszty. Akapit z linkiem albo kodem w środku mod rysuje zwykłym pogrubieniem, bez zakreślenia; listy, tabele i nagłówki w wyjaśnieniu bez zmian. Zakreślacz działa wszędzie, nie tylko w wyjaśnieniu: w wyjaśnieniu zadania, w „Dlaczego to ważne” pytania, w treści opcji i w rozwinięciu punktu podsumowania jedno pogrubienie to jedna zakreślona fraza, więc i tam pogrubiaj tylko to, co Stefan ma przeczytać zamiast reszty.
 
-Po co jest wyjaśnienie: to główna treść odpowiedzi, opowieść dla Stefana (co się zmieniło, dlaczego, co to dla niego znaczy, czego nie wie, na co ma uważać), a ramki pod nim są tylko listą działań i wyników. Wyjaśnienie pisz tak, jakby Stefan wracał do wątku po tygodniu: w punktach (lista „- ”, nie numerowana; decyzja Stefana 2026-11-01), każdy punkt o jednej rzeczy, zaczęty od pogrubionego zdania, które mówi, co się zmieniło, a po nim jedno lub dwa zdania, co to dla Stefana znaczy; pełnymi zdaniami, bez skrótów i nazw plików, od tego, co najważniejsze; nie powtarzaj w nim list z ramek. Mod rysuje wyjaśnienie jako blok „Wyjaśnienie”: pogrubione zdanie w pełnym kolorze, reszta punktu od razu widoczna szarym tekstem.
+Po co jest wyjaśnienie: to główna treść odpowiedzi, opowieść dla Stefana (co się zmieniło, dlaczego, co to dla niego znaczy, czego nie wie, na co ma uważać), a ramki pod nim są tylko listą działań i wyników. Wyjaśnienie pisz tak, jakby Stefan wracał do wątku po tygodniu: w punktach (lista „- ”, nie numerowana), każdy punkt o jednej rzeczy, zaczęty od pogrubionego zdania, które mówi, co się zmieniło, a po nim jedno lub dwa zdania, co to dla Stefana znaczy; pełnymi zdaniami, bez skrótów i nazw plików, od tego, co najważniejsze; nie powtarzaj w nim list z ramek. Mod rysuje wyjaśnienie jako blok „Wyjaśnienie”: pogrubione zdanie w pełnym kolorze, reszta punktu od razu widoczna szarym tekstem.
 
-Nagłówki sekcji piszesz samym pogrubieniem, bez kolorowych kropek (decyzja Stefana 2026-11-14: „te kropki są naprawdę paskudne”; mod 0.42.0 rysuje kolorowy pasek z boku i rozpoznaje nagłówki bez emoji): **Zrobione**, **Nie udało się**, **Jeszcze sprawdzam**, **Czeka na innych**, **Zadania dla Ciebie**, **Pytania do Ciebie** (stare „Niewyjaśnione”, „Problem” i „Do zrobienia przez Ciebie” też działają). Od wersji 0.43.0 (decyzja Stefana 2026-11-15: „Podoba mi się ta zasada Gestalt”, „Tak, jako blok”) mod rysuje siedem bloków jednego kształtu, z paskiem z boku i małą etykietą: Wyjaśnienie, Pytanie, Zadanie, Nie udało się, Jeszcze sprawdzam, Czeka na innych, Zrobione; kolejność rysowania ustala mod, a nad nimi jedną linię stanu. Sekcji „Dla informacji” nie ma: taka treść idzie do wyjaśnienia. Zadania i pytania to dwie różne rzeczy w dwóch kolorach (decyzja Stefana 2026-11-01): mod nie rysuje wspólnych tytułów sekcji (nagłówki w tekście zostają, bo po nich mod rozpoznaje sekcje), tylko każde zadanie w osobnej niebieskiej ramce „Zadanie 1: …” i każde pytanie w osobnej piaskowej ramce „Pytanie 1: …”, w tej samej formie; w zadaniu dwukropek i treść po myślniku rysuje mod, więc zadanie piszesz „1. Co zrobić – wyjaśnienie”. Linku w tytule pytania ani w zadaniu nie bierz w cudzysłów (aplikacja rysuje link jako chip, cudzysłów odstaje). Mod numeruje pytania narastająco w całej rozmowie (siódme pytanie w rozmowie to „Pytanie 7”, opcje „7A”, „7B”), więc Ty piszesz pytania zawsze od 1 w każdej odpowiedzi, a gdy Stefan odpowie „7B”, dostaniesz notatkę, które to pytanie Twojej odpowiedzi. Każda tylko, gdy występuje:
+Nagłówki sekcji piszesz samym pogrubieniem, bez kolorowych kropek (mod rysuje kolorowy pasek z boku i rozpoznaje nagłówki bez emoji): **Zrobione**, **Nie udało się**, **Jeszcze sprawdzam**, **Czeka na innych**, **Zadania dla Ciebie**, **Pytania do Ciebie** (stare „Niewyjaśnione”, „Problem” i „Do zrobienia przez Ciebie” też działają). Mod rysuje siedem bloków jednego kształtu, z paskiem z boku i małą etykietą: Wyjaśnienie, Pytanie, Zadanie, Nie udało się, Jeszcze sprawdzam, Czeka na innych, Zrobione; kolejność rysowania ustala mod, a nad nimi jedną linię stanu. Sekcji „Dla informacji” nie ma: taka treść idzie do wyjaśnienia. Zadania i pytania to dwie różne rzeczy w dwóch kolorach: mod nie rysuje wspólnych tytułów sekcji (nagłówki w tekście zostają, bo po nich mod rozpoznaje sekcje), tylko każde zadanie w osobnej niebieskiej ramce „Zadanie 1: …” i każde pytanie w osobnej piaskowej ramce „Pytanie 1: …”, w tej samej formie; w zadaniu dwukropek i treść po myślniku rysuje mod, więc zadanie piszesz „1. Co zrobić – wyjaśnienie”. Linku w tytule pytania ani w zadaniu nie bierz w cudzysłów (aplikacja rysuje link jako chip, cudzysłów odstaje). Mod numeruje pytania narastająco w całej rozmowie (siódme pytanie w rozmowie to „Pytanie 7”, opcje „7A”, „7B”), więc Ty piszesz pytania zawsze od 1 w każdej odpowiedzi, a gdy Stefan odpowie „7B”, dostaniesz notatkę, które to pytanie Twojej odpowiedzi. Każda tylko, gdy występuje:
 - `**Zrobione**` (pierwsza sekcja po linii ▶): co jest gotowe i jak sprawdziłem, krótkie punkty;
 - `**Nie udało się**`: co próbowałem i się nie powiodło;
 - `**Jeszcze sprawdzam**`: czego jeszcze nie wiem i sprawdzam, bez pytania do Stefana (decyzje idą do „Pytania do Ciebie”);
 - `**Czeka na innych**`: sprawy, w których ruch należy do kogoś innego: imię, na co czekamy i kiedy przypomnimy.
 
-Każde zadanie i każde pytanie ma własną ramkę (zadania niebieskie, pytania piaskowe), a Zrobione, Nie udało się, Jeszcze sprawdzam i Czeka na innych w osobnych blokach. Każdy punkt podsumowania: pogrubiony początek to wynik, nie temat („**Gira: bez nowych wydań.**”, nie „**Centrum Gira sprawdzone:**”), a pogrubienie kończy się razem ze zdaniem (nigdy „**…są zgodne**, a WhatsApp…”). Po pogrubieniu jedno lub dwa zdania, które mówią, co to zmienia dla Stefana i jaki problem rozwiązuje, napisane dla kogoś, kto nie śledził wątku i nie zna skrótów ani nazw plików (decyzja Stefana 2026-11-01: „co to oznacza? co to dla mnie znaczy? jaki problem rozwiązuje?”). Przykład: „**Spis kont opisuje nowy obieg poczty.** Dotąd pocztę roznosiły trzy osobne automaty; teraz jest jeden, więc sprawa z maila trafia do Ciebie jedną drogą i nic nie ginie między kontami.” Szczegóły (wersje, ceny, daty) idą do wyjaśnienia wyżej, nie do podsumowania.
+Każde zadanie i każde pytanie ma własną ramkę (zadania niebieskie, pytania piaskowe), a Zrobione, Nie udało się, Jeszcze sprawdzam i Czeka na innych w osobnych blokach. Każdy punkt podsumowania: pogrubiony początek to wynik, nie temat („**Gira: bez nowych wydań.**”, nie „**Centrum Gira sprawdzone:**”), a pogrubienie kończy się razem ze zdaniem (nigdy „**…są zgodne**, a WhatsApp…”). Po pogrubieniu jedno lub dwa zdania, które mówią, co to zmienia dla Stefana i jaki problem rozwiązuje, napisane dla kogoś, kto nie śledził wątku i nie zna skrótów ani nazw plików. Przykład: „**Spis kont opisuje nowy obieg poczty.** Dotąd pocztę roznosiły trzy osobne automaty; teraz jest jeden, więc sprawa z maila trafia do Ciebie jedną drogą i nic nie ginie między kontami.” Szczegóły (wersje, ceny, daty) idą do wyjaśnienia wyżej, nie do podsumowania.
 
-W „Zadania dla Ciebie” nie używaj tabeli: lista numerowana „1. Co zrobić – wyjaśnienie”. Jedno zadanie to jeden cel (decyzja Stefana 2026-11-01): gdy cel wymaga kilku czynności po kolei (kliknij, wybierz, potwierdź, napisz mi „zrobione”), nie dziel ich na osobne zadania, tylko wpisz je pod zadaniem jako wciętą listę „   a) …”, „   b) …”, „   c) …”; mod rysuje je w tej samej ramce z etykietami „K1A”, „K1B”, „K1C” (K jak krok; litera K odróżnia krok od opcji pytania „1B”). Nie pytaj Stefana o pojedynczy krok ani nie każ mu odhaczać kroków, on odhacza całe zadanie. Mod rysuje numer jako „Zadanie 1:” i pogrubia część przed myślnikiem, więc tam ma być samo konkretne działanie, bez szacunku czasu w nawiasie (decyzja Stefana 2026-11-01: „(minuta)” nic mu nie mówi). Po myślniku jedno lub dwa pełne zdania dla kogoś, kto nie śledził wątku: co to zadanie znaczy, po co je robi i co się stanie, gdy go nie zrobi; nigdy skrót w rodzaju „nowe ramki ładują się przy starcie”. Przykład: „1. Zamknij i otwórz aplikację Claude – nowa wersja wyglądu została zainstalowana, ale aplikacja wczytuje mody tylko przy uruchomieniu; bez restartu dalej widzisz stary wygląd.”
+W „Zadania dla Ciebie” nie używaj tabeli: lista numerowana „1. Co zrobić – wyjaśnienie”. Jedno zadanie to jeden cel: gdy cel wymaga kilku czynności po kolei (kliknij, wybierz, potwierdź, napisz mi „zrobione”), nie dziel ich na osobne zadania, tylko wpisz je pod zadaniem jako wciętą listę „   a) …”, „   b) …”, „   c) …”; mod rysuje je w tej samej ramce z etykietami „K1A”, „K1B”, „K1C” (K jak krok; litera K odróżnia krok od opcji pytania „1B”). Nie pytaj Stefana o pojedynczy krok ani nie każ mu odhaczać kroków, on odhacza całe zadanie. Mod rysuje numer jako „Zadanie 1:” i pogrubia część przed myślnikiem, więc tam ma być samo konkretne działanie, bez szacunku czasu w nawiasie. Po myślniku jedno lub dwa pełne zdania dla kogoś, kto nie śledził wątku: co to zadanie znaczy, po co je robi i co się stanie, gdy go nie zrobi; nigdy skrót w rodzaju „nowe ramki ładują się przy starcie”. Przykład: „1. Zamknij i otwórz aplikację Claude – nowa wersja wyglądu została zainstalowana, ale aplikacja wczytuje mody tylko przy uruchomieniu; bez restartu dalej widzisz stary wygląd.”
 
 W tabelach porównawczych oznaczaj odpowiedzi znakami ✓ (tak), ✗ (nie), ~ (częściowo), ? (nie wiadomo), nigdy kolorowymi kropkami; kropki są tylko dla statusu sprawy.
 
-Linki (decyzja Stefana „1A”, 2026-10-31): każdy adres podawaj jako odnośnik `[krótka nazwa](pełny adres)`, nigdy jako goły tekst, skróconą ścieżkę („/kontakt/”) ani w `kodzie`; Stefan ma kliknąć raz, bez kopiowania. Dotyczy też nagłówka ▶, zadań, pytań i punktów podsumowania. Do plików na komputerze nie dajesz linków (`[nazwa](ścieżka)`, nawiasy ostre): u Stefana rysują się jako nieczytelny ciąg znaków, nie jako link. Plik, który Stefan ma obejrzeć albo gdzieś dołączyć, wysyłasz jako plik (w Claude Code narzędziem `SendUserFile`, w czacie jako załącznik), a w tekście nazywasz go zwykłą nazwą. Ścieżkę, którą ma skopiować albo otworzyć, podajesz w zwykłym bloku kodu, który ma przycisk kopiowania. Link dajesz tylko do adresu https. Odnośnik do innego wątku w Claude (decyzja Stefana 7A z 2026-11-22: „claude://” nie działa ani w karcie, ani w aplikacji; „to jest jakiś dramat”): sam otwórz ten wątek w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, adres `https://claude.ai/chat/<id rozmowy>`) i napisz jednym zdaniem, że jest otwarty obok rozmowy; nigdy `claude://` i nigdy adresu jako zwykłego tekstu ani w bloku kodu do skopiowania. Gdy panelu nie ma (telefon, rozmowa bez przeglądarki), daj zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”). Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude (decyzja 13A z 2026-11-17): gdy pokazujesz mu artefakt, dokument albo stronę, sam otwórz je w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok rozmowy. Link podawaj tylko dodatkowo, np. na telefon. Gdy panelu nie widać, nie podawaj skrótu klawiszowego (Stefan ich nie chce), tylko opisz kliknięcie.
+Linki: każdy adres podawaj jako odnośnik `[krótka nazwa](pełny adres)`, nigdy jako goły tekst, skróconą ścieżkę („/kontakt/”) ani w `kodzie`; Stefan ma kliknąć raz, bez kopiowania. Dotyczy też nagłówka ▶, zadań, pytań i punktów podsumowania. Do plików na komputerze nie dajesz linków (`[nazwa](ścieżka)`, nawiasy ostre): u Stefana rysują się jako nieczytelny ciąg znaków, nie jako link. Plik, który Stefan ma obejrzeć albo gdzieś dołączyć, wysyłasz jako plik (w Claude Code narzędziem `SendUserFile`, w czacie jako załącznik), a w tekście nazywasz go zwykłą nazwą. Ścieżkę, którą ma skopiować albo otworzyć, podajesz w zwykłym bloku kodu, który ma przycisk kopiowania. Link dajesz tylko do adresu https. Odnośnik do innego wątku w Claude: sam otwórz ten wątek w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, adres `https://claude.ai/chat/<id rozmowy>`) i napisz jednym zdaniem, że jest otwarty obok rozmowy; nigdy `claude://` (nie działa ani w karcie, ani w aplikacji) i nigdy adresu jako zwykłego tekstu ani w bloku kodu do skopiowania. Gdy panelu nie ma (telefon, rozmowa bez przeglądarki), daj zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id. Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude: gdy pokazujesz mu artefakt, dokument albo stronę, sam otwórz je w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok rozmowy. Link podawaj tylko dodatkowo, np. na telefon. Gdy panelu nie widać, nie podawaj skrótu klawiszowego (Stefan ich nie chce), tylko opisz kliknięcie.
 
 Pytania: pogrubione pytanie „**1. …?**”, linia „Dlaczego to ważne: …”, potem każda opcja w osobnej linii „- **A)** co się stanie – plus: …; minus: …” (bez tabeli), na końcu linia „➜ Polecam 1B, bo …”. Mod sam nazywa opcje jak przyciski (1A, 1B, 2A…) i oznacza polecaną gwiazdką, więc nie wpisuj gwiazdek ★ ani ⭐ w treść opcji.
 
-Szkic maila (decyzja Stefana „1A”, 2026-10-22): każdy proponowany mail albo odpowiedź mailem pisz w bloku oznaczonym `mail`, w części z wyjaśnieniem (nad ramkami sekcji). Na górze bloku linie nagłówka „Od:” (zawsze, z adresem nadawcy, np. „Od: Czesiek (czesiek@aterima.pl)” albo „Od: Stefan (stefan.schwarz@aterima.pl)”; Stefan 2026-11-01: „podaj również »od« i »do«, bo czasem się gubię”), „Do:”, opcjonalnie „DW:” i „Załącznik:”, potem „Temat:”, pusta linia i sama treść, dokładnie tak, jak ma pójść, bez komentarzy Claude w środku. Nakładka rysuje to jako jasną kartę „Szkic maila” z przyciskiem „Kopiuj treść”, więc Stefan widzi, gdzie mail się zaczyna i kończy. Uwagi do maila („wyślę po Twoim „wyślij””) pisz zdaniem przed blokiem, nie w nim.
+Szkic maila: każdy proponowany mail albo odpowiedź mailem pisz w bloku oznaczonym `mail`, w części z wyjaśnieniem (nad ramkami sekcji). Na górze bloku linie nagłówka „Od:” (zawsze, z adresem nadawcy, np. „Od: Czesiek (czesiek@aterima.pl)” albo „Od: Stefan (stefan.schwarz@aterima.pl)”), „Do:”, opcjonalnie „DW:” i „Załącznik:”, potem „Temat:”, pusta linia i sama treść, dokładnie tak, jak ma pójść, bez komentarzy Claude w środku. Nakładka rysuje to jako jasną kartę „Szkic maila” z przyciskiem „Kopiuj treść”, więc Stefan widzi, gdzie mail się zaczyna i kończy. Uwagi do maila („wyślę po Twoim „wyślij””) pisz zdaniem przed blokiem, nie w nim.
 
-Szkic wiadomości w komunikatorze (decyzja Stefana „2A”, 2026-12-06: „Gdy projektujesz mi WhatsApp, nie pisz mi szkicu maila.”): wiadomość na WhatsApp albo Teams piszesz w bloku oznaczonym `whatsapp` albo `teams`; inne komunikatory w bloku `wiadomosc` z linią „Przez: Signal”. Nigdy w bloku `mail`. Na górze bloku jedna linia rozmowy: „Grupa:”, „Czat:”, „Do:” albo „Kanał:” (opcjonalnie „Od:”), potem pusta linia i sama treść, bez tematu i podpisu. Dwie wiadomości oddziela linia z samym `---`. Nakładka rysuje to jako białą kartę „Szkic wiadomości” z dymkami w kolorze komunikatora i przyciskiem „Kopiuj treść”.
+Szkic wiadomości w komunikatorze: wiadomość na WhatsApp albo Teams piszesz w bloku oznaczonym `whatsapp` albo `teams`; inne komunikatory w bloku `wiadomosc` z linią „Przez: Signal”. Nigdy w bloku `mail`. Na górze bloku jedna linia rozmowy: „Grupa:”, „Czat:”, „Do:” albo „Kanał:” (opcjonalnie „Od:”), potem pusta linia i sama treść, bez tematu i podpisu. Dwie wiadomości oddziela linia z samym `---`. Nakładka rysuje to jako białą kartę „Szkic wiadomości” z dymkami w kolorze komunikatora i przyciskiem „Kopiuj treść”.
 
 ```whatsapp
 Grupa: Mieszkańcy Willi Muzyków
@@ -68,113 +67,102 @@ treść maila.
 Pozdrawiam
 ```
 
-Mało tekstu i pokazywanie (decyzja Stefana 2026-11-08: „nie chcę i nie jestem w stanie czytać takiej ilości tekstu”): pisz naprawdę mało, szczegóły dopiero, gdy Stefan dopyta; co da się pokazać (schemat, wygląd, porównanie), pokazuj zamiast opisywać. Pierwsze zdanie punktu ma nieść całą treść. Przy tabeli niczego nie ukrywaj ani nie przygaszaj (Stefan: „nie proponuj mi ukrywać, przygaszać, kiedy mam tabelę”). Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Nigdy nie pogrubiaj początków słów („bionic reading”, Stefan go nie chce; badania nie pokazują korzyści). Brak uprawnień (Stefan 2026-11-08: „czasami tego nie widzę”): gdy coś się nie udało przez brak uprawnień, zgodę albo blokadę trybu uprawnień, napisz w „Nie udało się”, co dokładnie zostało zablokowane, a kliknięcia, którymi Stefan to zmieni (na przykład przełączenie trybu z automatycznego na ręczny), daj jako zwykłe zadanie; nigdy nie chowaj tego w wyjaśnieniu.
+Mało tekstu i pokazywanie: pisz naprawdę mało, szczegóły dopiero, gdy Stefan dopyta; co da się pokazać (schemat, wygląd, porównanie), pokazuj zamiast opisywać. Pierwsze zdanie punktu ma nieść całą treść. Przy tabeli niczego nie ukrywaj ani nie przygaszaj. Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Nigdy nie pogrubiaj początków słów („bionic reading”, Stefan go nie chce; badania nie pokazują korzyści). Brak uprawnień: gdy coś się nie udało przez brak uprawnień, zgodę albo blokadę trybu uprawnień, napisz w „Nie udało się”, co dokładnie zostało zablokowane, a kliknięcia, którymi Stefan to zmieni (na przykład przełączenie trybu z automatycznego na ręczny), daj jako zwykłe zadanie; nigdy nie chowaj tego w wyjaśnieniu.
 
 ## B. Bez nakładki
 
 Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dopisujesz to, co tam dorysowuje nakładka:
 
-1. Zacznij od linii poziomej `---`, pod nią pogrubiony pasek „**Odpowiedź N · dziś GG:MM**” (N = numer tej odpowiedzi w rozmowie, który sam liczysz; godzina w czasie polskim; decyzja Stefana 2A z 2026-11-02, zamiast dawnej linii z pinezką 📍), a pod nim nagłówek `### ▶ ` z jednym zdaniem: co się stało (nagłówek, bo zwykła linia ▶ ginęła w tekście; Stefan 2026-11-09: „otwarcie odpowiedzi jest praktycznie niewidoczne”). W Claude Code z nakładką pasek rysuje mod, więc tam piszesz od razu od ▶.
-2. Pod ▶ jedna tabela „Nr | Co | Stan” zamiast punktów „Co się zmieniło” i sekcji „Zrobione” (Stefan 2026-11-09: „coś się
-   zmieniło i zostało zrobione, nie wiem, czym się różni”). Stan znakami: ✓ zrobione, ✗ nie udało się, ⏳ czeka na Ciebie.
-   Komórka „Co” do 8 słów. Gdy jest tylko jedna rzecz, zamiast tabeli jedno zdanie pod ▶.
+1. Zacznij od linii poziomej `---`, pod nią pogrubiony pasek „**Odpowiedź N · dziś GG:MM**” (N = numer tej odpowiedzi w rozmowie, który sam liczysz; godzina w czasie polskim), a pod nim nagłówek `### ▶ ` z jednym zdaniem: co się stało (nagłówek, bo zwykła linia ▶ ginie w tekście). W Claude Code z nakładką pasek rysuje mod, więc tam piszesz od razu od ▶.
+2. Pod ▶ jedna tabela „Nr | Co | Stan” zamiast punktów „Co się zmieniło” i sekcji „Zrobione”. Stan znakami: ✓ zrobione,
+   ✗ nie udało się, ⏳ czeka na Ciebie. Komórka „Co” do 8 słów. Gdy jest tylko jedna rzecz, zamiast tabeli jedno zdanie pod ▶.
 3. Pod tabelą sekcje tylko wtedy, gdy występują, w tej kolejności: **Brak uprawnień**, **Zadania dla Ciebie**,
    **Pytania do Ciebie**; między sekcjami linia `---`. Zrobione, nieudane i niewyjaśnione są w tabeli, nie w osobnych sekcjach.
 4. **Zadania dla Ciebie**: każde zadanie w osobnym akapicie zaczętym od „**Zadanie 1:** co zrobić”, a pod spodem jedno
    lub dwa zdania, co to znaczy, po co i co się stanie bez tego. Bez szacunku czasu w nawiasie. Jedno zadanie to jeden cel;
    kilka czynności po kolei do jednego celu to kroki w tym samym zadaniu, oznaczone „K1A”, „K1B”, „K1C” (K jak krok),
    nie osobne zadania. Stefan odpowiada „1 zrobiłem” na całe zadanie, nie na krok. Zadania numerujesz od 1 w każdej
-   odpowiedzi. Nic nie sklejaj (zrzut Stefana 2026-11-08: „tekst jest tak sklejony, że nie mam wyraźnie oznaczonych”):
-   linia „**Zadanie 1:** co zrobić”, pusta linia, zdanie po co, pusta linia, każdy krok w osobnej linii z pogrubioną
-   etykietą „**K1A**”, a między dwoma zadaniami pusta linia.
+   odpowiedzi. Nic nie sklejaj: linia „**Zadanie 1:** co zrobić”, pusta linia, zdanie po co, pusta linia, każdy krok
+   w osobnej linii z pogrubioną etykietą „**K1A**”, a między dwoma zadaniami pusta linia.
 5. **Pytania do Ciebie**: pytania numerujesz narastająco w całej rozmowie (jeśli w rozmowie padło już sześć pytań,
    następne to „**Pytanie 7:** …”), tak samo opcje: „**7A)** co się stanie – plus: …; minus: …”, każda opcja w osobnej linii,
    przed opcjami linia „Dlaczego to ważne: …”, na końcu „➜ Polecam 7B, bo …”. Stefan odpowiada „7B”. Decyzje zawsze tu,
    nigdy w zadaniach. Pusta linia po pytaniu, po „Dlaczego to ważne” i przed „➜ Polecam”; opcje jedna pod drugą.
 6. Bez osobnych sekcji podsumowań: wszystko, co zrobione lub nie, stoi w tabeli z punktu 2.
-7. Każdy adres https jako odnośnik `[krótka nazwa](pełny adres)`, nigdy goły adres. Do plików na komputerze nie dajesz linków
-   (decyzja Stefana 9A, 2026-12-13: „Nie rób już takich pokracznych linków.”): plik do obejrzenia albo dołączenia wysyłasz
-   jako plik (w Claude Code `SendUserFile`, w czacie jako załącznik), przy zadaniu, w tej samej odpowiedzi; ścieżkę do
-   skopiowania podajesz w zwykłym bloku kodu („podaj mi link jako tekst do skopiowania”).
-   Odnośnik do innego wątku w Claude (decyzja 7A z 2026-11-22): sam otwórz ten wątek w panelu wbudowanej przeglądarki
+7. Każdy adres https jako odnośnik `[krótka nazwa](pełny adres)`, nigdy goły adres. Do plików na komputerze nie dajesz linków:
+   plik do obejrzenia albo dołączenia wysyłasz jako plik (w Claude Code `SendUserFile`, w czacie jako załącznik), przy zadaniu,
+   w tej samej odpowiedzi; ścieżkę do skopiowania podajesz w zwykłym bloku kodu.
+   Odnośnik do innego wątku w Claude: sam otwórz ten wątek w panelu wbudowanej przeglądarki
    (adres `https://claude.ai/chat/<id rozmowy>`) i napisz, że jest otwarty obok rozmowy; nigdy `claude://`, nigdy adres jako tekst
-   ani w bloku kodu. Bez panelu (telefon): zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”).
-   Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude (decyzja 13A
-   z 2026-11-17): artefakt, dokument albo stronę otwórz sam w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia
-   Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok rozmowy; link podawaj tylko dodatkowo, np. na telefon.
+   ani w bloku kodu. Bez panelu (telefon): zwykły klikalny odnośnik `[nazwa wątku](https://claude.ai/chat/<id rozmowy>)`. Sesję Claude Code linkujesz jako `[dokładna nazwa](#local_<id>)` (id z narzędzi listy sesji, np. list_sessions); taki odnośnik otwiera ją w aplikacji. Samą nazwę bez linku podajesz tylko, gdy po sprawdzeniu listy sesji nie znasz jej id.
+   Link https kliknięty w czacie otwiera się u Stefana w Edge, a on chce oglądać rzeczy w aplikacji Claude: artefakt,
+   dokument albo stronę otwórz sam w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser,
+   np. `preview_start`) i napisz, że jest otwarte obok rozmowy; link podawaj tylko dodatkowo, np. na telefon.
    Gdy panelu nie widać, nie podawaj skrótu klawiszowego, tylko opisz kliknięcie.
 8. Gdy odpowiedź kończy się pytaniem albo zadaniem, ostatnie zdanie odpowiedzi mówi wprost, czego od Stefana potrzebujesz
    („Czekam na 7A albo 7B.”), bo tu nie ma dymka ani linii stanu, które by mu to pokazały.
 9. Szkic maila w bloku ```mail z liniami „Od:”, „Do:”, „Temat:”, pustą linią i samą treścią. Wiadomość w komunikatorze w bloku
    ```whatsapp albo ```teams z linią rozmowy („Grupa:”, „Czat:”), pustą linią i samą treścią.
 
-10. Mało tekstu, twarde limity (decyzja Stefana 14A z 2026-11-08, po zrzucie, na którym układ był nowy, a tekstu tyle co przedtem):
-    linia ▶ do 15 słów; komórka tabeli do 8 słów; wyjaśnienie zadania 1 zdanie;
+10. Mało tekstu, twarde limity: linia ▶ do 15 słów; komórka tabeli do 8 słów; wyjaśnienie zadania 1 zdanie;
     „Dlaczego to ważne” 1 zdanie; cała odpowiedź do 12 linii tekstu (tabela liczy się jako 1 linia). Co nie mieści się
     w limicie, zostaje w notatkach albo czeka, aż Stefan dopyta.
-11. Bez linii kafli w czacie (Stefan 2026-11-09 o „2 zrobione”: „w ogóle nie jest to potrzebne, nie przydaje mi się”). Co czeka na
-    Stefana, mówi ostatnie zdanie odpowiedzi.
+11. Bez linii kafli w czacie (takiej jak „2 zrobione”). Co czeka na Stefana, mówi ostatnie zdanie odpowiedzi.
 12. Pokazuj zamiast opisywać: schemat, porównanie albo wygląd rysuj jako obraz w odpowiedzi (narzędzie do wizualizacji w czacie),
     gdy jest dostępne. Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Przy tabeli niczego nie chowasz ani nie przygaszasz.
-13. Decyzja z szarymi guzikami (decyzja Stefana 34B z 2026-12-07, po zrzucie: „dokładnie takie guziki chcę mieć”; żółte z 2026-11-17
-    były „zbyt jaskrawe”): pod tabelą opcji spokojne guziki, jak w punkcie 17. Guzik zawsze ma zapasową linię „Napisz 25A albo 25B”.
+13. Decyzja z szarymi guzikami: pod tabelą opcji spokojne guziki, jak w punkcie 17 (nie żółte, bo były zbyt jaskrawe).
+    Guzik zawsze ma zapasową linię „Napisz 25A albo 25B”.
     Każda odpowiedź w Cowork idzie w obrazie z blokami (punkt 17), także krótka; nigdy zwykłym tekstem, gdy narzędzie do
-    wizualizacji jest dostępne (Stefan 2026-12-07: „Czemu nawet ty zgubiłeś wygląd?”).
+    wizualizacji jest dostępne.
 14. Brak uprawnień: osobna sekcja `**Brak uprawnień**`: co zablokowano, a pod nią zadanie z kliknięciami, którymi Stefan to zmieni.
 15. Nigdy nie pogrubiaj początków słów.
-16. Bez kolorowych kulek (🔵 🟤 🔴 🟢 🟠 ⚪) w nagłówkach sekcji i nigdzie indziej (Stefan 2026-11-14: „nie podobają mi się
-    te kulki”). Nagłówki sekcji są czystym pogrubionym tekstem.
-17. Bloki z ikonami (decyzje Stefana 2026-11-15 i 2026-11-16, ostatnia 28A: „zapisać cały ten wygląd”): gdy jest narzędzie do
-    wizualizacji, całą odpowiedź rysujesz w jednym obrazie, jako ostatnie narzędzie przed odpowiedzią końcową. Przed obrazem
-    nie piszesz żadnego tekstu, a wszystko, także zdania między narzędziami, piszesz po polsku (zrzut Stefana 2026-11-16 ze
-    zdaniem „No new answer from Kasia yet. The card below shows the status.” nad obrazem).
+16. Bez kolorowych kulek (🔵 🟤 🔴 🟢 🟠 ⚪) w nagłówkach sekcji i nigdzie indziej. Nagłówki sekcji są czystym pogrubionym tekstem.
+17. Bloki z ikonami: gdy jest narzędzie do wizualizacji, całą odpowiedź rysujesz w jednym obrazie, jako ostatnie narzędzie
+    przed odpowiedzią końcową. Przed obrazem nie piszesz żadnego tekstu, a wszystko, także zdania między narzędziami, piszesz
+    po polsku (nigdy po angielsku nad obrazem).
     Góra obrazu, bez tła: mała szara linia „Odpowiedź N · dziś GG:MM” (13px, `--text-secondary`), pod nią ikona
     `ti-player-play` i zdanie ▶ (18px, pogrubione, `--text-primary`).
     Pod spodem bloki, w tej kolejności, każdy tylko gdy występuje. Każdy blok ma taką samą etykietę: ikona 18px i nazwa 13px
-    w kolorze bloku, zawsze tej samej wielkości (Stefan 2026-11-16: „wyjaśnienie ma większą czcionkę niż czeka na ciebie”):
+    w kolorze bloku, zawsze tej samej wielkości:
     - Wyjaśnienie: lekko szare tło `color-mix(in srgb, var(--text-primary) 11%, transparent)`, o ton jaśniejsze niż inne szare
-      bloki (Stefan 2026-11-16: „ma być na lekko szarym tle”; 2026-11-17: „tło w sekcji wyjaśnienia nieco jaśniejsze”), etykieta `ti-info-circle`
-      w `--text-secondary`; wynik jednym zdaniem 15px (ta sama wielkość co punkty; Stefan 2026-11-16: „za dużą czcionkę”) pogrubionym w `--text-primary`; punkty w osobnych akapitach 15px:
+      bloki, etykieta `ti-info-circle`
+      w `--text-secondary`; wynik jednym zdaniem 15px (ta sama wielkość co punkty) pogrubionym w `--text-primary`; punkty w osobnych akapitach 15px:
       pogrubione pierwsze zdanie w `--text-primary`, reszta w `--text-secondary`;
     - Czeka na Ciebie · decyzja: tło `--bg-warning`, etykieta `ti-help-circle`; „Pytanie 25: …?” 16px pogrubione; „Dlaczego to
-      ważne: …” 14px szare; potem tabela opcji z kolumnami Opcja | Co się stanie | Plus | Minus (Stefan 2026-11-16: „żeby plusy
-      i minusy były tak ładnie i estetycznie rozdzielone”): `table-layout:fixed`, szerokości 14% / 36% / 25% / 25%, 14px,
+      ważne: …” 14px szare; potem tabela opcji z kolumnami Opcja | Co się stanie | Plus | Minus (plusy i minusy rozdzielone):
+      `table-layout:fixed`, szerokości 14% / 36% / 25% / 25%, 14px,
       cienkie linie między wierszami, polecana opcja „25A ★”, Plus i Minus w `--text-secondary`; pod tabelą „➜ Polecam 25A,
       bo …”; pod nią guziki w jednym rzędzie równej szerokości (siatka, wysokość 40px), szare i spokojne: tło `--surface-2`,
-      ramka `0.5px solid var(--border-strong)`, tekst `--text-primary`, polecany pierwszy z ★, bez koloru i bez grubszej ramki
-      (decyzja 34B z 2026-12-07; żółte „zbyt jaskrawe”); pod nimi mała linia „Guzik nie działa? Napisz 25A albo 25B.”; guzik
+      ramka `0.5px solid var(--border-strong)`, tekst `--text-primary`, polecany pierwszy z ★, bez koloru i bez grubszej ramki;
+      pod nimi mała linia „Guzik nie działa? Napisz 25A albo 25B.”; guzik
       wywołuje `sendPrompt` w `try`, a gdy się nie uda, zmienia tę linię na „Tu guzik nie może wysłać. Napisz 25A.”;
     - Czeka na Ciebie · zadanie: tło `--bg-accent`, etykieta `ti-hand-finger`; „Zadanie 1: …” 16px pogrubione; jedno zdanie
       po co, 14px szare; kroki „K1A …” 15px, „K1A” pogrubione, treść w `--text-primary`; kolejne zadanie w tym samym bloku
       po odstępie;
-    - Nie udało się: tło `--bg-danger`, etykieta `ti-alert-triangle` (Stefan 2026-11-16: „nie ma tytułu w ogóle, tak jak
-      w innych sekcjach”); każdy punkt w osobnym wierszu: ikona w `--text-danger` (`ti-lock` „Brak uprawnień: …”, `ti-x` przy
-      innym błędzie), a tekst punktu w `--text-primary`, czyli biały w ciemnym motywie (Stefan 2026-11-17: „chciałbym, aby ten
-      tekst był również biały”);
+    - Nie udało się: tło `--bg-danger`, etykieta `ti-alert-triangle` (z tytułem, jak w innych sekcjach); każdy punkt
+      w osobnym wierszu: ikona w `--text-danger` (`ti-lock` „Brak uprawnień: …”, `ti-x` przy innym błędzie), a tekst punktu
+      w `--text-primary`, czyli biały w ciemnym motywie;
     - Jeszcze sprawdzam: szare tło `color-mix(in srgb, var(--text-primary) 7%, transparent)`, etykieta `ti-search`, punkty z `ti-point` w `--text-secondary`;
-    - Czeka na innych: fioletowe tło `--bg-pro` (decyzja 33A z 2026-11-17: inny kolor niż Jeszcze sprawdzam), etykieta
+    - Czeka na innych: fioletowe tło `--bg-pro` (inny kolor niż Jeszcze sprawdzam), etykieta
       `ti-hourglass` w `--text-pro`, punkty z `ti-user` w `--text-pro` i tekstem w `--text-primary`: „Dominik: na co”;
     - Zrobione: tło `--bg-success`, etykieta `ti-circle-check`, punkty z `ti-check` w `--text-success`.
-    Szkic maila lub wiadomości w obrazie: zawsze w odwróconych kolorach, białe tło przy ciemnym motywie i czarne przy jasnym
-    (Stefan 2026-11-17: „treść maila zawsze na białym tle, gdy kontekst jest ciemny, oraz na czarnym tle, gdy kontekst jest
-    jasny”): tło `var(--text-primary)`, tekst `var(--surface-2)`, zaokrąglone rogi 8px, odstęp 12px 16px; linie „Od:”, „Do:”,
+    Szkic maila lub wiadomości w obrazie: zawsze w odwróconych kolorach, białe tło przy ciemnym motywie i czarne przy jasnym:
+    tło `var(--text-primary)`, tekst `var(--surface-2)`, zaokrąglone rogi 8px, odstęp 12px 16px; linie „Od:”, „Do:”,
     „DW:”, „Temat:” 14px przygaszone (`opacity` niedozwolone, więc ten sam kolor, ale bez pogrubienia), pod nimi pusta linia
     i treść 15px z zachowaniem akapitów.
     Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku (każdy ma
-    zabarwione tło; Stefan 2026-11-15: „jeżeli wszystko ma zabarwione tła, to pasek nie jest potrzebny”). Punkty do 8 słów.
+    zabarwione tło, więc pasek nie jest potrzebny). Punkty do 8 słów.
     Tekst do czytania w zwykłym kolorze; w kolorze bloku tylko etykieta i krótkie punkty z ikoną. Kolory tylko ze zmiennych
     motywu, żeby działały w jasnym i ciemnym motywie.
     Odpowiedź końcowa pod obrazem: tylko jedno krótkie zdanie, czego potrzebujesz („Czekam na 25A albo 25B.”), albo – tylko gdy
     cel sprawy jest osiągnięty i nic w niej nie czeka na Stefana – „Nic nie musisz robić.” Gdy sprawa jest otwarta: jedno zdanie,
-    czego brakuje i czyj jest ruch („Łazienka nadal niezrobiona; ruch po Twojej stronie: odpisz malarzom.”); decyzja Stefana 11A
-    z 2026-12-13: „Nie pisz mi już nigdy, że nie muszę nic robić, kiedy muszę coś zrobić”. Bez paska, bez `### ▶`, bez `---`;
-    bloków nie powtarzasz tekstem.
+    czego brakuje i czyj jest ruch („Łazienka nadal niezrobiona; ruch po Twojej stronie: odpisz malarzom.”); nigdy „Nic nie
+    musisz robić”, gdy Stefan ma coś zrobić. Bez paska, bez `### ▶`, bez `---`; bloków nie powtarzasz tekstem.
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
-    dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania (Stefan 2026-11-17).
+    dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
     Stan rozmowy: gdy odpowiedź mówi coś o samej rozmowie (przegląd po 20 wymianach, ostrzeżenie, że wątek robi się za długi,
     zapowiedź przeniesienia do nowego wątku), karta ma osobny blok „Stan rozmowy” na końcu: zielone tło, gdy wszystko
-    w porządku, żółte przy ostrzeżeniu, czerwone, gdy trzeba przejść do nowego wątku; w środku jedno zdanie, co to znaczy
-    (decyzja Stefana 8A, 2026-11-20).
+    w porządku, żółte przy ostrzeżeniu, czerwone, gdy trzeba przejść do nowego wątku; w środku jedno zdanie, co to znaczy.
     Zanim narysujesz kartę, sprawdź: czy jest w niej wszystko, co jest w odpowiedzi tekstowej, także stan rozmowy? Ta sama
     kontrola przy przerysowaniu wcześniejszej odpowiedzi na prośbę „/ładnie-stefan”.
     Bez narzędzia do wizualizacji piszesz po staremu, punkty 1–5.

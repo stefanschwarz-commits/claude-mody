@@ -624,3 +624,65 @@ Stefan: „Nie rób już takich pokracznych linków. Prosiłem cię o to wielokr
 
 ## 2026-12-13 – „Nic nie musisz robić” tylko przy załatwionej sprawie (decyzja Stefana 11A)
 Stefan: „Nie pisz mi już nigdy, że nie muszę nic robić, kiedy muszę coś zrobić, ponieważ remont łazienki nie został wykonany.” Brzmienie zatwierdził na obrazie „przed i po” w sesji „Przegląd starych uwag”. Część B pkt 17, zdanie o odpowiedzi końcowej pod obrazem: „Nic nie musisz robić.” tylko gdy cel sprawy jest osiągnięty i nic nie czeka na Stefana; sprawa otwarta – jedno zdanie, czego brakuje i czyj jest ruch. W klonie „ładnie” to samo z „rozmówcą” i neutralnym przykładem (umowa). Reguła przepisana przez do-reguly.py. Wgranie w claude.ai razem z publikacją zmiany 9A, po „tak” Stefana.
+
+## 2026-12-13 – Skill „ładnie-stefan” odchudzony: bez dat, cytatów i historii decyzji (Stefan: „1A”, potwierdzone „2A”)
+Zlecenie Stefana: „Skróć moje zasady, żeby zajmowały mniej tokenów. Ale nie kosztem tego, co już tutaj osiągnęliśmy, dla mojej wygody.” Wersja z sesji „🧹 Krótsza zasada wyglądu” (o 12% krótsza), pokazana jako obraz przed / po; Stefan wybrał „1A” tam i potwierdził „2A” w sesji wdrażającej. Wycięto tylko daty, cytaty i historię; ustalenia, wymiary, kolory i nazwy sekcji bez zmian. Kopia dla zespołu bez zmian. Wycięte dopiski, dosłownie:
+
+- przy „…w której modu nie”: ma (Stefan 2026-11-09: „sesja jest lokalna i dalej nie widzi twoich modów”).
+- przy „…0.23 ten tekst dokładał”: sam mod „wyglad”. Od Claude 2.1.304 na kontach firmowych (ELMI) wbudowana wtyczka bezpieczeństwa pomijała ten krok, więc od wersji 0.24.0 moda
+- przy „…jest jedynym źródłem tego”: tekstu (repozytorium `C:\Projekty\claude-mody`, wpisy z 2026-10-20 w DECYZJE.md).
+- przy „…to dla niego znaczy.”: Zakreślacz (decyzja Stefana „1B”, 2026-11-01):
+- przy „…nie pogrubiaj. Dwa rodzaje”: wyróżnień (decyzja Stefana 2026-11-01):
+- przy „…(decyzja Stefana 4A z”: 2026-11-04; wcześniejsze podkreślenie dawało ścianę kresek, a tło
+- przy „…kresek, a tło pod”: tekstem wyglądało brudno na ciemnym motywie).
+- przy „…idzie na pełną szerokość”: ramki (decyzja Stefana 1A z 2026-11-04 po jednym dniu z węższym tekstem),
+- przy „…zostaw w zdaniu nad”: tabelą (decyzja Stefana 5A z 2026-11-04);
+- przy „…wszędzie, nie tylko w”: wyjaśnieniu (Stefan 2026-11-01):
+- przy „…(lista „- ”, nie”: numerowana; decyzja Stefana 2026-11-01),
+- przy „…pogrubieniem, bez kolorowych kropek”: (decyzja Stefana 2026-11-14: „te kropki są naprawdę paskudne”; mod 0.42.0
+- przy „…przez Ciebie” też działają).”: Od wersji 0.43.0 (decyzja Stefana 2026-11-15: „Podoba mi się ta zasada Gestalt”, „Tak, jako blok”) mod
+- przy „…różne rzeczy w dwóch”: kolorach (decyzja Stefana 2026-11-01):
+- przy „…zna skrótów ani nazw”: plików (decyzja Stefana 2026-11-01: „co to oznacza? co to dla mnie znaczy? jaki problem rozwiązuje?”).
+- przy „…Jedno zadanie to jeden”: cel (decyzja Stefana 2026-11-01):
+- przy „…bez szacunku czasu w”: nawiasie (decyzja Stefana 2026-11-01: „(minuta)” nic mu nie mówi).
+- przy „…tylko dla statusu sprawy.”: Linki (decyzja Stefana „1A”, 2026-10-31):
+- przy „…do innego wątku w”: Claude (decyzja Stefana 7A z 2026-11-22: „claude://” nie działa ani w karcie, ani w aplikacji; „to jest jakiś dramat”):
+- przy „…sesji nie znasz jej”: id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”).
+- przy „…oglądać rzeczy w aplikacji”: Claude (decyzja 13A z 2026-11-17):
+- przy „…w treść opcji. Szkic”: maila (decyzja Stefana „1A”, 2026-10-22):
+- przy „…(czesiek@aterima.pl)” albo „Od: Stefan”: (stefan.schwarz@aterima.pl)”; Stefan 2026-11-01: „podaj również »od« i »do«, bo czasem się gubię”),
+- przy „…nim. Szkic wiadomości w”: komunikatorze (decyzja Stefana „2A”, 2026-12-06: „Gdy projektujesz mi WhatsApp, nie pisz mi szkicu maila.”):
+- przy „…``` Mało tekstu i”: pokazywanie (decyzja Stefana 2026-11-08: „nie chcę i nie jestem w stanie czytać takiej ilości tekstu”):
+- przy „…nie ukrywaj ani nie”: przygaszaj (Stefan: „nie proponuj mi ukrywać, przygaszać, kiedy mam tabelę”).
+- przy „…nie pokazują korzyści). Brak”: uprawnień (Stefan 2026-11-08: „czasami tego nie widzę”):
+- przy „…liczysz; godzina w czasie”: polskim; decyzja Stefana 2A z 2026-11-02, zamiast dawnej linii z pinezką 📍),
+- przy „…linia ▶ ginęła w”: tekście; Stefan 2026-11-09: „otwarcie odpowiedzi jest praktycznie niewidoczne”).
+- przy „…się zmieniło” i sekcji”: „Zrobione” (Stefan 2026-11-09: „coś się zmieniło i zostało zrobione, nie wiem, czym się różni”).
+- przy „…odpowiedzi. Nic nie sklejaj”: (zrzut Stefana 2026-11-08: „tekst jest tak sklejony, że nie mam wyraźnie oznaczonych”):
+- przy „…komputerze nie dajesz linków”: (decyzja Stefana 9A, 2026-12-13: „Nie rób już takich pokracznych linków.”):
+- przy „…podajesz w zwykłym bloku”: kodu („podaj mi link jako tekst do skopiowania”).
+- przy „…do innego wątku w”: Claude (decyzja 7A z 2026-11-22):
+- przy „…sesji nie znasz jej”: id (Stefan 2026-11-21: „Obraził się i teraz w ogóle nie podaje żadnych odnośników”).
+- przy „…oglądać rzeczy w aplikacji”: Claude (decyzja 13A z 2026-11-17):
+- przy „…przeglądarki aplikacji Claude (narzędzia”: Claude_Browser,
+- przy „…Mało tekstu, twarde limity”: (decyzja Stefana 14A z 2026-11-08, po zrzucie, na którym układ był nowy, a tekstu tyle co przedtem):
+- przy „…(Stefan 2026-11-09 o „2”: zrobione”: „w ogóle nie jest to potrzebne, nie przydaje mi się”).
+- przy „…13. Decyzja z szarymi”: guzikami (decyzja Stefana 34B z 2026-12-07, po zrzucie: „dokładnie takie guziki chcę mieć”; żółte z 2026-11-17 były „zbyt jaskrawe”):
+- przy „…narzędzie do wizualizacji jest”: dostępne (Stefan 2026-12-07: „Czemu nawet ty zgubiłeś wygląd?”).
+- przy „…nagłówkach sekcji i nigdzie”: indziej (Stefan 2026-11-14: „nie podobają mi się te kulki”).
+- przy „…tekstem. 17. Bloki z”: ikonami (decyzje Stefana 2026-11-15 i 2026-11-16, ostatnia 28A: „zapisać cały ten wygląd”):
+- przy „…po polsku (zrzut Stefana”: 2026-11-16 ze zdaniem „No new answer from Kasia yet. The card below shows the status.”
+- przy „…bloku, zawsze tej samej”: wielkości (Stefan 2026-11-16: „wyjaśnienie ma większą czcionkę niż czeka na ciebie”):
+- przy „…jaśniejsze niż inne szare”: bloki (Stefan 2026-11-16: „ma być na lekko szarym tle”; 2026-11-17: „tło w sekcji wyjaśnienia nieco jaśniejsze”),
+- przy „…(ta sama wielkość co”: punkty; Stefan 2026-11-16: „za dużą czcionkę”)
+- przy „…Plus | Minus (Stefan”: 2026-11-16: „żeby plusy
+- przy „…„żeby plusy i minusy”: były tak ładnie i estetycznie rozdzielone”):
+- przy „…i bez grubszej ramki”: (decyzja 34B z 2026-12-07; żółte „zbyt jaskrawe”);
+- przy „…`--bg-danger`, etykieta `ti-alert-triangle` (Stefan”: 2026-11-16: „nie ma tytułu w ogóle, tak
+- przy „…czyli biały w ciemnym”: motywie (Stefan 2026-11-17: „chciałbym, aby ten tekst był również biały”);
+- przy „…innych: fioletowe tło `--bg-pro`”: (decyzja 33A z 2026-11-17: inny
+- przy „…i czarne przy jasnym”: (Stefan 2026-11-17: „treść maila zawsze na białym tle, gdy kontekst jest ciemny, oraz na czarnym tle, gdy kontekst jest jasny”):
+- przy „…(każdy ma zabarwione tło;”: Stefan 2026-11-15: „jeżeli wszystko ma zabarwione tła, to
+- przy „…stronie: odpisz malarzom.”); decyzja”: Stefana 11A z 2026-12-13: „Nie pisz mi już nigdy, że
+- przy „…ma własny, działający przycisk”: kopiowania (Stefan 2026-11-17).
+- przy „…jedno zdanie, co to”: znaczy (decyzja Stefana 8A, 2026-11-20).
