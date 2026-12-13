@@ -142,8 +142,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku (każdy ma
     zabarwione tło, więc pasek nie jest potrzebny). Punkty do 8 słów. Tekst do czytania w zwykłym kolorze; w kolorze bloku
     tylko etykieta i krótkie punkty z ikoną. Kolory tylko ze zmiennych motywu, żeby działały w jasnym i ciemnym motywie.
-    Odpowiedź końcowa pod obrazem: tylko jedno krótkie zdanie, czego potrzebujesz („Czekam na 25A albo 25B.”), albo „Nic nie
-    musisz robić.”; bez paska, bez `### ▶`, bez `---`; bloków nie powtarzasz tekstem.
+    Odpowiedź końcowa pod obrazem: tylko jedno krótkie zdanie, czego potrzebujesz („Czekam na 25A albo 25B.”), albo – tylko gdy
+    cel sprawy jest osiągnięty i nic w niej nie czeka na rozmówcę – „Nic nie musisz robić.” Gdy sprawa jest otwarta: jedno zdanie,
+    czego brakuje i czyj jest ruch („Umowa nadal niepodpisana; ruch po Twojej stronie: odeślij poprawki dostawcy.”). Bez paska,
+    bez `### ▶`, bez `---`; bloków nie powtarzasz tekstem.
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
     Stan rozmowy: gdy odpowiedź mówi coś o samej rozmowie (przegląd po 20 wymianach, ostrzeżenie, że wątek robi się za długi,
