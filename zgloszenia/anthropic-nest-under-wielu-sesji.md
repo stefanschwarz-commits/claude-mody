@@ -2,6 +2,8 @@
 
 Przygotowane 2026-12-13 na prośbę Stefana („przygotuj zgłoszenie do Anthropic”), po sprawdzeniu, że mod ani narzędzia Claude tego nie zrobią (STAN.md, „Grupowe podpinanie sesji”).
 
+Opublikowane 2026-12-13 (decyzja Stefana 1A): https://github.com/anthropics/claude-code/issues/116894 – Priority: Medium, Category: Other; tekst podzielony na pola formularza, w „Alternative Solutions” dopisane obecne obejście (klikanie „Nest under” po jednej sesji).
+
 ---
 
 **Title:** Desktop app (Code tab): nest several sessions under another session at once ("Nest under" for a multi-selection, or a tool for it)
