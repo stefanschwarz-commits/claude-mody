@@ -1,4 +1,4 @@
-export type Kind = 'done' | 'failed' | 'open' | 'waiting' | 'todo' | 'questions' | 'info' | 'plain'
+export type Kind = 'done' | 'failed' | 'open' | 'waiting' | 'todo' | 'questions' | 'info' | 'next' | 'plain'
 
 export type Part = { kind: Kind; title: string; body: string }
 
@@ -74,7 +74,11 @@ export function splitReply(text: string): Reply | undefined {
   }
 
   const headline = lines[at].trim().replace(/^▶\s*/, '').replace(/^#+\s*/, '').replace(/\*\*/g, '')
-  const rest = [...lines.slice(0, at), ...lines.slice(at + 1)].join('\n')
+  const all = [...lines.slice(0, at), ...lines.slice(at + 1)]
+  // The last line "Następny ruch: kto – co i kiedy" is its own last block (decision 31A/1A of 2026-12-08),
+  // taken out before the sections so it never ends up inside the last task or question.
+  const next = nextOf(all)
+  const rest = (next ? all.filter((_, i) => i !== next.at) : all).join('\n')
   const parts: Part[] = []
 
   // A section starts at a `---` rule or at a line that is only a known header,
@@ -119,7 +123,36 @@ export function splitReply(text: string): Reply | undefined {
     }
   }
 
+  if (next) parts.push({ kind: 'next', title: next.who, body: next.what })
   return { headline, parts }
+}
+
+// "Następny ruch: Ty – czekam na 1A." (also bold, with a dash or ➜ in front, or "Następny ruch · Ty: …"):
+// who moves next and what. Only the last non-empty line outside a code block counts, so a sentence
+// that merely mentions the rule is left where it is.
+const NEXT = /^\s*(?:[-*•➜]\s*)?\**\s*Następny ruch\s*(?:·\s*([^:*]+?))?\s*\**\s*:\s*\**\s*(.+?)\s*\**\s*$/iu
+
+export function isYou(who: string): boolean {
+  return /^(ty|ciebie|twój|twoj)\b/iu.test(who.trim())
+}
+
+function nextOf(lines: string[]): { at: number; who: string; what: string } | undefined {
+  let inFence = false
+  let last = -1
+  lines.forEach((line, i) => {
+    const isFence = /^\s*```/.test(line)
+    if (isFence) inFence = !inFence
+    if (line.trim() !== '' && !isFence && !inFence) last = i
+    else if (isFence || inFence) last = -2
+  })
+  if (last < 0) return undefined
+  const m = NEXT.exec(lines[last])
+  if (!m) return undefined
+  const text = m[2].replace(/\*\*/g, '').trim()
+  if (m[1]) return { at: last, who: m[1].trim(), what: text }
+  const dash = /^(.{1,60}?)\s+[–—-]\s+(.+)$/u.exec(text)
+  if (dash) return { at: last, who: dash[1].trim(), what: dash[2].trim() }
+  return { at: last, who: isYou(text) ? 'Ty' : '', what: text }
 }
 
 // A line that opens a question where no header announced one: "Pytanie 1: …", also with

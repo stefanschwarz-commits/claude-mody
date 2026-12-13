@@ -4,7 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import { copyOf, quiet } from './kopia'
 
 import type { Last, Sprawa, Stamp } from '../types'
-import { firstLine, isProgress, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
+import { firstLine, isProgress, isYou, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
 import type { Part, Reply } from './split'
 import { svgOf } from './icons'
 import { blocksOf, fileLinksOf, filesOf, hasMarks, LINK, linkRe } from './zakreslacz'
@@ -13,9 +13,9 @@ import { accountOf, lookOf, unpainted } from './motyw'
 import type { Account } from './motyw'
 
 // Ink colours for the icons, light or dark as the theme is.
-type Ink = { green: string; red: string; orange: string; blue: string; sand: string; grey: string; text: string }
-const INK_DARK: Ink = { green: '#4caf50', red: '#e5484d', orange: '#e8a33d', blue: '#4a8fe0', sand: '#b8ad98', grey: '#8a8984', text: '#e8e6e3' }
-const INK_LIGHT: Ink = { green: '#2e7d32', red: '#c62828', orange: '#b26a00', blue: '#1e5fb3', sand: '#8a7f6a', grey: '#6b6a66', text: '#222222' }
+type Ink = { green: string; red: string; orange: string; blue: string; sand: string; grey: string; purple: string; text: string }
+const INK_DARK: Ink = { green: '#4caf50', red: '#e5484d', orange: '#e8a33d', blue: '#4a8fe0', sand: '#b8ad98', grey: '#8a8984', purple: '#a98bf0', text: '#e8e6e3' }
+const INK_LIGHT: Ink = { green: '#2e7d32', red: '#c62828', orange: '#b26a00', blue: '#1e5fb3', sand: '#8a7f6a', grey: '#6b6a66', purple: '#6a3fc4', text: '#222222' }
 
 // An icon (Tabler outline) where the surface draws SVG; the old text glyph on the terminal.
 type Drawers = { Svg?: (props: { source: string; alt: string; width?: number; height?: number }) => unknown; Text: (props: { dimColor?: boolean; bold?: boolean; color?: string; children?: unknown }) => unknown }
@@ -25,8 +25,8 @@ const PAPER = { sheet: '#FBFAF6', ink: '#222222', label: '#6b6a66', edge: '#9a95
 // The apps (desktop, phone, VS Code) have their own light or dark look, which the /config "theme"
 // row does not follow (2026-11-16: a light app with theme "dark" drew black text on dark tints).
 // There the tints are translucent and the inks mid-tones, so both looks read well.
-const TINT_ADAPTIVE = { blue: 'rgba(74,143,224,0.16)', orange: 'rgba(232,163,61,0.16)', grey: 'rgba(128,128,128,0.14)', green: 'rgba(76,175,80,0.14)', red: 'rgba(229,72,77,0.14)', sand: 'rgba(184,173,152,0.16)', mark: 'rgba(255,213,0,0.28)' }
-const INK_ADAPTIVE: Ink = { green: '#3f9a45', red: '#d33a40', orange: '#cf8412', blue: '#3a82d8', sand: '#9a8f78', grey: '#8a8984', text: '#8a8984' }
+const TINT_ADAPTIVE = { blue: 'rgba(74,143,224,0.16)', orange: 'rgba(232,163,61,0.16)', grey: 'rgba(128,128,128,0.14)', green: 'rgba(76,175,80,0.14)', red: 'rgba(229,72,77,0.14)', sand: 'rgba(184,173,152,0.16)', purple: 'rgba(138,99,224,0.16)', mark: 'rgba(255,213,0,0.28)' }
+const INK_ADAPTIVE: Ink = { green: '#3f9a45', red: '#d33a40', orange: '#cf8412', blue: '#3a82d8', sand: '#9a8f78', grey: '#8a8984', purple: '#8a63e0', text: '#8a8984' }
 
 function inkOf(tint: { blue: string } | undefined): Ink {
   if (tint?.blue === TINT_ADAPTIVE.blue) return INK_ADAPTIVE
@@ -407,11 +407,11 @@ function pieces(body: string): Piece[] {
 
 // Faint blue inside the question cards and faint orange behind the tasks,
 // light or dark as the theme is.
-async function tintOf($: { config: { list: () => Promise<readonly { key: string; value: unknown }[]> } }, surface?: string): Promise<{ blue: string; orange: string; grey: string; green: string; red: string; sand: string; mark: string } | undefined> {
+async function tintOf($: { config: { list: () => Promise<readonly { key: string; value: unknown }[]> } }, surface?: string): Promise<{ blue: string; orange: string; grey: string; green: string; red: string; sand: string; purple: string; mark: string } | undefined> {
   if (surface && surface !== 'terminal') return TINT_ADAPTIVE
   try {
     const theme = String((await $.config.list()).find(row => row.key === 'theme')?.value ?? 'dark')
-    return theme.includes('light') ? { blue: '#EEF4FC', orange: '#FDF3E7', grey: '#F2F2F0', green: '#EEF6EA', red: '#FCEEEE', sand: '#F6F3EC', mark: '#FFF0A6' } : { blue: '#17212E', orange: '#2A1F14', grey: '#222326', green: '#172116', red: '#2A1616', sand: '#262320', mark: '#3a3720' }
+    return theme.includes('light') ? { blue: '#EEF4FC', orange: '#FDF3E7', grey: '#F2F2F0', green: '#EEF6EA', red: '#FCEEEE', sand: '#F6F3EC', purple: '#F3EEFC', mark: '#FFF0A6' } : { blue: '#17212E', orange: '#2A1F14', grey: '#222326', green: '#172116', red: '#2A1616', sand: '#262320', purple: '#221B2E', mark: '#3a3720' }
   } catch {
     return undefined
   }
@@ -1307,6 +1307,25 @@ ${part.body}` : part.body
             })}
           </Box>
         ) : null}
+        {/* "Następny ruch": always the last block (decision 1A of 2026-12-08). Stefan's move: blue with an
+            arrow in a circle; anyone else's: purple with an hourglass. Under the label, what and when. */}
+        {reply.parts.filter(part => part.kind === 'next').map((part, i) => {
+          const mine = isYou(part.title)
+          const tone = mine ? 'blue' : 'purple'
+          const who = mine ? 'Ty' : part.title || 'kto'
+          return (
+            <Box key={`next${i}`} flexDirection="row" backgroundColor={tint?.[tone]}>
+              {!tint?.[tone] && <Box width={1} flexShrink={0} backgroundColor={ink[tone]} />}
+              <Box flexDirection="column" flexGrow={1} paddingX={1} paddingY={1} gap={1}>
+                <Box flexDirection="row" gap={1}>
+                  {icon(els, e.surface, mine ? 'circle-arrow-right' : 'hourglass', ink[tone], mine ? '➜' : '⧗')}
+                  <Text bold color={ink[tone]}>{`Następny ruch · ${who}`}</Text>
+                </Box>
+                <Markdown text={fileLinksOf(part.body.replace(/^./u, c => c.toUpperCase()))} />
+              </Box>
+            </Box>
+          )
+        })}
       </Box>
     )
   })

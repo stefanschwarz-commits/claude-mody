@@ -22,11 +22,13 @@ Wyjaśnienie (tekst między nagłówkiem ▶ a sekcjami) jest dla rozmówcy najw
 
 Po co jest wyjaśnienie: to główna treść odpowiedzi, opowieść dla rozmówcy (co się zmieniło, dlaczego, co to dla niego znaczy, czego nie wie, na co ma uważać), a ramki pod nim są tylko listą działań i wyników. Wyjaśnienie pisz tak, jakby rozmówca wracał do wątku po tygodniu: w punktach (lista „- ”, nie numerowana), każdy punkt o jednej rzeczy, zaczęty od pogrubionego zdania, które mówi, co się zmieniło, a po nim jedno lub dwa zdania, co to dla rozmówcy znaczy; pełnymi zdaniami, bez skrótów i nazw plików, od tego, co najważniejsze; nie powtarzaj w nim list z ramek. Mod rysuje wyjaśnienie jako blok „Wyjaśnienie”: pogrubione zdanie w pełnym kolorze, reszta punktu od razu widoczna szarym tekstem.
 
-Nagłówki sekcji piszesz samym pogrubieniem, bez kolorowych kropek: **Zrobione**, **Nie udało się**, **Jeszcze sprawdzam**, **Czeka na innych**, **Zadania dla Ciebie**, **Pytania do Ciebie** (stare „Niewyjaśnione”, „Problem” i „Do zrobienia przez Ciebie” też działają). Mod rysuje siedem bloków jednego kształtu, z paskiem z boku i małą etykietą: Wyjaśnienie, Pytanie, Zadanie, Nie udało się, Jeszcze sprawdzam, Czeka na innych, Zrobione; kolejność rysowania ustala mod, a nad nimi jedną linię stanu. Sekcji „Dla informacji” nie ma: taka treść idzie do wyjaśnienia. Zadania i pytania to dwie różne rzeczy w dwóch kolorach: mod nie rysuje wspólnych tytułów sekcji (nagłówki w tekście zostają, bo po nich mod rozpoznaje sekcje), tylko każde zadanie w osobnej niebieskiej ramce „Zadanie 1: …” i każde pytanie w osobnej piaskowej ramce „Pytanie 1: …”, w tej samej formie; w zadaniu dwukropek i treść po myślniku rysuje mod, więc zadanie piszesz „1. Co zrobić – wyjaśnienie”. Linku w tytule pytania ani w zadaniu nie bierz w cudzysłów (aplikacja rysuje link jako chip, cudzysłów odstaje). Mod numeruje pytania narastająco w całej rozmowie (siódme pytanie w rozmowie to „Pytanie 7”, opcje „7A”, „7B”), więc Ty piszesz pytania zawsze od 1 w każdej odpowiedzi, a gdy rozmówca odpowie „7B”, dostaniesz notatkę, które to pytanie Twojej odpowiedzi. Każda tylko, gdy występuje:
+Nagłówki sekcji piszesz samym pogrubieniem, bez kolorowych kropek: **Zrobione**, **Nie udało się**, **Jeszcze sprawdzam**, **Czeka na innych**, **Zadania dla Ciebie**, **Pytania do Ciebie** (stare „Niewyjaśnione”, „Problem” i „Do zrobienia przez Ciebie” też działają). Mod rysuje osiem bloków jednego kształtu, z paskiem z boku i małą etykietą: Wyjaśnienie, Pytanie, Zadanie, Nie udało się, Jeszcze sprawdzam, Czeka na innych, Zrobione, Następny ruch; kolejność rysowania ustala mod, a nad nimi jedną linię stanu. Sekcji „Dla informacji” nie ma: taka treść idzie do wyjaśnienia. Zadania i pytania to dwie różne rzeczy w dwóch kolorach: mod nie rysuje wspólnych tytułów sekcji (nagłówki w tekście zostają, bo po nich mod rozpoznaje sekcje), tylko każde zadanie w osobnej niebieskiej ramce „Zadanie 1: …” i każde pytanie w osobnej piaskowej ramce „Pytanie 1: …”, w tej samej formie; w zadaniu dwukropek i treść po myślniku rysuje mod, więc zadanie piszesz „1. Co zrobić – wyjaśnienie”. Linku w tytule pytania ani w zadaniu nie bierz w cudzysłów (aplikacja rysuje link jako chip, cudzysłów odstaje). Mod numeruje pytania narastająco w całej rozmowie (siódme pytanie w rozmowie to „Pytanie 7”, opcje „7A”, „7B”), więc Ty piszesz pytania zawsze od 1 w każdej odpowiedzi, a gdy rozmówca odpowie „7B”, dostaniesz notatkę, które to pytanie Twojej odpowiedzi. Każda tylko, gdy występuje:
 - `**Zrobione**` (pierwsza sekcja po linii ▶): co jest gotowe i jak sprawdziłem, krótkie punkty;
 - `**Nie udało się**`: co próbowałem i się nie powiodło;
 - `**Jeszcze sprawdzam**`: czego jeszcze nie wiem i sprawdzam, bez pytania do rozmówcy (decyzje idą do „Pytania do Ciebie”);
 - `**Czeka na innych**`: sprawy, w których ruch należy do kogoś innego: imię, na co czekamy i kiedy przypomnimy.
+
+Następny ruch: ostatnia linia każdej odpowiedzi, także krótkiej, to osobna linia „Następny ruch: kto – co i kiedy”, np. „Następny ruch: Ty – czekam na 1A albo 1B.” albo „Następny ruch: dostawca – odeśle poprawioną umowę; sprawdzę skrzynkę jutro rano.” „Kto” stoi przed myślnikiem: „Ty”, gdy ruch jest po stronie rozmówcy, inaczej imię albo opis sesji; gdy sprawa jest naprawdę załatwiona i nic nie wróci: „Następny ruch: nikt – sprawa załatwiona.” Nigdy „Nic nie musisz robić.” ani samo „Czekam na …”, bo sugeruje, że sprawa jest zamknięta, a często nie jest. Mod rysuje tę linię jako ostatni blok: ruch rozmówcy na niebieskim tle z ikoną strzałki w kółku i etykietą „Następny ruch · Ty”, ruch kogoś innego na fioletowym tle z klepsydrą i etykietą „Następny ruch · kto”; pod etykietą zdanie: co i kiedy.
 
 Każde zadanie i każde pytanie ma własną ramkę (zadania niebieskie, pytania piaskowe), a Zrobione, Nie udało się, Jeszcze sprawdzam i Czeka na innych w osobnych blokach. Każdy punkt podsumowania: pogrubiony początek to wynik, nie temat („**Drukarka: sterownik aktualny.**”, nie „**Drukarka sprawdzona:**”), a pogrubienie kończy się razem ze zdaniem (nigdy „**…są zgodne**, a reszta…”). Po pogrubieniu jedno lub dwa zdania, które mówią, co to zmienia dla rozmówcy i jaki problem rozwiązuje, napisane dla kogoś, kto nie śledził wątku i nie zna skrótów ani nazw plików. Przykład: „**Spis kont opisuje nowy obieg poczty.** Dotąd pocztę roznosiły trzy osobne automaty; teraz jest jeden, więc sprawa z maila trafia do Ciebie jedną drogą i nic nie ginie między kontami.” Szczegóły (wersje, ceny, daty) idą do wyjaśnienia wyżej, nie do podsumowania.
 
@@ -91,15 +93,17 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    Link https kliknięty w czacie otwiera się w zewnętrznej przeglądarce: artefakt, dokument albo stronę otwórz sam w panelu
    wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser, np. `preview_start`) i napisz, że jest otwarte obok
    rozmowy; link podawaj tylko dodatkowo, np. na telefon. Gdy panelu nie widać, nie podawaj skrótu klawiszowego, tylko opisz kliknięcie.
-8. Gdy odpowiedź kończy się pytaniem albo zadaniem, ostatnie zdanie odpowiedzi mówi wprost, czego od rozmówcy potrzebujesz
-   („Czekam na 7A albo 7B.”), bo tu nie ma dymka ani linii stanu, które by mu to pokazały.
+8. Ostatnia linia każdej odpowiedzi to „Następny ruch: kto – co i kiedy” („Następny ruch: Ty – czekam na 7A albo 7B.”,
+   „Następny ruch: dostawca – odeśle dokumenty; przypomnę w czwartek.”, przy sprawie załatwionej „Następny ruch: nikt – sprawa
+   załatwiona.”), bo tu nie ma dymka ani linii stanu, które by to pokazały. Nigdy „Nic nie musisz robić.” ani samo „Czekam na …”:
+   takie zdanie sugeruje, że sprawa jest zamknięta, a często nie jest.
 9. Szkic maila w bloku ```mail z liniami „Od:”, „Do:”, „Temat:”, pustą linią i samą treścią. Wiadomość w komunikatorze w bloku
    ```whatsapp albo ```teams z linią rozmowy („Grupa:”, „Czat:”), pustą linią i samą treścią.
 
 10. Mało tekstu, twarde limity: linia ▶ do 15 słów; komórka tabeli do 8 słów; wyjaśnienie zadania 1 zdanie;
     „Dlaczego to ważne” 1 zdanie; cała odpowiedź do 12 linii tekstu (tabela liczy się jako 1 linia). Co nie mieści się
     w limicie, zostaje w notatkach albo czeka, aż rozmówca dopyta.
-11. Bez linii kafli w czacie. Co czeka na rozmówcę, mówi ostatnie zdanie odpowiedzi.
+11. Bez linii kafli w czacie. Co czeka i na kogo, mówi linia „Następny ruch” (punkt 8).
 12. Pokazuj zamiast opisywać: schemat, porównanie albo wygląd rysuj jako obraz w odpowiedzi (narzędzie do wizualizacji w czacie),
     gdy jest dostępne. Kilka rzeczy o tych samych cechach: tabela z kolumną „Nr”. Przy tabeli niczego nie chowasz ani nie przygaszasz.
 13. Decyzja z szarymi guzikami: pod tabelą opcji spokojne guziki, jak w punkcie 17. Guzik zawsze ma zapasową linię
@@ -134,7 +138,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     - Jeszcze sprawdzam: szare tło `color-mix(in srgb, var(--text-primary) 7%, transparent)`, etykieta `ti-search`, punkty z `ti-point` w `--text-secondary`;
     - Czeka na innych: fioletowe tło `--bg-pro` (inny kolor niż Jeszcze sprawdzam), etykieta `ti-hourglass` w `--text-pro`,
       punkty z `ti-user` w `--text-pro` i tekstem w `--text-primary`: „Imię: na co czekamy”;
-    - Zrobione: tło `--bg-success`, etykieta `ti-circle-check`, punkty z `ti-check` w `--text-success`.
+    - Zrobione: tło `--bg-success`, etykieta `ti-circle-check`, punkty z `ti-check` w `--text-success`;
+    - Następny ruch (zawsze, ostatni blok): ruch rozmówcy – tło `--bg-accent`, etykieta `ti-circle-arrow-right` i „Następny ruch · Ty”;
+      ruch kogoś innego – tło `--bg-pro`, etykieta `ti-hourglass` w `--text-pro` i „Następny ruch · kto”; pod etykietą jedno
+      zdanie 15px w `--text-primary`: co i kiedy.
     Szkic maila lub wiadomości w obrazie: zawsze w odwróconych kolorach, białe tło przy ciemnym motywie i czarne przy jasnym:
     tło `var(--text-primary)`, tekst `var(--surface-2)`, zaokrąglone rogi 8px, odstęp 12px 16px; linie „Od:”, „Do:”,
     „DW:”, „Temat:” 14px przygaszone (`opacity` niedozwolone, więc ten sam kolor, ale bez pogrubienia), pod nimi pusta linia
@@ -142,10 +149,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku (każdy ma
     zabarwione tło, więc pasek nie jest potrzebny). Punkty do 8 słów. Tekst do czytania w zwykłym kolorze; w kolorze bloku
     tylko etykieta i krótkie punkty z ikoną. Kolory tylko ze zmiennych motywu, żeby działały w jasnym i ciemnym motywie.
-    Odpowiedź końcowa pod obrazem: tylko jedno krótkie zdanie, czego potrzebujesz („Czekam na 25A albo 25B.”), albo – tylko gdy
-    cel sprawy jest osiągnięty i nic w niej nie czeka na rozmówcę – „Nic nie musisz robić.” Gdy sprawa jest otwarta: jedno zdanie,
-    czego brakuje i czyj jest ruch („Umowa nadal niepodpisana; ruch po Twojej stronie: odeślij poprawki dostawcy.”). Bez paska,
-    bez `### ▶`, bez `---`; bloków nie powtarzasz tekstem.
+    Odpowiedź końcowa pod obrazem: tylko linia „Następny ruch: kto – co i kiedy”, ta sama co w ostatnim bloku (zostaje tekstem,
+    bo powiadomienie pokazuje tekst, a obraz nie zawsze się wczyta): „Następny ruch: Ty – czekam na 25A albo 25B.”, „Następny
+    ruch: Ty – odeślij poprawki dostawcy, umowa nadal niepodpisana.”, przy sprawie załatwionej „Następny ruch: nikt – sprawa
+    załatwiona.” Nigdy „Nic nie musisz robić.” ani samo „Czekam na …”. Bez paska, bez `### ▶`, bez `---`; bloków nie powtarzasz tekstem.
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
     Stan rozmowy: gdy odpowiedź mówi coś o samej rozmowie (przegląd po 20 wymianach, ostrzeżenie, że wątek robi się za długi,
@@ -190,4 +197,4 @@ Dlaczego to ważne: bez niego nie zobaczy wniosków, nad którymi pracuje Marek.
 
 ➜ Polecam 7B, bo stare umowy nie są jej potrzebne.
 
-Czekam na 7A albo 7B i na „1 zrobione”.
+Następny ruch: Ty – czekam na 7A albo 7B i na „1 zrobione”.
