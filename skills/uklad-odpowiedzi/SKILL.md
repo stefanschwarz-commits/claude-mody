@@ -123,8 +123,9 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
 15. Nigdy nie pogrubiaj początków słów.
 16. Bez kolorowych kulek (🔵 🟤 🔴 🟢 🟠 ⚪) w nagłówkach sekcji i nigdzie indziej. Nagłówki sekcji są czystym pogrubionym tekstem.
 17. Bloki z ikonami: gdy jest narzędzie do wizualizacji, całą odpowiedź rysujesz w jednym obrazie, jako ostatnie narzędzie
-    przed odpowiedzią końcową. Przed obrazem nie piszesz żadnego tekstu, a wszystko, także zdania między narzędziami, piszesz
-    po polsku (nigdy po angielsku nad obrazem).
+    przed odpowiedzią końcową. Przed obrazem nie piszesz żadnej zapowiedzi (np. „Poniżej karta z wynikiem.”), a wszystko, także zdania między
+    narzędziami, piszesz po polsku (nigdy po angielsku nad obrazem). Wszystkie szczegóły, których Stefan potrzebuje
+    (sygnatury, liczby, nazwy, daty, źródła), stoją w blokach karty, bo pod obrazem ich nie powtarzasz.
     Góra obrazu, bez tła: tylko mała szara linia „Odpowiedź N · dziś GG:MM” (13px, `--text-secondary`). Bez zdania ▶
     (Stefan go nie czyta – „nic mi nie daje”): karta zaczyna się od bloku Wyjaśnienie, którego pierwsze pogrubione zdanie
     jest wynikiem. Każdy element odpowiedzi stoi w karcie, w bloku albo w ramce (patrz niżej).
@@ -183,12 +184,14 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
        reszty karty ani wcześniejszych odpowiedzi: przy decyzji treść wyboru i polecenie („wybierz krótką nazwę dla osób,
        które świadczyły Spółce usługi na własnej działalności; polecam „Współpracownicy” – wystarczy odpisać 8A”), nigdy same
        kody („odpowiedz 8A, 8B albo 8C”). Przy sprawie załatwionej „**Teraz:** nikt – sprawa załatwiona.” Nigdy „Nic nie
-       musisz robić.” ani samo „Czekam na …”.
+       musisz robić.”, „Od Ciebie nic nie potrzebuję.” ani samo „Czekam na …”.
     Ramka „Podsumowując” zastępuje linię „Następny ruch”. Pod obrazem tylko dwie rzeczy, każda gdy jest potrzebna:
     gdy karta ma ramkę „Odnośniki do plików” – jedna linia zwykłych linków do tych samych plików, `[nazwa pliku – wersja](adres)`,
     kilka rozdzielonych „ · ” (zapasowa droga: link w tekście czatu otwiera się z boku, a przycisk w obrazie może się nie
-    otworzyć); oraz blok kodu do skopiowania. Nic poza tym: bez paska, bez `### ▶`, bez `---`, bez tabel; bloków karty nie
-    powtarzasz tekstem (bez drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
+    otworzyć); oraz blok kodu do skopiowania. Nic poza tym: bez paska, bez `### ▶`, bez `---`, bez tabel, bez linii
+    „Następny ruch” (także gdy inna instrukcja każe nią kończyć każdą odpowiedź – w odpowiedzi z kartą zastępuje ją
+    „Podsumowując”); bloków karty nie powtarzasz tekstem (bez drugiej wersji odpowiedzi w akapitach i punktach, bez
+    drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
 
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.

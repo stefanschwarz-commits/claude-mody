@@ -733,3 +733,10 @@ W próbie po wgraniu Claude dopisał pod kartą zwykły link do pliku, choć ski
 go jako zapasowy, dopóki nie sprawdzimy, czy przycisk `openLink` otwiera plik z boku w jego aplikacji. Skill część B pkt 17:
 pod obrazem jedna linia zwykłych linków do plików z ramki „Odnośniki do plików” (kilka rozdzielonych „ · ”) i ewentualnie
 blok kodu do skopiowania – nic więcej. Niewgrane na konta.
+
+## 2026-12-14 Karty Cowork: bez zapowiedzi nad kartą i bez drugiej wersji odpowiedzi pod kartą (ocena na prośbę Stefana „Oceń to”)
+Zrzut karty z wątku o ściądze prawnej (ATERIMA, po wgraniu ramek): ramki działały, ale nad kartą stało „Poniżej karta
+z wynikiem.”, pod kartą cała odpowiedź drugi raz w akapitach (z sygnaturami, których w karcie nie było) i linia „Następny ruch”,
+a w „Podsumowując” „Od Ciebie nic nie potrzebuję.”. Skill część B pkt 17 dopowiedziany: żadnej zapowiedzi nad obrazem;
+szczegóły (sygnatury, liczby) w blokach karty; pod obrazem bez „Następnego ruchu” i bez drugiej wersji odpowiedzi; zakaz
+„Od Ciebie nic nie potrzebuję.”. Niewgrane na konta.
