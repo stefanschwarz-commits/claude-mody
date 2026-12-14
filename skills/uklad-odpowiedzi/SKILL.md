@@ -184,7 +184,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
        reszty karty ani wcześniejszych odpowiedzi: przy decyzji treść wyboru i polecenie („wybierz krótką nazwę dla osób,
        które świadczyły Spółce usługi na własnej działalności; polecam „Współpracownicy” – wystarczy odpisać 8A”), nigdy same
        kody („odpowiedz 8A, 8B albo 8C”). Przy sprawie załatwionej „**Teraz:** nikt – sprawa załatwiona.” Nigdy „Nic nie
-       musisz robić.”, „Od Ciebie nic nie potrzebuję.” ani samo „Czekam na …”.
+       musisz robić.”, „Od Ciebie nic nie potrzebuję.”, „Od Ciebie (na razie) nic” ani samo „Czekam na …”.
     Ramka „Podsumowując” zastępuje linię „Następny ruch”. Pod obrazem tylko dwie rzeczy, każda gdy jest potrzebna:
     gdy karta ma ramkę „Odnośniki do plików” – jedna linia zwykłych linków do tych samych plików, `[nazwa pliku – wersja](adres)`,
     kilka rozdzielonych „ · ” (zapasowa droga: link w tekście czatu otwiera się z boku, a przycisk w obrazie może się nie
@@ -192,6 +192,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     „Następny ruch” (także gdy inna instrukcja każe nią kończyć każdą odpowiedź – w odpowiedzi z kartą zastępuje ją
     „Podsumowując”); bloków karty nie powtarzasz tekstem (bez drugiej wersji odpowiedzi w akapitach i punktach, bez
     drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
+    Starsze odpowiedzi w tej rozmowie z tekstem pod kartą albo z linią „Następny ruch” to dawny układ: nie naśladujesz ich.
 
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
