@@ -754,3 +754,12 @@ Zip z f59058c (27 plików z plugins/wyglad, 280419 B, version 0.55.1) wgrany prz
 „Everyone · added by default” (okno „Add plugin by default?” → „Add by default”). ELMI: „Upload new version”
 w miejsce 0.54.0, dostęp bez zmian („added by default”). Kopie na komputerze (rpm ELMI, plugins/synced) nadal
 0.54.0, ATERIMA bez kopii – pobiorą się po restarcie aplikacji; potem sprawdzić /wyglad stan i odhacz na trzech kontach.
+
+## 2026-12-14 Karty Cowork: nie naśladować starych odpowiedzi (Stefan: „1A”)
+Powód: zrzut wątku pism UCS na ATERIMA (dziewiąta odpowiedź, po wgraniu b20df20) – karta dobra, ale pod nią znowu cała
+odpowiedź tekstem, linia „Następny ruch” i „Od Ciebie na razie nic”. Skill już tego zakazywał; wątek naśladował swoje
+starsze odpowiedzi. Dopisane w części B pkt 17: „Starsze odpowiedzi w tej rozmowie z tekstem pod kartą albo z linią
+„Następny ruch” to dawny układ: nie naśladujesz ich.” oraz zakaz „Od Ciebie (na razie) nic”. Commit bf9c4a4, SHA-256
+a74f7a32…0edc7e33; reguła przepisana. Wgrane „Upload new version” (plik przez upuszczenie w okienku) – „Replaced ładnie
+stefan” na ELMI i ATERIMA (v20), w Files oba nowe zdania. Nie „Publish to org”. Próba w starym wątku – przy następnej
+odpowiedzi tego wątku.
