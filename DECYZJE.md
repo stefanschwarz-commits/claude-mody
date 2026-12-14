@@ -727,3 +727,9 @@ SKILL.md z 2b36675, SHA-256 cd6d92c0272aa31c15a5c63021e2fbc20ebf16ffd0a30566b377
 Próba w nowej rozmowie ATERIMA: karta kończy się ramkami „Odnośniki do plików” (przycisk z plikiem) i „Podsumowując”, obie
 z pełnym obramowaniem. Odstępstwo: Claude dopisał pod kartą zwykły link do pliku, choć skill każe nic pod obrazem nie pisać.
 Czy przycisk otwiera plik z boku w aplikacji Stefana – nadal niesprawdzone (przeglądarka wbudowana blokuje takie okna).
+
+## 2026-12-14 Pod kartą zapasowy zwykły link do plików (Stefan: „7A”)
+W próbie po wgraniu Claude dopisał pod kartą zwykły link do pliku, choć skill tego nie kazał. Stefan wybrał „7A” – zostawić
+go jako zapasowy, dopóki nie sprawdzimy, czy przycisk `openLink` otwiera plik z boku w jego aplikacji. Skill część B pkt 17:
+pod obrazem jedna linia zwykłych linków do plików z ramki „Odnośniki do plików” (kilka rozdzielonych „ · ”) i ewentualnie
+blok kodu do skopiowania – nic więcej. Niewgrane na konta.

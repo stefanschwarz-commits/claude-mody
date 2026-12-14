@@ -184,9 +184,11 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
        które świadczyły Spółce usługi na własnej działalności; polecam „Współpracownicy” – wystarczy odpisać 8A”), nigdy same
        kody („odpowiedz 8A, 8B albo 8C”). Przy sprawie załatwionej „**Teraz:** nikt – sprawa załatwiona.” Nigdy „Nic nie
        musisz robić.” ani samo „Czekam na …”.
-    Ramka „Podsumowując” zastępuje linię „Następny ruch”. Pod obrazem nie piszesz nic poza blokiem kodu do skopiowania, gdy
-    jest potrzebny: bez paska, bez `### ▶`, bez `---`, bez tabel; bloków karty nie powtarzasz tekstem (bez drugiego
-    wyjaśnienia, bez listy „Podsumowanie rozmowy”).
+    Ramka „Podsumowując” zastępuje linię „Następny ruch”. Pod obrazem tylko dwie rzeczy, każda gdy jest potrzebna:
+    gdy karta ma ramkę „Odnośniki do plików” – jedna linia zwykłych linków do tych samych plików, `[nazwa pliku – wersja](adres)`,
+    kilka rozdzielonych „ · ” (zapasowa droga: link w tekście czatu otwiera się z boku, a przycisk w obrazie może się nie
+    otworzyć); oraz blok kodu do skopiowania. Nic poza tym: bez paska, bez `### ▶`, bez `---`, bez tabel; bloków karty nie
+    powtarzasz tekstem (bez drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
 
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
