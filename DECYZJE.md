@@ -712,3 +712,11 @@ Wynik (część B pkt 17 i pkt 8): karta bez zdania ▶ (zaczyna się od Wyjaśn
 
 ## 2026-12-14 skill ładnie-stefan z ramkami „Odnośniki do plików” i „Podsumowując” wgrany: ATERIMA i ELMI (Stefan: „Wgraj na oba”)
 Treść = commit b7beecc (SKILL.md, SHA-256 15b68d30…bf54 zgodna z repo). Wgrane w przeglądarce wbudowanej: Settings → Plugins → Skills → „Ładnie stefan” → „···” → „Upload new version” → „Upload” (komunikat „Replaced ładnie stefan”); w zakładce Files obu kont są nowe zdania. Bez „Publish to org”. Próba w nowej rozmowie ATERIMA: karta bez ▶, zaczyna się od Wyjaśnienia, pod kartą obie tabele. Uwaga: czat rysuje tabelę jako nagłówek i poziome linie, nie zamkniętą ramkę; przed kartą model dopisał jedno zdanie („Czytam plik i wzór karty.”).
+
+## 2026-12-14 Karty Cowork: „Odnośniki do plików” i „Podsumowując” jako ramki w obrazie, pliki przyciskami (Stefan: „5A”)
+Tabele markdown pod kartą rysowały się na claude.ai samymi liniami, bez zamkniętej ramki. Stefan („2A4B”) kazał szukać innej
+ramki; w rozmowie próbnej ATERIMA pokazano trzy warianty (ramka w obrazie z przyciskiem, cytat, tabela). Stefan wybrał „5A” –
+ramkę w obrazie. Skill część B pkt 17: obie ramki są ostatnimi blokami karty, bez tła, z pełnym obramowaniem 0.5px; pliki
+otwiera przycisk `openLink(adres)` (bez ostrzeżenia, które daje link `<a>`); pod obrazem nic poza blokiem kodu do skopiowania.
+Niesprawdzone: czy `openLink` w aplikacji Stefana otwiera plik z boku, czy w Edge – sprawdzić przy pierwszym piśmie;
+jeśli w Edge, wrócić do tabeli. Niewgrane na konta.
