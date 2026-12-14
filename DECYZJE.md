@@ -780,3 +780,13 @@ Otwarte: Active Memory na ATERIMA nadal dopisuje „Chat checkpoint”.
 Zgłoszenie z 12:10 (Stefan: „Chciałbym, żebyś zwiększył czytelność swoich odpowiedzi…”, ikona Stanu rozmowy, ostatni blok)
 pokryte wpisami z 14.12 wyżej (1A, 2B, „Tak, wprowadź”, 5A, 7A, 8A, 1A) i trzema zdaniami w instrukcji osobistej;
 plik uwagi przeniesiony do wpisane\.
+
+## 2026-12-14 Karty Cowork: „Odnośniki do plików” przy każdym pliku do przeczytania, oceny, druku, podpisu, dołączenia (Stefan: „2A”)
+Uwaga Stefana: „gdy w treści odpowiedzi lub wskazówki pojawia się informacja, że mam zapoznać się, wydrukować, przeczytać
+lub ocenić jakiś plik, to zawsze powinien od razu dołączyć odnośnik do tego pliku.” Zasada zalacznik-przy-zadaniu.md pkt 1
+poprawiona przez sesję od uwag (Stefan „1A”). W skillu część B pkt 17 (lista bloków i ramka a)) zamiast „tylko gdy
+odpowiedź dotyczy plików, nad którymi pracujecie” – także gdy odpowiedź, zadanie, krok albo „Podsumowując” każe plik
+przeczytać, ocenić, wydrukować, podpisać, dołączyć albo się z nim zapoznać; nigdy „plik jest w folderze” ani „w starszej
+odpowiedzi”. Pokazane jako jest/będzie (obraz), Stefan „2A”. Commit 72c66fd, SHA-256 w repo 1d3e18f8ea222001…; reguła
+przepisana. „Upload new version” → „Replaced Ładnie stefan” na ATERIMA (v21) i ELMI, w Files oba nowe zdania. Nie „Publish
+to org”. Personal – z komputera.
