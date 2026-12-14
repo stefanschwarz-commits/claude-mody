@@ -775,3 +775,8 @@ nigdy drugiej wersji odpowiedzi tekstem.” Pole wspólne dla kont: jeden zapis,
 zlecenie\instrukcja-claude-ai-po-karta-7A-2026-12-14.txt. Sesje „Instrukcje dla Claude” i „Instrukcje kont claude.ai”
 dostały nową bazę. Pkt 9 instrukcji (zmiany wyglądu do 31.12 jako sprawa) – Stefan zdecydował wprost, więc wdrożone.
 Otwarte: Active Memory na ATERIMA nadal dopisuje „Chat checkpoint”.
+
+## 2026-12-14 Uwaga „czytelność karty Cowork” zamknięta
+Zgłoszenie z 12:10 (Stefan: „Chciałbym, żebyś zwiększył czytelność swoich odpowiedzi…”, ikona Stanu rozmowy, ostatni blok)
+pokryte wpisami z 14.12 wyżej (1A, 2B, „Tak, wprowadź”, 5A, 7A, 8A, 1A) i trzema zdaniami w instrukcji osobistej;
+plik uwagi przeniesiony do wpisane\.
