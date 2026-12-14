@@ -740,3 +740,10 @@ z wynikiem.”, pod kartą cała odpowiedź drugi raz w akapitach (z sygnaturami
 a w „Podsumowując” „Od Ciebie nic nie potrzebuję.”. Skill część B pkt 17 dopowiedziany: żadnej zapowiedzi nad obrazem;
 szczegóły (sygnatury, liczby) w blokach karty; pod obrazem bez „Następnego ruchu” i bez drugiej wersji odpowiedzi; zakaz
 „Od Ciebie nic nie potrzebuję.”. Niewgrane na konta.
+
+## 2026-12-14 Poprawki 7A i po ocenie wgrane: ATERIMA i ELMI (Stefan: „8A”)
+SKILL.md z b20df20, SHA-256 6ceb4ef0a8ef17e665455d107d33b3ece210d91ce20cd017d7136beb0622dae0; „Replaced ładnie stefan” na obu
+organizacjach, w Files są „zapasowa droga” i „Od Ciebie nic nie potrzebuję”. Nie „Publish to org”. Próba w nowej rozmowie
+ATERIMA: karta ze szczegółami w blokach, ramki na końcu, pod kartą tylko linia z linkiem do pliku – bez drugiej wersji
+odpowiedzi i bez „Następnego ruchu”. Nad kartą zostało krótkie zdanie między narzędziami („Czytam README i wzór karty.”) –
+dozwolone. Przycisk openLink w aplikacji Stefana nadal niesprawdzony.
