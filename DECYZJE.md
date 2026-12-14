@@ -702,3 +702,6 @@ Stefan: „link jest granatowy, a chciałbym, żeby był pomarańczowy […] chc
 
 ## 2026-12-14 Tytuły bloków w kartach Cowork drukowanymi literami („2B”)
 Stefan: „Tytuł »Wyjaśnienie« jest nieładny i zupełnie niewidoczny. Powinien w jakiś sposób odróżniać się od reszty tekstu, prawda? Aby było jasne, że jest tytułem całej sekcji.” Po obrazie trzech wariantów (A biały z kreską, B drukowane litery, C pasek u góry) wybrał „2B”. Etykieta każdego bloku: drukowane litery 12.5px, pogrubione, odstęp liter 1.2px, w kolorze bloku; etykieta Wyjaśnienia jasna (85% koloru tekstu) zamiast szarej. Nakładka w Claude Code – przy tygodniowym wydaniu.
+
+## 2026-12-14 skill ładnie-stefan wgrany: ATERIMA v16, ELMI v11 (Stefan: „Wgraj na oba”)
+Treść = commit 875d8be (pomarańczowe linki 1A, Wyjaśnienie 14px z wynikiem w osobnej linii, tytuły bloków drukowanymi literami 2B). Wgrane w przeglądarce wbudowanej: strona umiejętności → „More options” → „Upload new version”, plik pobrany przez stronę z raw.githubusercontent.com (suma SHA-256 zgodna z repo), potem „Upload”. Po wgraniu w zakładce Files obu kont sprawdzone trzy nowe zdania. Bez „Publish to org”. Personal – kartą, jak dotąd.
