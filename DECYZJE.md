@@ -763,3 +763,15 @@ starsze odpowiedzi. Dopisane w części B pkt 17: „Starsze odpowiedzi w tej ro
 a74f7a32…0edc7e33; reguła przepisana. Wgrane „Upload new version” (plik przez upuszczenie w okienku) – „Replaced ładnie
 stefan” na ELMI i ATERIMA (v20), w Files oba nowe zdania. Nie „Publish to org”. Próba w starym wątku – przy następnej
 odpowiedzi tego wątku.
+
+## 2026-12-14 Instrukcja osobista: trzy zdania o karcie (Stefan: „7A”, potem „5A”)
+Pytanie: „Czy dopisać do części o wyglądzie odpowiedzi w Twojej instrukcji osobistej trzy zdania o karcie?” – opcja A.
+Powód: wątek pism UCS (ATERIMA, Cowork) pisał pod kartą drugą wersję odpowiedzi i „Następny ruch”, bo instrukcja osobista
+(„jedyne źródło tych zasad”) wygrywa ze skillem. Dopisane w WYGLĄD ODPOWIEDZI: pkt 1 „w karcie graficznej bez ▶ – karta
+zaczyna się od bloku Wyjaśnienie”; pkt 5 „W odpowiedzi narysowanej jako karta tej linii nie ma: zastępuje ją ramka
+„Podsumowując” w karcie.”; pkt 7 „Pod kartą nie piszesz nic poza linią linków do plików i blokiem kodu do skopiowania –
+nigdy drugiej wersji odpowiedzi tekstem.” Pole wspólne dla kont: jeden zapis, 29309 → 29602 znaków, SHA-256 77752d28 →
+54931b1e; odczyt po zapisie zgodny na ATERIMA, ELMI i Personal. Kopia: OneDrive Stefan Schwarz\Claude\Dyktowanie jako
+zlecenie\instrukcja-claude-ai-po-karta-7A-2026-12-14.txt. Sesje „Instrukcje dla Claude” i „Instrukcje kont claude.ai”
+dostały nową bazę. Pkt 9 instrukcji (zmiany wyglądu do 31.12 jako sprawa) – Stefan zdecydował wprost, więc wdrożone.
+Otwarte: Active Memory na ATERIMA nadal dopisuje „Chat checkpoint”.
