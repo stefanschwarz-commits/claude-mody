@@ -720,3 +720,10 @@ ramkę w obrazie. Skill część B pkt 17: obie ramki są ostatnimi blokami kart
 otwiera przycisk `openLink(adres)` (bez ostrzeżenia, które daje link `<a>`); pod obrazem nic poza blokiem kodu do skopiowania.
 Niesprawdzone: czy `openLink` w aplikacji Stefana otwiera plik z boku, czy w Edge – sprawdzić przy pierwszym piśmie;
 jeśli w Edge, wrócić do tabeli. Niewgrane na konta.
+
+## 2026-12-14 skill ładnie-stefan z ramkami w obrazie wgrany: ATERIMA i ELMI (Stefan: „Wgraj na oba”)
+SKILL.md z 2b36675, SHA-256 cd6d92c0272aa31c15a5c63021e2fbc20ebf16ffd0a30566b377a4354887524e; „Upload new version” → „Replaced
+ładnie stefan” na obu organizacjach; w zakładce Files są `openLink(adres)`, `ti-paperclip`, „bez tabel”. Nie „Publish to org”.
+Próba w nowej rozmowie ATERIMA: karta kończy się ramkami „Odnośniki do plików” (przycisk z plikiem) i „Podsumowując”, obie
+z pełnym obramowaniem. Odstępstwo: Claude dopisał pod kartą zwykły link do pliku, choć skill każe nic pod obrazem nie pisać.
+Czy przycisk otwiera plik z boku w aplikacji Stefana – nadal niesprawdzone (przeglądarka wbudowana blokuje takie okna).
