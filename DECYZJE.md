@@ -790,3 +790,11 @@ przeczytać, ocenić, wydrukować, podpisać, dołączyć albo się z nim zapozn
 odpowiedzi”. Pokazane jako jest/będzie (obraz), Stefan „2A”. Commit 72c66fd, SHA-256 w repo 1d3e18f8ea222001…; reguła
 przepisana. „Upload new version” → „Replaced Ładnie stefan” na ATERIMA (v21) i ELMI, w Files oba nowe zdania. Nie „Publish
 to org”. Personal – z komputera.
+
+## 2026-12-14 Karty Cowork: szkic maila nad pytaniem o wysyłkę, guzik „Wyślij” pod nim (Stefan: „1a”)
+Z uwagi o wątku pism UCS (pkt 1): „najpierw powinna być treść, a dopiero potem pytanie o wysłanie, prawda? Pod spodem, a nie
+nad.” Pokazane jako jest/będzie (obraz), Stefan „1a”. W skillu część B pkt 17, po akapicie o szkicu w obrazie: „Gdy karta
+pyta o wysyłkę maila albo wiadomości, pełny szkic stoi w karcie tuż nad blokiem decyzji, a pytanie o wysyłkę pod nim,
+z guzikiem „Wyślij” jako pierwszym (polecanym); nigdy pytanie nad treścią ani treść poza kartą.” Commit ef6fd5b (blob git
+17cfe886); reguła przepisana. „Upload new version” na ELMI (v17) i ATERIMA (v22, „Replaced Ładnie stefan”); w Files nowe
+zdanie na obu. Nie „Publish to org”. Uwaga z 13:30 zamknięta, plik w wpisane\.
