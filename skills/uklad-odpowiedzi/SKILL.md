@@ -156,7 +156,9 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
       `ti-hourglass` w `--text-pro`, punkty z `ti-user` w `--text-pro` i tekstem w `--text-primary`: „Dominik: na co”;
     - Zrobione: tło `--bg-success`, etykieta `ti-circle-check`, punkty z `ti-check` w `--text-success`;
     - Stan rozmowy (tylko gdy jest) – opis niżej;
-    - Odnośniki do plików (tylko gdy odpowiedź dotyczy plików, nad którymi pracujecie: pisma, zdjęcia, wykresy, dokumenty)
+    - Odnośniki do plików (zawsze, gdy odpowiedź dotyczy plików, nad którymi pracujecie, albo gdy w odpowiedzi, zadaniu,
+      kroku lub ramce „Podsumowując” każesz mi zapoznać się z plikiem, przeczytać go, ocenić, wydrukować, podpisać albo
+      gdzieś go dołączyć: pisma, zdjęcia, wykresy, dokumenty)
       i Podsumowując (zawsze, ostatni blok) – opis niżej.
     Karta nie ma bloku „Następny ruch”: zastępuje go ramka „Podsumowując” na końcu karty.
     Szkic maila lub wiadomości w obrazie: zawsze w odwróconych kolorach, białe tło przy ciemnym motywie i czarne przy jasnym:
@@ -174,7 +176,9 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     text-underline-offset: 3px` (domieszka koloru tekstu rozjaśnia pomarańcz w ciemnym motywie i przyciemnia w jasnym).
     Dwie ostatnie ramki karty, bez zabarwionego tła, z pełnym obramowaniem `0.5px solid var(--border-strong)` ze wszystkich
     stron, zaokrąglone rogi 12px, odstęp 12px 16px, etykieta jak w innych blokach w `--text-primary`:
-    a) „Odnośniki do plików” (`ti-paperclip`) – tylko gdy odpowiedź dotyczy plików, nad którymi pracujecie: każdy plik
+    a) „Odnośniki do plików” (`ti-paperclip`) – zawsze, gdy odpowiedź dotyczy plików, nad którymi pracujecie, albo każe mi
+       plik przeczytać, ocenić, wydrukować, podpisać, dołączyć lub się z nim zapoznać – wtedy każdy taki plik, bez wyjątku;
+       nigdy „plik jest w folderze” ani „w starszej odpowiedzi”: każdy plik
        w osobnym wierszu jako przycisk z ikoną `ti-external-link` i napisem „nazwa pliku – wersja” (np. „Pismo spółki
        komandytowej – Wersja 27”), wysokość 36px, tło `--surface-2`, ramka `0.5px solid var(--border-strong)`, tekst
        `--text-primary`, wyrównany do lewej; przycisk wywołuje `openLink(adres)`;
