@@ -747,3 +747,10 @@ organizacjach, w Files są „zapasowa droga” i „Od Ciebie nic nie potrzebuj
 ATERIMA: karta ze szczegółami w blokach, ramki na końcu, pod kartą tylko linia z linkiem do pliku – bez drugiej wersji
 odpowiedzi i bez „Następnego ruchu”. Nad kartą zostało krótkie zdanie między narzędziami („Czytam README i wzór karty.”) –
 dozwolone. Przycisk openLink w aplikacji Stefana nadal niesprawdzony.
+
+## 2026-12-14 Wyglad 0.55.1 w bibliotekach organizacji ELMI i ATERIMA (Stefan: „9A”)
+Zip z f59058c (27 plików z plugins/wyglad, 280419 B, version 0.55.1) wgrany przez panel administratora
+(admin-settings/plugins). ATERIMA: pierwsze wgranie („Add plugins” → „Upload a file”), dostęp ustawiony na
+„Everyone · added by default” (okno „Add plugin by default?” → „Add by default”). ELMI: „Upload new version”
+w miejsce 0.54.0, dostęp bez zmian („added by default”). Kopie na komputerze (rpm ELMI, plugins/synced) nadal
+0.54.0, ATERIMA bez kopii – pobiorą się po restarcie aplikacji; potem sprawdzić /wyglad stan i odhacz na trzech kontach.
