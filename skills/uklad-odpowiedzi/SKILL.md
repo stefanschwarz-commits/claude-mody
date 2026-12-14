@@ -130,8 +130,9 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     w kolorze bloku, zawsze tej samej wielkości:
     - Wyjaśnienie: lekko szare tło `color-mix(in srgb, var(--text-primary) 11%, transparent)`, o ton jaśniejsze niż inne szare
       bloki, etykieta `ti-info-circle`
-      w `--text-secondary`; wynik jednym zdaniem 15px (ta sama wielkość co punkty) pogrubionym w `--text-primary`; punkty w osobnych akapitach 15px:
-      pogrubione pierwsze zdanie w `--text-primary`, reszta w `--text-secondary`;
+      w `--text-secondary`; wynik jednym zdaniem 14px (ta sama wielkość co punkty) pogrubionym w `--text-primary`; punkty w osobnych akapitach 14px:
+      pogrubione pierwsze zdanie w `--text-primary` w osobnej linii (blok, nie w tym samym wierszu co reszta), pod nim reszta
+      w `--text-secondary` od nowej linii, odstęp 2px między nimi i 10px między punktami;
     - Czeka na Ciebie · decyzja: tło `--bg-warning`, etykieta `ti-help-circle`; „Pytanie 25: …?” 16px pogrubione; „Dlaczego to
       ważne: …” 14px szare; potem tabela opcji z kolumnami Opcja | Co się stanie | Plus | Minus (plusy i minusy rozdzielone):
       `table-layout:fixed`, szerokości 14% / 36% / 25% / 25%, 14px,
@@ -161,6 +162,9 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     zabarwione tło, więc pasek nie jest potrzebny). Punkty do 8 słów.
     Tekst do czytania w zwykłym kolorze; w kolorze bloku tylko etykieta i krótkie punkty z ikoną. Kolory tylko ze zmiennych
     motywu, żeby działały w jasnym i ciemnym motywie.
+    Linki w obrazie: pomarańczowe (pomarańcz Akademii Opiekunów), pogrubione i podkreślone, nigdy granatowe ani niebieskie:
+    `color: color-mix(in srgb, #F39200 75%, var(--text-primary)); font-weight: 600; text-decoration: underline;
+    text-underline-offset: 3px` (domieszka koloru tekstu rozjaśnia pomarańcz w ciemnym motywie i przyciemnia w jasnym).
     Odpowiedź końcowa pod obrazem: tylko linia „Następny ruch: kto – co i kiedy”, ta sama co w ostatnim bloku (zostaje tekstem,
     bo powiadomienie pokazuje tekst, a obraz nie zawsze się wczyta): „Następny ruch: Ty – czekam na 25A albo 25B.”, „Następny
     ruch: Ty – odpisz malarzom, łazienka nadal niezrobiona.”, przy sprawie załatwionej „Następny ruch: nikt – sprawa załatwiona.”
