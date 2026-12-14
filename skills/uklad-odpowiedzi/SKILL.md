@@ -165,6 +165,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     tło `var(--text-primary)`, tekst `var(--surface-2)`, zaokrąglone rogi 8px, odstęp 12px 16px; linie „Od:”, „Do:”,
     „DW:”, „Temat:” 14px przygaszone (`opacity` niedozwolone, więc ten sam kolor, ale bez pogrubienia), pod nimi pusta linia
     i treść 15px z zachowaniem akapitów.
+    Gdy karta pyta o wysyłkę maila albo wiadomości, pełny szkic stoi w karcie tuż nad blokiem decyzji, a pytanie o wysyłkę
+    pod nim, z guzikiem „Wyślij” jako pierwszym (polecanym); nigdy pytanie nad treścią ani treść poza kartą.
     Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku (każdy ma
     zabarwione tło, więc pasek nie jest potrzebny). Punkty do 8 słów.
     Tekst do czytania w zwykłym kolorze; w kolorze bloku tylko etykieta i krótkie punkty z ikoną. Kolory tylko ze zmiennych
