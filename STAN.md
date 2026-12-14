@@ -41,3 +41,4 @@ Zgłoszenie z sesji „Haki nazw sesji”, słowa Stefana: „Byłoby przydatne,
 
 - 2026-12-13: sesja „🔧 Mody zawsze widoczne” wymieniona na następczynię (ta sama nazwa); stara zrobiła 0.52.2, zgłoszenie do Anthropic, klon „ładnie” (3A), bez linków do plików (9A), „Nic nie musisz robić” (11A) – zarchiwizowana.
 - 2026-12-14: wyglad 0.55.0 – blok „Następny ruch” (31A/1A) w modzie i w obu skillach; reguła przepisana. Czeka: wgranie skilli na konta claude.ai i podmiana moda w bibliotece ELMI (po „tak” Stefana), sprawdzenie w żywej sesji po restarcie aplikacji.
+- 2026-12-14: następczyni „🖼️ Wygląd Cowork ATERIMA” odczepiona od starej sesji i wyniesiona na wierzch paska; stara „(archiwum)” jest już zarchiwizowana (nic w niej nie czekało). Sprawa linków i wyglądu kart toczy się dalej w następczyni.
