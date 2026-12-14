@@ -34,10 +34,9 @@ export function linkPaths(text: string): string {
     .map(line => {
       if (/^\s*```/.test(line)) inFence = !inFence
       if (inFence) return line
-      // A chat, project or new-chat link on claude.ai opens Edge; claude:// opens the Claude app (Stefan, 2026-11-21:
-      // „raz na zawsze rozwiązać problem wydawania mi linków HTML zamiast odnośników”). Session links stay: the
-      // Stop hook linki-claude-ai.py sends those back to be written as session names.
-      line = line.replace(/https?:\/\/(?:www\.)?claude\.ai\/(chat|project|new)(?=[/?#])/gi, 'claude://claude.ai/$1')
+      // claude.ai links stay https: claude:// works neither in the card nor in the app (Stefan, decision 7A of 2026-11-22,
+      // „to jest jakiś dramat”); the 2026-11-21 rewrite to claude:// is gone. Opening a chat beside the conversation
+      // is Claude's job (built-in browser), not the overlay's.
       const origin = /https?:\/\/[^\s/)\]]+/.exec(line)?.[0]
       if (!origin) return line
       return line.replace(/(^|[\s·,;(])(\/[\w\-./]*\/?)(?=$|[\s·,;)])/g, (m, before: string, path: string) => `${before}[${path}](${origin}${path})`)

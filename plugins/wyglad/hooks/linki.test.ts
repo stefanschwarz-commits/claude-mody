@@ -11,12 +11,12 @@ test('gołe ścieżki obok pełnego adresu w tej samej linii stają się linkami
   expect(linkPaths('[Strona](https://x.pl/a/) i /b/')).toBe('[Strona](https://x.pl/a/) i [/b/](https://x.pl/b/)')
 })
 
-test('link do rozmowy, projektu albo nowego wątku na claude.ai otwiera aplikację, nie przeglądarkę (2026-11-21)', () => {
-  expect(linkPaths('Zobacz [Teams od Martyny](https://claude.ai/chat/abc-123).')).toBe('Zobacz [Teams od Martyny](claude://claude.ai/chat/abc-123).')
-  expect(linkPaths('[Biuro](https://claude.ai/project/p1) i [nowy](https://claude.ai/new?q=x)')).toBe('[Biuro](claude://claude.ai/project/p1) i [nowy](claude://claude.ai/new?q=x)')
-  // artefakt zostaje (reguła pozwala go podać na telefon), w bloku kodu nic się nie zmienia
+test('link do rozmowy, projektu albo nowego wątku na claude.ai zostaje https, nigdy claude:// (decyzja 7A, 2026-11-22)', () => {
+  expect(linkPaths('Zobacz [Teams od Martyny](https://claude.ai/chat/abc-123).')).toBe('Zobacz [Teams od Martyny](https://claude.ai/chat/abc-123).')
+  expect(linkPaths('[Biuro](https://claude.ai/project/p1) i [nowy](https://claude.ai/new?q=x)')).toBe('[Biuro](https://claude.ai/project/p1) i [nowy](https://claude.ai/new?q=x)')
   expect(linkPaths('[Strona](https://claude.ai/artifact/xyz)')).toBe('[Strona](https://claude.ai/artifact/xyz)')
   expect(linkPaths('```\nhttps://claude.ai/chat/abc\n```')).toBe('```\nhttps://claude.ai/chat/abc\n```')
+  expect(linkPaths('Wątek https://claude.ai/chat/abc')).not.toContain('claude://')
 })
 
 // A link in the head of a task, in the head of a summary point and in a question
