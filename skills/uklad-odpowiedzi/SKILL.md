@@ -126,11 +126,12 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     po polsku (nigdy po angielsku nad obrazem).
     Góra obrazu, bez tła: mała szara linia „Odpowiedź N · dziś GG:MM” (13px, `--text-secondary`), pod nią ikona
     `ti-player-play` i zdanie ▶ (18px, pogrubione, `--text-primary`).
-    Pod spodem bloki, w tej kolejności, każdy tylko gdy występuje. Każdy blok ma taką samą etykietę: ikona 18px i nazwa 13px
-    w kolorze bloku, zawsze tej samej wielkości:
+    Pod spodem bloki, w tej kolejności, każdy tylko gdy występuje. Każdy blok ma taką samą etykietę – tytuł sekcji, który
+    ma się wyraźnie odróżniać od treści: ikona 18px i nazwa DRUKOWANYMI literami (`text-transform: uppercase`), 12.5px,
+    pogrubiona (700), z odstępem liter 1.2px, w kolorze bloku, zawsze tej samej wielkości, 10px odstępu pod nią:
     - Wyjaśnienie: lekko szare tło `color-mix(in srgb, var(--text-primary) 11%, transparent)`, o ton jaśniejsze niż inne szare
       bloki, etykieta `ti-info-circle`
-      w `--text-secondary`; wynik jednym zdaniem 14px (ta sama wielkość co punkty) pogrubionym w `--text-primary`; punkty w osobnych akapitach 14px:
+      w `color-mix(in srgb, var(--text-primary) 85%, transparent)` (jasna, nie szara, żeby tytuł było widać); wynik jednym zdaniem 14px (ta sama wielkość co punkty) pogrubionym w `--text-primary`; punkty w osobnych akapitach 14px:
       pogrubione pierwsze zdanie w `--text-primary` w osobnej linii (blok, nie w tym samym wierszu co reszta), pod nim reszta
       w `--text-secondary` od nowej linii, odstęp 2px między nimi i 10px między punktami;
     - Czeka na Ciebie · decyzja: tło `--bg-warning`, etykieta `ti-help-circle`; „Pytanie 25: …?” 16px pogrubione; „Dlaczego to
