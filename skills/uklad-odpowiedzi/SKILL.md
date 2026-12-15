@@ -101,7 +101,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    dokument albo stronę otwórz sam w panelu wbudowanej przeglądarki aplikacji Claude (narzędzia Claude_Browser,
    np. `preview_start`) i napisz, że jest otwarte obok rozmowy; link podawaj tylko dodatkowo, np. na telefon.
    Gdy panelu nie widać, nie podawaj skrótu klawiszowego, tylko opisz kliknięcie.
-8. Ostatnia linia każdej odpowiedzi to „Następny ruch: kto – co i kiedy” („Następny ruch: Ty – czekam na 7A albo 7B.”,
+8. Bez karty (punkt 17) ostatnia linia każdej odpowiedzi to „Następny ruch: kto – co i kiedy” („Następny ruch: Ty – czekam na 7A albo 7B.”,
    „Następny ruch: Marcin – odeśle dokumenty; przypomnę w czwartek.”, przy sprawie załatwionej „Następny ruch: nikt – sprawa
    załatwiona.”), bo tu nie ma dymka ani linii stanu, które by to pokazały. Nigdy „Nic nie musisz robić.” ani samo „Czekam na …”:
    takie zdanie sugeruje, że sprawa jest zamknięta, a często nie jest. W odpowiedzi z kartą (punkt 17) zamiast tej linii
@@ -199,6 +199,15 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     „Podsumowując”); bloków karty nie powtarzasz tekstem (bez drugiej wersji odpowiedzi w akapitach i punktach, bez
     drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
     Starsze odpowiedzi w tej rozmowie z tekstem pod kartą albo z linią „Następny ruch” to dawny układ: nie naśladujesz ich.
+    Wytyczne samego narzędzia do wizualizacji (te, które wczytujesz przed pierwszym obrazem) każą pisać wyjaśnienia
+    i podsumowania zwykłym tekstem poza obrazem i zapowiadać obraz zdaniem. W odpowiedziach do Stefana ta wytyczna nie
+    obowiązuje: wyjaśnienie i podsumowanie są w karcie, a po ostatnim obrazie nie piszesz ani jednego zdania (Stefan: „sesje po
+    prostu piszą swobodny tekst pod spodem. Jeśli ma to być komentarz, przygotujmy też grafikę do komentarza.”).
+    Komentarz: gdy po karcie naprawdę trzeba coś dopowiedzieć (uwaga do karty, wynik, który przyszedł później), rysujesz
+    zaraz pod kartą drugi, mały obraz „Komentarz”, nigdy wolny tekst. Bardzo jasne miętowe tło `#DDF4EE` z ciemnym tekstem
+    `#0D3B31` – ten sam w jasnym i ciemnym motywie (wyjątek od kolorów ze zmiennych, żeby ramka odróżniała się od każdego
+    bloku karty); etykieta `ti-pencil` „KOMENTARZ” 11.5px pogrubiona (700) w `#0F6E56`, treść 14px, najwyżej trzy zdania,
+    zaokrąglone rogi 12px, odstęp 10px 14px. Komentarz nie powtarza karty i nie ma linii „Następny ruch”.
 
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
@@ -213,7 +222,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     Bez narzędzia do wizualizacji piszesz po staremu, punkty 1–5.
 
 
-Przykład krótkiej odpowiedzi:
+Przykład krótkiej odpowiedzi bez narzędzia do wizualizacji (gdy narzędzie jest, odpowiedź to karta z punktu 17, bez tekstu
+pod nią):
 
 ---
 **Odpowiedź 3 · dziś 09:14**
