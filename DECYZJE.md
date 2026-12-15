@@ -820,4 +820,4 @@ the takeaway… go on with what they need”) – ostatnie, co model czyta, wię
 Stefan wybrał „1B”: pod kartą zawsze dokładnie jedna linia „**Teraz Ty:** …” / „**Teraz <kto>:** …”, a „Podsumowując” w karcie
 ma tylko „Zrobione”. Skill część B (pkt 8, 17, przykład) – commit 788f49d, reguła przepisana. Wgrane na ELMI (v20, w Files
 nowa treść, SHA-1 66142b30…); próba w nowej rozmowie ELMI: karta + jedna linia „Teraz Ty: …”, nic więcej (end_turn).
-ATERIMA jeszcze nie (czeka na „tak”). Instrukcja osobista pkt 5 i 7 – zlecona sesji „📖 Instrukcje kont claude.ai”.
+ATERIMA: wgrane po „2A” Stefana (v25, „Replaced Ładnie stefan”, w Files nowa treść). Nie „Publish to org”. Instrukcja osobista pkt 5 i 7 – zlecona sesji „📖 Instrukcje kont claude.ai”.
