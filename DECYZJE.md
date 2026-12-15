@@ -812,3 +812,12 @@ w nowej rozmowie na ATERIMA: karta bez powtórzenia, ale pod nią jedno zdanie �
 Wgrane „Upload new version”: ATERIMA v24, ELMI v19, w Files nowe zdania, SHA-1 blobu zgodne. Nie „Publish to org”.
 Instrukcja osobista (pkt 5 „Bez karty graficznej …”, pkt 7 zdanie o Komentarzu) przekazana sesji „Instrukcje dla Claude”.
 Druga poprawka niesprawdzona w rozmowie (limit tygodniowy ATERIMA 96%).
+
+## 2026-12-16 – pod kartą jedna linia „Teraz …” (Stefan „1B”)
+Zrzut Stefana: wątek „🎙️ Projekty i wątki – doradca” (ATERIMA) miał już v24 (narysował miętowy „Komentarz”), a mimo to
+dopisywał zdanie pod kartą. Przyczyna: wynik narzędzia do grafiki po każdym obrazie („Content rendered… add just a line with
+the takeaway… go on with what they need”) – ostatnie, co model czyta, więc wygrywa ze skillem. Zamiast walczyć (wariant A)
+Stefan wybrał „1B”: pod kartą zawsze dokładnie jedna linia „**Teraz Ty:** …” / „**Teraz <kto>:** …”, a „Podsumowując” w karcie
+ma tylko „Zrobione”. Skill część B (pkt 8, 17, przykład) – commit 788f49d, reguła przepisana. Wgrane na ELMI (v20, w Files
+nowa treść, SHA-1 66142b30…); próba w nowej rozmowie ELMI: karta + jedna linia „Teraz Ty: …”, nic więcej (end_turn).
+ATERIMA jeszcze nie (czeka na „tak”). Instrukcja osobista pkt 5 i 7 – zlecona sesji „📖 Instrukcje kont claude.ai”.
