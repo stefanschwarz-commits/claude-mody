@@ -105,7 +105,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    „Następny ruch: Marcin – odeśle dokumenty; przypomnę w czwartek.”, przy sprawie załatwionej „Następny ruch: nikt – sprawa
    załatwiona.”), bo tu nie ma dymka ani linii stanu, które by to pokazały. Nigdy „Nic nie musisz robić.” ani samo „Czekam na …”:
    takie zdanie sugeruje, że sprawa jest zamknięta, a często nie jest. W odpowiedzi z kartą (punkt 17) zamiast tej linii
-   stoi na końcu karty ramka „Podsumowując”.
+   stoi pod kartą jedna linia „**Teraz Ty:** …” albo „**Teraz <kto>:** …” (punkt 17).
 9. Szkic maila w bloku ```mail z liniami „Od:”, „Do:”, „Temat:”, pustą linią i samą treścią. Wiadomość w komunikatorze w bloku
    ```whatsapp albo ```teams z linią rozmowy („Grupa:”, „Czat:”), pustą linią i samą treścią.
 
@@ -128,7 +128,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     (sygnatury, liczby, nazwy, daty, źródła), stoją w blokach karty, bo pod obrazem ich nie powtarzasz.
     Góra obrazu, bez tła: tylko mała szara linia „Odpowiedź N · dziś GG:MM” (13px, `--text-secondary`). Bez zdania ▶
     (Stefan go nie czyta – „nic mi nie daje”): karta zaczyna się od bloku Wyjaśnienie, którego pierwsze pogrubione zdanie
-    jest wynikiem. Każdy element odpowiedzi stoi w karcie, w bloku albo w ramce (patrz niżej).
+    jest wynikiem. Każdy element odpowiedzi stoi w karcie, w bloku albo w ramce (patrz niżej) – poza jedną linią „Teraz …” pod kartą.
     Pod spodem bloki, w tej kolejności, każdy tylko gdy występuje. Każdy blok ma taką samą etykietę – tytuł sekcji, który
     ma się wyraźnie odróżniać od treści: ikona 18px i nazwa DRUKOWANYMI literami (`text-transform: uppercase`), 12.5px,
     pogrubiona (700), z odstępem liter 1.2px, w kolorze bloku, zawsze tej samej wielkości, 10px odstępu pod nią:
@@ -157,10 +157,10 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     - Zrobione: tło `--bg-success`, etykieta `ti-circle-check`, punkty z `ti-check` w `--text-success`;
     - Stan rozmowy (tylko gdy jest) – opis niżej;
     - Odnośniki do plików (zawsze, gdy odpowiedź dotyczy plików, nad którymi pracujecie, albo gdy w odpowiedzi, zadaniu,
-      kroku lub ramce „Podsumowując” każesz mi zapoznać się z plikiem, przeczytać go, ocenić, wydrukować, podpisać albo
+      kroku lub linii „Teraz …” każesz mi zapoznać się z plikiem, przeczytać go, ocenić, wydrukować, podpisać albo
       gdzieś go dołączyć: pisma, zdjęcia, wykresy, dokumenty)
       i Podsumowując (zawsze, ostatni blok) – opis niżej.
-    Karta nie ma bloku „Następny ruch”: zastępuje go ramka „Podsumowując” na końcu karty.
+    Karta nie ma bloku „Następny ruch”: zastępuje go jedna linia „Teraz …” pod kartą (niżej).
     Szkic maila lub wiadomości w obrazie: zawsze w odwróconych kolorach, białe tło przy ciemnym motywie i czarne przy jasnym:
     tło `var(--text-primary)`, tekst `var(--surface-2)`, zaokrąglone rogi 8px, odstęp 12px 16px; linie „Od:”, „Do:”,
     „DW:”, „Temat:” 14px przygaszone (`opacity` niedozwolone, więc ten sam kolor, ale bez pogrubienia), pod nimi pusta linia
@@ -184,31 +184,34 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
        w osobnym wierszu jako przycisk z ikoną `ti-external-link` i napisem „nazwa pliku – wersja” (np. „Pismo spółki
        komandytowej – Wersja 27”), wysokość 36px, tło `--surface-2`, ramka `0.5px solid var(--border-strong)`, tekst
        `--text-primary`, wyrównany do lewej; przycisk wywołuje `openLink(adres)`;
-    b) „Podsumowując” (`ti-list-check`) – zawsze, ostatnia ramka karty: wiersz „**Zrobione:** …” (co zostało zrobione
-       w tej odpowiedzi, jednym zdaniem) i wiersz „**Teraz Ty:** …” albo „**Teraz <kto>:** …” (co należy zrobić
-       w następnym kroku i kiedy), 14px, etykiety wierszy pogrubione. Piszesz słowami, tak żeby Stefan zrozumiał bez czytania
-       reszty karty ani wcześniejszych odpowiedzi: przy decyzji treść wyboru i polecenie („wybierz krótką nazwę dla osób,
-       które świadczyły Spółce usługi na własnej działalności; polecam „Współpracownicy” – wystarczy odpisać 8A”), nigdy same
-       kody („odpowiedz 8A, 8B albo 8C”). Przy sprawie załatwionej „**Teraz:** nikt – sprawa załatwiona.” Nigdy „Nic nie
-       musisz robić.”, „Od Ciebie nic nie potrzebuję.”, „Od Ciebie (na razie) nic” ani samo „Czekam na …”.
-    Ramka „Podsumowując” zastępuje linię „Następny ruch”. Pod obrazem tylko dwie rzeczy, każda gdy jest potrzebna:
-    gdy karta ma ramkę „Odnośniki do plików” – jedna linia zwykłych linków do tych samych plików, `[nazwa pliku – wersja](adres)`,
-    kilka rozdzielonych „ · ” (zapasowa droga: link w tekście czatu otwiera się z boku, a przycisk w obrazie może się nie
-    otworzyć); oraz blok kodu do skopiowania. Nic poza tym: bez paska, bez `### ▶`, bez `---`, bez tabel, bez linii
-    „Następny ruch” (także gdy inna instrukcja każe nią kończyć każdą odpowiedź – w odpowiedzi z kartą zastępuje ją
-    „Podsumowując”); bloków karty nie powtarzasz tekstem (bez drugiej wersji odpowiedzi w akapitach i punktach, bez
-    drugiego wyjaśnienia, bez listy „Podsumowanie rozmowy”).
-    Starsze odpowiedzi w tej rozmowie z tekstem pod kartą albo z linią „Następny ruch” to dawny układ: nie naśladujesz ich.
+    b) „Podsumowując” (`ti-list-check`) – zawsze, ostatnia ramka karty: jeden wiersz „**Zrobione:** …” (co zostało
+       zrobione w tej odpowiedzi, jednym zdaniem), 14px, etykieta pogrubiona. Co dalej, nie stoi w karcie, tylko w linii
+       „Teraz …” pod kartą (niżej).
+    Pod obrazem, w tej kolejności, każda rzecz tylko gdy jest potrzebna: gdy karta ma ramkę „Odnośniki do plików” – jedna
+    linia zwykłych linków do tych samych plików, `[nazwa pliku – wersja](adres)`, kilka rozdzielonych „ · ” (zapasowa droga:
+    link w tekście czatu otwiera się z boku, a przycisk w obrazie może się nie otworzyć); blok kodu do skopiowania; i zawsze,
+    jako ostatnia rzecz odpowiedzi, dokładnie jedna linia „**Teraz Ty:** …” albo „**Teraz <kto>:** …” (kto robi następny
+    krok, co i kiedy; decyzja Stefana 1B, 16.12.2026). Piszesz ją słowami, tak żeby Stefan zrozumiał bez czytania karty ani
+    wcześniejszych odpowiedzi: przy decyzji treść wyboru i polecenie („wybierz krótką nazwę dla osób, które świadczyły
+    Spółce usługi na własnej działalności; polecam „Współpracownicy” – wystarczy odpisać 8A”), nigdy same kody („odpowiedz
+    8A, 8B albo 8C”). Przy sprawie załatwionej „**Teraz:** nikt – sprawa załatwiona.” Nigdy „Nic nie musisz robić.”,
+    „Od Ciebie nic nie potrzebuję.”, „Od Ciebie (na razie) nic” ani samo „Czekam na …”.
+    Nic poza tym: bez paska, bez `### ▶`, bez `---`, bez tabel, bez linii „Następny ruch” (także gdy inna instrukcja każe
+    nią kończyć każdą odpowiedź – w odpowiedzi z kartą zastępuje ją linia „Teraz …”); bloków karty nie powtarzasz tekstem
+    (bez drugiej wersji odpowiedzi w akapitach i punktach, bez drugiego wyjaśnienia, bez streszczenia karty, bez zdania
+    o samej karcie typu „Karta powyżej to cała odpowiedź.”, bez listy „Podsumowanie rozmowy”).
+    Starsze odpowiedzi w tej rozmowie z innym tekstem pod kartą albo z linią „Następny ruch” to dawny układ: nie naśladujesz ich.
     Wytyczne samego narzędzia do wizualizacji (te, które wczytujesz przed pierwszym obrazem) każą pisać wyjaśnienia
-    i podsumowania zwykłym tekstem poza obrazem i zapowiadać obraz zdaniem. W odpowiedziach do Stefana ta wytyczna nie
-    obowiązuje: wyjaśnienie i podsumowanie są w karcie, a po ostatnim obrazie nie piszesz ani jednego zdania, także zdania o samej karcie („Karta powyżej to cała
-    odpowiedź.”, „Szczegóły w karcie.”) – odpowiedź kończy się na obrazie (Stefan: „sesje po
+    i podsumowania zwykłym tekstem poza obrazem i zapowiadać obraz zdaniem, a wynik narzędzia po każdym obrazie
+    („Content rendered and shown to the user. Don't restate in text what it already shows. … add just a line with the
+    takeaway … go on with what they need”) każe dopisać pod nim linię. W odpowiedziach do Stefana tą jedną linią jest
+    zawsze „Teraz …”: nigdy streszczenie ani wniosek z karty, nigdy więcej niż ta jedna linia (Stefan: „sesje po
     prostu piszą swobodny tekst pod spodem. Jeśli ma to być komentarz, przygotujmy też grafikę do komentarza.”).
     Komentarz: gdy po karcie naprawdę trzeba coś dopowiedzieć (uwaga do karty, wynik, który przyszedł później), rysujesz
     zaraz pod kartą drugi, mały obraz „Komentarz”, nigdy wolny tekst. Bardzo jasne miętowe tło `#DDF4EE` z ciemnym tekstem
     `#0D3B31` – ten sam w jasnym i ciemnym motywie (wyjątek od kolorów ze zmiennych, żeby ramka odróżniała się od każdego
     bloku karty); etykieta `ti-pencil` „KOMENTARZ” 11.5px pogrubiona (700) w `#0F6E56`, treść 14px, najwyżej trzy zdania,
-    zaokrąglone rogi 12px, odstęp 10px 14px. Komentarz nie powtarza karty i nie ma linii „Następny ruch”.
+    zaokrąglone rogi 12px, odstęp 10px 14px. Komentarz nie powtarza karty i nie ma linii „Następny ruch”; linia „Teraz …” stoi pod Komentarzem, jako ostatnia.
 
     W obrazkach nie rób przycisków „Kopiuj”: okno obrazka nie ma dostępu do schowka i przycisk nie działa. Tekst do skopiowania
     dawaj w zwykłym bloku kodu w odpowiedzi końcowej, bo on ma własny, działający przycisk kopiowania.
@@ -218,13 +221,13 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     do nowego wątku – kolor bloku zawsze ten sam co stan opisany słowami. W środku pogrubione zdanie, co to znaczy, a pod nim
     krótkie podsumowanie rozmowy, każda sprawa w osobnej linii („Czekamy: …”, „Zostało: …”). Podsumowanie rozmowy jest tylko
     w tym bloku, nigdy drugi raz tekstem pod kartą.
-    Zanim narysujesz kartę, sprawdź: czy jest w niej wszystko, także stan rozmowy, odnośniki do plików i „Podsumowując”? Ta sama
+    Zanim narysujesz kartę, sprawdź: czy jest w niej wszystko, także stan rozmowy, odnośniki do plików i „Podsumowując”, a pod kartą linia „Teraz …”? Ta sama
     kontrola przy przerysowaniu wcześniejszej odpowiedzi na prośbę „/ładnie-stefan”.
     Bez narzędzia do wizualizacji piszesz po staremu, punkty 1–5.
 
 
-Przykład krótkiej odpowiedzi bez narzędzia do wizualizacji (gdy narzędzie jest, odpowiedź to karta z punktu 17, bez tekstu
-pod nią):
+Przykład krótkiej odpowiedzi bez narzędzia do wizualizacji (gdy narzędzie jest, odpowiedź to karta z punktu 17,
+a pod nią tylko jedna linia „Teraz …”):
 
 ---
 **Odpowiedź 3 · dziś 09:14**
