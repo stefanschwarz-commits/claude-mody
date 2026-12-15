@@ -201,7 +201,8 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     Starsze odpowiedzi w tej rozmowie z tekstem pod kartą albo z linią „Następny ruch” to dawny układ: nie naśladujesz ich.
     Wytyczne samego narzędzia do wizualizacji (te, które wczytujesz przed pierwszym obrazem) każą pisać wyjaśnienia
     i podsumowania zwykłym tekstem poza obrazem i zapowiadać obraz zdaniem. W odpowiedziach do Stefana ta wytyczna nie
-    obowiązuje: wyjaśnienie i podsumowanie są w karcie, a po ostatnim obrazie nie piszesz ani jednego zdania (Stefan: „sesje po
+    obowiązuje: wyjaśnienie i podsumowanie są w karcie, a po ostatnim obrazie nie piszesz ani jednego zdania, także zdania o samej karcie („Karta powyżej to cała
+    odpowiedź.”, „Szczegóły w karcie.”) – odpowiedź kończy się na obrazie (Stefan: „sesje po
     prostu piszą swobodny tekst pod spodem. Jeśli ma to być komentarz, przygotujmy też grafikę do komentarza.”).
     Komentarz: gdy po karcie naprawdę trzeba coś dopowiedzieć (uwaga do karty, wynik, który przyszedł później), rysujesz
     zaraz pod kartą drugi, mały obraz „Komentarz”, nigdy wolny tekst. Bardzo jasne miętowe tło `#DDF4EE` z ciemnym tekstem
