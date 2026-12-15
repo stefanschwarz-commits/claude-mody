@@ -798,3 +798,17 @@ pyta o wysyłkę maila albo wiadomości, pełny szkic stoi w karcie tuż nad blo
 z guzikiem „Wyślij” jako pierwszym (polecanym); nigdy pytanie nad treścią ani treść poza kartą.” Commit ef6fd5b (blob git
 17cfe886); reguła przepisana. „Upload new version” na ELMI (v17) i ATERIMA (v22, „Replaced Ładnie stefan”); w Files nowe
 zdanie na obu. Nie „Publish to org”. Uwaga z 13:30 zamknięta, plik w wpisane\.
+
+## 2026-12-15 Karty Cowork: bez tekstu pod kartą, dopowiedzenie w miętowej ramce „Komentarz” (Stefan „3B”)
+Zgłoszenie Stefana przez Centrum: „Ja już to zgłaszałem wielokrotnie, że mój skill nie działa prawidłowo, ponieważ sesje po
+prostu piszą swobodny tekst pod spodem. Jeśli ma to być komentarz, przygotujmy też grafikę do komentarza.” Potem: „Postaraj
+się dodać zupełnie inne tło dla komentarza, w innym kolorze. Może być bardzo jasne.” i „3B” (jasna mięta).
+Przyczyna: wytyczne samego narzędzia do wizualizacji (read_me, wczytywane przed każdą kartą) każą pisać wyjaśnienia
+i podsumowania tekstem poza obrazem; do tego pkt 8 części B i przykład na końcu zaczynały się bezwarunkowo od „Następnego ruchu”.
+Zmiana w części B: pkt 8 „Bez karty (punkt 17) …”; pkt 17 – ta wytyczna narzędzia u Stefana nie obowiązuje, po ostatnim obrazie
+ani jednego zdania (także „Karta powyżej to cała odpowiedź.”); dopowiedzenie tylko drugą małą grafiką „Komentarz”, tło #DDF4EE,
+tekst #0D3B31, etykieta #0F6E56; przykład na końcu opisany jako układ bez narzędzia. Commity 62197c5 i d3d02bf (druga po próbie
+w nowej rozmowie na ATERIMA: karta bez powtórzenia, ale pod nią jedno zdanie „Karta powyżej to cała odpowiedź na próbę wyglądu.”).
+Wgrane „Upload new version”: ATERIMA v24, ELMI v19, w Files nowe zdania, SHA-1 blobu zgodne. Nie „Publish to org”.
+Instrukcja osobista (pkt 5 „Bez karty graficznej …”, pkt 7 zdanie o Komentarzu) przekazana sesji „Instrukcje dla Claude”.
+Druga poprawka niesprawdzona w rozmowie (limit tygodniowy ATERIMA 96%).
