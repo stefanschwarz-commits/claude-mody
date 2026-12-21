@@ -821,3 +821,13 @@ Stefan wybrał „1B”: pod kartą zawsze dokładnie jedna linia „**Teraz Ty:
 ma tylko „Zrobione”. Skill część B (pkt 8, 17, przykład) – commit 788f49d, reguła przepisana. Wgrane na ELMI (v20, w Files
 nowa treść, SHA-1 66142b30…); próba w nowej rozmowie ELMI: karta + jedna linia „Teraz Ty: …”, nic więcej (end_turn).
 ATERIMA: wgrane po „2A” Stefana (v25, „Replaced Ładnie stefan”, w Files nowa treść). Nie „Publish to org”. Instrukcja osobista pkt 5 i 7 – zlecona sesji „📖 Instrukcje kont claude.ai”.
+
+## 2026-12-21 – szkic maila i wiadomości bez pytania o wysyłkę i bez guzika „Wyślij” (Stefan „2A”)
+Powód: wzór karty (wpis z 14.12, „1a”) stawiał guzik „Wyślij” jako pierwszy i polecany, a to przeczy późniejszej zasadzie
+Stefana: „Nie proponuj mi wysyłki, dopóki nie powiem: „dam ci zielone światło”. Nigdy nie zakładaj, że twoja pierwsza
+propozycja zostanie po prostu wysłana.” Szkic sprawdzony Fablem, pokazany jako przed/po w sesji „Mody i skille”, Stefan „2A”.
+Zmiana w skillu: część A (szkic maila), część B pkt 9 i pkt 17 – szkic służy do pracy nad treścią, pod kartą „**Teraz Ty:**
+czekam na Twoje uwagi do treści …”; pytanie o wysyłkę z guzikiem „Wyślij …” tylko, gdy Stefan sam polecił wysłać, a trzeba
+coś rozstrzygnąć. Układ „treść nad pytaniem” z 14.12 zostaje. Reguła przepisana.
+Nie ruszane, do osobnej decyzji: pkt 17 zakazuje treści poza kartą, a zakaz-zgody-bez-tresci.md pkt 1 wymaga szkicu zwykłym
+tekstem; stary przykład „wyślę po Twoim „wyślij”” w skillu zespołu i w plugins/wyglad/hooks/mail.test.ts; konto Personal.
