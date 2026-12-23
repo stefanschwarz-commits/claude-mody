@@ -831,3 +831,10 @@ czekam na Twoje uwagi do treści …”; pytanie o wysyłkę z guzikiem „Wyśl
 coś rozstrzygnąć. Układ „treść nad pytaniem” z 14.12 zostaje. Reguła przepisana.
 Nie ruszane, do osobnej decyzji: pkt 17 zakazuje treści poza kartą, a zakaz-zgody-bez-tresci.md pkt 1 wymaga szkicu zwykłym
 tekstem; stary przykład „wyślę po Twoim „wyślij”” w skillu zespołu i w plugins/wyglad/hooks/mail.test.ts; konto Personal.
+
+## 2026-12-23 – wgrywanie skilla przez SavePlugin z sesji danego konta, najpierw próba na ELMI (Stefan „2A”)
+Stefan: „nie mozesdz tego sam za mnie zrobic?”. Przeglądarka wbudowana pozwala na claude.ai tylko czytać, a Claude in Chrome (Edge)
+odmawia stron Settings, Customize i Plugins przy każdym ustawieniu uprawnień. Na kontach skill leży jako osobista wtyczka „ładnie-stefan”
+(My Uploads), więc SavePlugin powinien ją podmienić. Folder do wgrania: `C:\Projekty\_skille\do-wgrania\ladnie-stefan` (SKILL.md z ac8d39b,
+SHA-256 4c617894…); `claude plugin validate` przechodzi z ostrzeżeniem o „ł” w nazwie. Polecenie czeka w kolejce ELMI; ATERIMA dopiero
+po udanej próbie. Skill na obu kontach jeszcze niepodmieniony.
