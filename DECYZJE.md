@@ -838,3 +838,10 @@ odmawia stron Settings, Customize i Plugins przy każdym ustawieniu uprawnień. 
 (My Uploads), więc SavePlugin powinien ją podmienić. Folder do wgrania: `C:\Projekty\_skille\do-wgrania\ladnie-stefan` (SKILL.md z ac8d39b,
 SHA-256 4c617894…); `claude plugin validate` przechodzi z ostrzeżeniem o „ł” w nazwie. Polecenie czeka w kolejce ELMI; ATERIMA dopiero
 po udanej próbie. Skill na obu kontach jeszcze niepodmieniony.
+
+## 2026-12-25 – próba SavePlugin na ELMI: druga wtyczka zamiast podmiany; ATERIMA wstrzymana
+Zapis z sesji ELMI (Stefan uruchomił 24.12) się udał, ale narzędzie ucięło „ł” i powstała nowa wtyczka „adnie-stefan”
+(plugin_018E1UfYuaoGH8iXJWQca1KN, v1) z treścią ac8d39b; stara „Ładnie stefan” ze starą treścią też jest włączona. Której wersji używa Claude,
+nie sprawdzono. Wniosek: SavePlugin nie podmienia wtyczki z polską literą w nazwie. Na ATERIMA tej paczki nie wgrywamy. Nową nazwę
+„ladnie-stefan” i wgranie na konta prowadzi sesja „📱 Ładnie na telefonie” (local_5e46b1fc) – wdrożenie i wyłączenie starych kopii tylko
+po „tak” Stefana. Przeniesienie części B z zasady do skilla dopiero po jej zmianie w SKILL.md.
