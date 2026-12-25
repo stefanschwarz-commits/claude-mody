@@ -7,15 +7,18 @@ import type { Last, Sprawa, Stamp } from '../types'
 import { firstLine, isProgress, isYou, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
 import type { Part, Reply } from './split'
 import { svgOf } from './icons'
-import { blocksOf, fileLinksOf, filesOf, hasMarks, LINK, linkRe } from './zakreslacz'
+import { blocksOf, fileLinksOf, filesOf, hasMarks, inlineOf, leadOf, LINK, linkRe } from './zakreslacz'
 import { isPermission, tilesOf } from './skroty'
 import { accountOf, lookOf, unpainted } from './motyw'
 import type { Account } from './motyw'
 
 // Ink colours for the icons, light or dark as the theme is.
-type Ink = { green: string; red: string; orange: string; blue: string; sand: string; grey: string; purple: string; text: string }
-const INK_DARK: Ink = { green: '#4caf50', red: '#e5484d', orange: '#e8a33d', blue: '#4a8fe0', sand: '#b8ad98', grey: '#8a8984', purple: '#a98bf0', text: '#e8e6e3' }
-const INK_LIGHT: Ink = { green: '#2e7d32', red: '#c62828', orange: '#b26a00', blue: '#1e5fb3', sand: '#8a7f6a', grey: '#6b6a66', purple: '#6a3fc4', text: '#222222' }
+type Ink = { green: string; red: string; orange: string; blue: string; sand: string; grey: string; purple: string; text: string; link: string }
+// `link`: the orange #F39200 Stefan chose (1A, 2026-12-14). A Text takes one fixed colour, not a mix with the text's,
+// and the apps do not say whether they are light or dark; there #F39200 fades on a light ground (contrast 1.9),
+// so the apps get its darker tone, about 3:1 or more on every tint in both looks.
+const INK_DARK: Ink = { green: '#4caf50', red: '#e5484d', orange: '#e8a33d', blue: '#4a8fe0', sand: '#b8ad98', grey: '#8a8984', purple: '#a98bf0', text: '#e8e6e3', link: '#F39200' }
+const INK_LIGHT: Ink = { green: '#2e7d32', red: '#c62828', orange: '#b26a00', blue: '#1e5fb3', sand: '#8a7f6a', grey: '#6b6a66', purple: '#6a3fc4', text: '#222222', link: '#A85C00' }
 
 // An icon (Tabler outline) where the surface draws SVG; the old text glyph on the terminal.
 type Drawers = { Svg?: (props: { source: string; alt: string; width?: number; height?: number }) => unknown; Text: (props: { dimColor?: boolean; bold?: boolean; color?: string; children?: unknown }) => unknown }
@@ -26,7 +29,7 @@ const PAPER = { sheet: '#FBFAF6', ink: '#222222', label: '#6b6a66', edge: '#9a95
 // row does not follow (2026-11-16: a light app with theme "dark" drew black text on dark tints).
 // There the tints are translucent and the inks mid-tones, so both looks read well.
 const TINT_ADAPTIVE = { blue: 'rgba(74,143,224,0.16)', orange: 'rgba(232,163,61,0.16)', grey: 'rgba(128,128,128,0.14)', green: 'rgba(76,175,80,0.14)', red: 'rgba(229,72,77,0.14)', sand: 'rgba(184,173,152,0.16)', purple: 'rgba(138,99,224,0.16)', mark: 'rgba(255,213,0,0.28)' }
-const INK_ADAPTIVE: Ink = { green: '#3f9a45', red: '#d33a40', orange: '#cf8412', blue: '#3a82d8', sand: '#9a8f78', grey: '#8a8984', purple: '#8a63e0', text: '#8a8984' }
+const INK_ADAPTIVE: Ink = { green: '#3f9a45', red: '#d33a40', orange: '#cf8412', blue: '#3a82d8', sand: '#9a8f78', grey: '#8a8984', purple: '#8a63e0', text: '#8a8984', link: '#C47000' }
 
 function inkOf(tint: { blue: string } | undefined): Ink {
   if (tint?.blue === TINT_ADAPTIVE.blue) return INK_ADAPTIVE
@@ -40,16 +43,27 @@ function icon(els: unknown, surface: string, name: string, color: string, glyph:
   return <Text>{glyph}</Text>
 }
 
+type Run = { text: string; isMark?: boolean; kind?: 'word' | 'sentence'; href?: string }
+type Size = 'caption' | 'footnote' | 'body' | 'heading' | 'title'
+type TextEl = (props: { key?: string; size?: Size; weight?: 'semibold' | 'bold'; bold?: boolean; underline?: boolean; dimColor?: boolean; color?: string; children?: unknown }) => unknown
+type LinkEl = (props: { key?: string; href: string; label?: string; children?: unknown }) => unknown
+
+// A block's title: capitals, bold, in the block's colour (Stefan's 2B of 2026-12-14). The engine has no
+// letter spacing, and of its sizes 13px is the nearest to the cards' 12.5px.
+function label(els: unknown, title: string, color: string): unknown {
+  const { Text } = els as { Text: TextEl }
+  return <Text bold weight="bold" size="footnote" color={color}>{title.toLocaleUpperCase('pl')}</Text>
+}
+
 // One run of a sentence: a link is a Link; a marked word or sentence is bold in the full
 // text color, while the rest of a block that holds a marked sentence is drawn dim (Stefan's
 // 4A of 2026-11-04: a background looked dirty on the dark theme; the white-on-grey of the
-// summary frames reads well on both themes). In the short view a sentence stands alone,
-// so it is plain there.
-function emphasis(els: unknown, run: { text: string; isMark?: boolean; kind?: 'word' | 'sentence'; href?: string }, mark: string | undefined, key: string, isShort = false): unknown {
-  const { Text, Link } = els as Drawers & { Text: (props: { key?: string; backgroundColor?: string; bold?: boolean; underline?: boolean; dimColor?: boolean; children?: unknown }) => unknown; Link?: (props: { key?: string; href: string; label?: string }) => unknown }
-  void mark
-  if (run.href && Link) return <Link key={key} href={run.href} label={run.text} />
-  if (!run.isMark || (isShort && run.kind === 'sentence')) return run.text
+// summary frames reads well on both themes).
+// The link's colour sits on a Text inside the Link: the app gives the Link itself its own accent colour.
+function emphasis(els: unknown, run: Run, link: string, key: string): unknown {
+  const { Text, Link } = els as { Text: TextEl; Link?: LinkEl }
+  if (run.href && Link) return <Link key={key} href={run.href}><Text bold weight="bold" underline dimColor={false} color={link}>{run.text}</Text></Link>
+  if (!run.isMark) return run.text
   return <Text key={key} bold dimColor={false}>{run.text}</Text>
 }
 
@@ -61,15 +75,36 @@ function hasSentence(runs: { isMark: boolean; kind?: 'word' | 'sentence' }[]): b
 
 // A text with its bold runs drawn as a marker, wherever it stands: a task's why, a question's
 // why or option, a summary point's grey rest. Markdown keeps anything a span cannot draw.
-function marked(els: unknown, text: string, mark: string | undefined, isDim: boolean, key?: string): unknown {
-  const { Text, Markdown } = els as Drawers & { Markdown: (props: { text: string; dimColor?: boolean; key?: string }) => unknown }
+function marked(els: unknown, text: string, link: string, isDim: boolean, key?: string): unknown {
+  const { Text, Markdown } = els as { Text: TextEl; Markdown: (props: { text: string; dimColor?: boolean; key?: string }) => unknown }
   const blocks = blocksOf(text)
-  if (blocks.length !== 1 || blocks[0].kind !== 'para' || !hasMarks(blocks)) return <Markdown key={key} text={fileLinksOf(text)} dimColor={isDim} />
+  const runs = blocks.length === 1 && blocks[0].kind === 'para' && hasMarks(blocks) ? blocks[0].runs : linkedOf(text)
+  if (!runs) return <Markdown key={key} text={fileLinksOf(text)} dimColor={isDim} />
   return (
     <Text key={key} dimColor={isDim}>
-      {blocks[0].runs.map((run, j) => emphasis(els, run, mark, `r${j}`))}
+      {runs.map((run, j) => emphasis(els, run, link, `r${j}`))}
     </Text>
   )
+}
+
+// The runs of a one-line text that holds a web link: Markdown would draw the link in the app's accent colour.
+function linkedOf(text: string): Run[] | undefined {
+  const runs = inlineOf(text)
+  return runs?.some(run => run.href) ? runs : undefined
+}
+
+// A head (a question, a task, a point's result), bold whole; its links orange where a Text can draw it.
+function head(els: unknown, text: string, link: string, size?: Size): unknown {
+  const { Text, Markdown } = els as { Text: TextEl; Markdown: (props: { text: string }) => unknown }
+  const flat = text.replace(/\*\*/g, '')
+  const runs = size ? inlineOf(flat) : linkedOf(flat)
+  if (!runs) return <Markdown text={`**${fileLinksOf(flat)}**`} />
+  return <Text bold size={size}>{runs.map((run, j) => emphasis(els, run, link, `r${j}`))}</Text>
+}
+
+// A paragraph's runs back as the text they were cut from.
+function sourceOf(runs: { text: string; href?: string; path?: string }[]): string {
+  return runs.map(run => (run.href ? `[${run.text}](${run.href})` : run.path ? `[${run.text}](${run.path})` : run.text)).join('')
 }
 
 // Old frames on/off flag (shared by all sessions and accounts); ignored since 2026-12-02, only cleared.
@@ -949,11 +984,10 @@ export const register: Register = on => {
           <Box flexDirection="column" flexGrow={1} paddingX={1} paddingY={1} gap={1}>
           <Box flexDirection="row" gap={1}>
             {icon(els, e.surface, 'info-circle', ink.text, 'i')}
-            <Text bold>Wyjaśnienie</Text>
+            {label(els, 'Wyjaśnienie', 'text')}
           </Box>
-          {/* Markdown, not Text: a link in the headline stays clickable. */}
           {/* Bold body text, not a ### heading: headings use another typeface in the app (Stefan 2026-11-17). */}
-          <Markdown text={`**${fileLinksOf(reply.headline).replace(/\*\*/g, '')}**`} />
+          {head(els, reply.headline, ink.link, 'body')}
         {(() => {
           // A long explanation shows its first lines until opened.
           const lines = chatsOf(mailsOf(plain.map(part => part.body).join('\n\n')).rest).rest.split('\n')
@@ -973,15 +1007,24 @@ export const register: Register = on => {
             <Box flexDirection="column" gap={1}>
               {blocks.map((block, i) => (
                     <Box key={`b${i}`} flexDirection="column">
-                      {block.kind === 'md' || (!block.runs.some(run => run.isMark) && !block.isBullet) ? (
-                        <Markdown text={block.kind === 'md' ? block.text : fileLinksOf(block.runs.map(run => (run.href ? `[${run.text}](${run.href})` : run.path ? `[${run.text}](${run.path})` : run.text)).join(''))} />
+                      {block.kind === 'md' || (!block.runs.some(run => run.isMark) && !block.isBullet && !inlineOf(sourceOf(block.runs))) ? (
+                        <Markdown text={block.kind === 'md' ? block.text : fileLinksOf(sourceOf(block.runs))} />
                       ) : (
                         (() => {
-                          const runs = block.runs
+                          // 14px, the result on a line of its own and the rest beneath it (Stefan 2026-12-14).
+                          const cut = leadOf(block.runs)
+                          const draw = (runs: Run[]) => runs.map((run, j) => emphasis(els, run, ink.link, `r${j}`))
                           return (
                             <Box flexDirection="row" alignItems="flex-start" gap={1} paddingLeft={block.isBullet && (block.level ?? 1) > 1 ? 2 : 0}>
                               {block.isBullet && (block.level ?? 1) > 1 ? <Text>◦</Text> : null}
-                              <Text dimColor={hasSentence(runs)}>{runs.map((run, j) => emphasis(els, run, tint?.mark, `r${j}`))}</Text>
+                              {cut ? (
+                                <Box flexDirection="column" flexShrink={1}>
+                                  <Text size="body">{draw(cut.lead)}</Text>
+                                  <Text size="body" dimColor>{draw(cut.rest)}</Text>
+                                </Box>
+                              ) : (
+                                <Text size="body" dimColor={hasSentence(block.runs)}>{draw(block.runs)}</Text>
+                              )}
                             </Box>
                           )
                         })()
@@ -1143,20 +1186,20 @@ export const register: Register = on => {
                   <Box flexDirection="column" flexGrow={1} paddingX={1} paddingY={1} gap={1}>
                   <Box flexDirection="row" gap={1}>
                     {icon(els, e.surface, 'help-circle', ink.orange, '?')}
-                    <Text bold color={ink.orange}>Czeka na Ciebie · decyzja</Text>
+                    {label(els, 'Czeka na Ciebie · decyzja', ink.orange)}
                   </Box>
                   <Box flexDirection="row" alignItems="flex-start" gap={1}>
-                    <Markdown text={`**Pytanie ${g}: ${title.replace(/\*\*/g, '')}**`} />
+                    {head(els, `Pytanie ${g}: ${title}`, ink.link)}
                   </Box>
-                  {why.length > 0 ? marked(els, why.join('\n\n'), tint?.mark, true) : null}
+                  {why.length > 0 ? marked(els, why.join('\n\n'), ink.link, true) : null}
                   {/* One option per line, named as its button; the star marks the advice. */}
                   {optionsOf(q).map(option => (
                     <Box key={`o${i}-${option.id}`} flexDirection="row" alignItems="flex-start" gap={1}>
                       <Text bold>{`${named(option.id)}${option.isBest ? ' ★' : ''}`}</Text>
-                      {marked(els, option.text.replace(/\s*[★⭐]️?\s*/gu, ' ').trim(), tint?.mark, false)}
+                      {marked(els, option.text.replace(/\s*[★⭐]️?\s*/gu, ' ').trim(), ink.link, false)}
                     </Box>
                   ))}
-                  {q.tip ? <Markdown text={`**${tipOf(q).replace(/(Polecam\s+)\d+/i, `$1${g}`)}**`} /> : null}
+                  {q.tip ? head(els, tipOf(q).replace(/(Polecam\s+)\d+/i, `$1${g}`), ink.link) : null}
                   {optionsOf(q).length > 0 ? (
                     <Box flexDirection="row" flexWrap="wrap" gap={2}>
                       {optionsOf(q).map(option => (
@@ -1196,20 +1239,20 @@ export const register: Register = on => {
                           <Box flexDirection="column" gap={1}>
                             <Box flexDirection="row" gap={1}>
                               {icon(els, e.surface, 'hand-finger', ink.blue, '☞')}
-                              <Text bold color={ink.blue}>Czeka na Ciebie · zadanie</Text>
+                              {label(els, 'Czeka na Ciebie · zadanie', ink.blue)}
                             </Box>
-                            {/* Markdown, not Text: a link in the task's head stays clickable. The why is plain, not grey: it is the task. */}
+                            {/* The why is plain, not grey: it is the task. */}
                             <Box flexDirection="row" alignItems="flex-start" gap={1}>
-                              <Markdown text={`**Zadanie ${n}: ${fileLinksOf(taskOf(item.text).what)}**`} />
+                              {head(els, `Zadanie ${n}: ${taskOf(item.text).what}`, ink.link)}
                             </Box>
-                            {taskOf(item.text).why ? marked(els, taskOf(item.text).why, tint?.mark, false) : null}
+                            {taskOf(item.text).why ? marked(els, taskOf(item.text).why, ink.link, false) : null}
                             {(item.steps ?? []).map((step, k) => (
                               <Box key={`k${k}`} flexDirection="row" alignItems="flex-start" gap={1}>
                                 {/* The label never wraps: it keeps its width, the step text takes the rest. */}
                                 <Box flexShrink={0}>
                                   <Text bold>{`K${n}${String.fromCharCode(65 + k)}`}</Text>
                                 </Box>
-                                <Box flexGrow={1} flexShrink={1}>{marked(els, step, tint?.mark, false)}</Box>
+                                <Box flexGrow={1} flexShrink={1}>{marked(els, step, ink.link, false)}</Box>
                               </Box>
                             ))}
                           </Box>
@@ -1260,7 +1303,7 @@ ${part.body}` : part.body
                   <Box flexDirection="column" flexGrow={1} paddingX={1} paddingY={1} gap={1}>
                   <Box flexDirection="row" gap={1}>
                     {icon(els, e.surface, part.kind === 'failed' && isPermission(part.body) ? 'lock' : look.icon, ink[look.tint], look.glyph)}
-                    <Text bold color={ink[look.tint]}>{look.title}</Text>
+                    {label(els, look.title, ink[look.tint])}
                   </Box>
                   {!isLongFold || full ? (
                     all.filter(piece => !isFence(piece)).map((piece, j) =>
@@ -1268,9 +1311,9 @@ ${part.body}` : part.body
                         <Box key={`s${i}-${j}`} flexDirection="row" alignItems="flex-start" gap={1}>
                           <Text>{`${piece.n}.`}</Text>
                           <Box flexDirection="column">
-                            <Markdown text={`**${fileLinksOf(piece.lead)}**`} />
-                            {piece.rest ? marked(els, piece.rest, tint?.mark, true) : null}
-                            {piece.subs.map((sub, k) => marked(els, sub, tint?.mark, true, `sub${i}-${j}-${k}`))}
+                            {head(els, piece.lead, ink.link)}
+                            {piece.rest ? marked(els, piece.rest, ink.link, true) : null}
+                            {piece.subs.map((sub, k) => marked(els, sub, ink.link, true, `sub${i}-${j}-${k}`))}
                           </Box>
                         </Box>
                       ) : (
@@ -1284,7 +1327,7 @@ ${part.body}` : part.body
                         'n' in piece ? (
                           <Box key={`s${i}-${j}`} flexDirection="row" alignItems="flex-start" gap={1}>
                             <Text>{`${piece.n}.`}</Text>
-                            <Markdown text={`**${fileLinksOf(piece.lead)}**`} />
+                            {head(els, piece.lead, ink.link)}
                           </Box>
                         ) : null,
                       )
@@ -1319,9 +1362,9 @@ ${part.body}` : part.body
               <Box flexDirection="column" flexGrow={1} paddingX={1} paddingY={1} gap={1}>
                 <Box flexDirection="row" gap={1}>
                   {icon(els, e.surface, mine ? 'circle-arrow-right' : 'hourglass', ink[tone], mine ? '➜' : '⧗')}
-                  <Text bold color={ink[tone]}>{`Następny ruch · ${who}`}</Text>
+                  {label(els, `Następny ruch · ${who}`, ink[tone])}
                 </Box>
-                <Markdown text={fileLinksOf(part.body.replace(/^./u, c => c.toUpperCase()))} />
+                {marked(els, part.body.replace(/^./u, c => c.toUpperCase()), ink.link, false)}
               </Box>
             </Box>
           )

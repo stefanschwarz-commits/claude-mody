@@ -845,3 +845,15 @@ Zapis z sesji ELMI (Stefan uruchomił 24.12) się udał, ale narzędzie ucięło
 nie sprawdzono. Wniosek: SavePlugin nie podmienia wtyczki z polską literą w nazwie. Na ATERIMA tej paczki nie wgrywamy. Nową nazwę
 „ladnie-stefan” i wgranie na konta prowadzi sesja „📱 Ładnie na telefonie” (local_5e46b1fc) – wdrożenie i wyłączenie starych kopii tylko
 po „tak” Stefana. Przeniesienie części B z zasady do skilla dopiero po jej zmianie w SKILL.md.
+
+## 2026-12-25 mod wyglad 0.56.0: tytuły drukowanymi literami, pomarańczowe linki, wynik punktu w osobnej linii (Stefan: „1A”)
+Tygodniowe wydanie dwóch zmian, które karty Cowork mają od 14.12 („2B” i „1A” z 2026-12-14). Stefan zobaczył obraz „jest / będzie”
+(rekonstrukcja z kodu, nie zrzut z aplikacji) i na pytanie „Zainstalować nowy wygląd ramek z obrazu?” odpowiedział „1A”: GitHub i instalacja u niego.
+Zgoda nie obejmuje bibliotek organizacji ELMI i ATERIMA; tam zostaje 0.55.1 do osobnego „tak”.
+- Tytuły bloków: drukowane, pogrubione, 13px (12,5px i odstępu między literami silnik nie ma); „Wyjaśnienie” w kolorze tekstu.
+- Linki: pogrubione, podkreślone, pomarańczowe. W aplikacji #C47000 zamiast #F39200, bo mod nie wie, czy motyw jest jasny,
+  a #F39200 ma na jasnym tle kontrast ok. 1,9. Kolor działa tylko na `Text` wewnątrz `Link`.
+- Wyjaśnienie: 14px, wynik punktu w osobnej linii, reszta pod nim.
+- Kolor aplikacji zachowują linki w tabelach, na listach numerowanych w Wyjaśnieniu i do sesji `#local_…` (rysuje je `Markdown`).
+- `size` i `weight` są w typach silnika od 2.1.309, w 2.1.293 ich nie ma – powiedzieć to Stefanowi przed pytaniem o biblioteki.
+Testy: 120 przechodzi. Wygląd w żywej sesji do sprawdzenia po restarcie aplikacji.

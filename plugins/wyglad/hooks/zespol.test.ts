@@ -42,7 +42,7 @@ test('odpowiedź w układzie umiejętności „ładnie” dla zespołu: ramki za
   const heads = bolds(await ui.find({ type: 'Box' }))
   expect(heads.some(h => h.startsWith('Zadanie 1: Przekaż Ani hasło tymczasowe'))).toBe(true)
   expect(heads.some(h => h.startsWith('Pytanie 1: Czy Ania ma mieć dostęp'))).toBe(true)
-  expect(await ui.find({ type: 'Text', text: 'Zrobione' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'ZROBIONE' })).toBeDefined()
   expect(await ui.find({ type: 'Button', text: 'Wybierz 1B ★' })).toBeDefined()
   expect(await ui.find({ type: 'Button', text: 'Wybierz 1A' })).toBeDefined()
 })

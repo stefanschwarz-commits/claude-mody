@@ -118,6 +118,38 @@ export function runsOf(paragraph: string): Run[] {
   return out
 }
 
+// A text as the runs of one line, when a Text can draw all of it: only bolds and web links.
+// Undefined for what Markdown alone draws (a bare address, which it makes a link, italics, code,
+// a list, a table, a line break, a file, a session's "#local_…" link), so nothing stops working.
+export function inlineOf(text: string): Run[] | undefined {
+  const flat = text.trim()
+  if (flat === '' || /\n|!\[/.test(flat)) return undefined
+  let isWeb = true
+  const rest = flat
+    .replace(linkRe('g'), (_all, label: string, target: string) => {
+      if (!/^https?:\/\//i.test(hrefOf(target) ?? '')) isWeb = false
+      return label
+    })
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+  if (!isWeb || /https?:\/\/|www\.|\S@\S+\.\S|~~|[*_`<\\]/i.test(rest)) return undefined
+  const blocks = blocksOf(flat)
+  return blocks.length === 1 && blocks[0].kind === 'para' && !blocks[0].isBullet ? blocks[0].runs : undefined
+}
+
+// A point of the explanation cut after its opening bold sentence: the result stands on a line of
+// its own, the rest beneath it (Stefan 2026-12-14). A bold word, a bold in the middle and a bold
+// that runs on into its sentence ("**…wersją**, a…") are not cut: the lead must end a sentence.
+export function leadOf(runs: Run[]): { lead: Run[]; rest: Run[] } | undefined {
+  const n = runs.findIndex(run => !run.isMark)
+  if (n < 1 || runs[0].kind !== 'sentence') return undefined
+  const stop = /^[.!?…:]+(?=\s|$)/.exec(runs[n].text)?.[0] ?? ''
+  const lead = stop ? [...runs.slice(0, n), { text: stop, isMark: true, kind: 'sentence' as const }] : runs.slice(0, n)
+  if (!/[.!?…:]["”’»)]*\s*$/.test(lead[lead.length - 1].text)) return undefined
+  const first = { ...runs[n], text: runs[n].text.slice(stop.length).replace(/^\s+/, '') }
+  const rest = [first, ...runs.slice(n + 1)].filter(run => run.text !== '')
+  return rest.length > 0 ? { lead, rest } : undefined
+}
+
 // The sentences of a paragraph that hold any mark, whole, each as its runs (the marks
 // inside kept): what the short view draws, as plain sentences with their emphasis.
 export function markedSentenceRunsOf(runs: Run[]): Run[][] {

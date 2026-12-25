@@ -63,10 +63,10 @@ test('odpowiedź z ▶: kolorowy wniosek, ramki i przyciski na każdym ekranie',
     const ui = await $.ui.mount({ plugin: 'wyglad', surface, component: 'AssistantMessage', props: message(REPLY) })
     // The bar names the answer and when it was finished, to the second; no ▶ marker any more.
     expect(await ui.find({ type: 'Text', text: /^(Nowa )?[Oo]dpowiedź/ })).toBeDefined()
-    expect(markdowns(await ui.find({ type: 'Box' }))).toContain('**Mod działa i jest gotowy do testu.**')
-    expect(await ui.find({ type: 'Text', text: 'Nie udało się' })).toBeDefined()
+    expect(bolds(await ui.find({ type: 'Box' }))).toContain('Mod działa i jest gotowy do testu.')
+    expect(await ui.find({ type: 'Text', text: 'NIE UDAŁO SIĘ' })).toBeDefined()
     expect(await ui.find({ type: 'Text', text: /Uruchom ponownie/ })).toBeUndefined()
-    expect(await ui.find({ type: 'Text', text: 'Zrobione' })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: 'ZROBIONE' })).toBeDefined()
     expect(await ui.find({ type: 'Button', text: 'Pokaż szczegóły' })).toBeUndefined()
     expect(bolds(await ui.find({ type: 'Box' })).some(h => /Polecam 1A/.test(h))).toBe(true)
     expect(await ui.find({ type: 'Button', key: 'b0-1B' })).toBeDefined()
@@ -439,8 +439,8 @@ test('podsumowanie: pogrubiony początek punktu, reszta szarym; stare „Problem
   bold.push(...bolds(await ui.find({ type: 'Box' })))
   expect(bold).toContain('Testy przechodzą.')
   expect(faint).toContain('23 z 23 na kopii.')
-  expect(bold).toContain('Nie udało się')
-  expect(bold).toContain('Jeszcze sprawdzam')
+  expect(bold).toContain('NIE UDAŁO SIĘ')
+  expect(bold).toContain('JESZCZE SPRAWDZAM')
 })
 
 test('blok do wklejenia (```) w zadaniach nie zamienia się w kratki i nie zawyża licznika', async ($, on) => {
@@ -600,7 +600,7 @@ test('zwinięta ramka: pogrubione wyniki wszystkich punktów zostają, „Pokaż
   expect(await ui.find({ type: 'Button', text: 'Zwiń szczegóły' })).toBeDefined()
   // The other frame keeps its own button and stays folded; it is drawn, not hidden.
   expect(await ui.find({ type: 'Button', text: 'Pokaż szczegóły' })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: 'Dla informacji' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'DLA INFORMACJI' })).toBeDefined()
 })
 
 test('odpowiedź bez ▶, ale ze znanymi sekcjami: pierwsza linia jest nagłówkiem i ramki są rysowane', async ($, on) => {
@@ -610,8 +610,8 @@ test('odpowiedź bez ▶, ale ze znanymi sekcjami: pierwsza linia jest nagłówk
   expect(parsed?.headline).toBe('Mam już pełny obraz. Podsumowuję przegląd.')
   expect(parsed?.parts.map(p => p.kind)).toEqual(['done', 'open'])
   const ui = await $.ui.mount({ plugin: 'wyglad', surface: 'desktop', component: 'AssistantMessage', props: message(reply) })
-  expect(await ui.find({ type: 'Text', text: 'Zrobione' })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: 'Jeszcze sprawdzam' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'ZROBIONE' })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: 'JESZCZE SPRAWDZAM' })).toBeDefined()
   // Plain prose without sections stays the engine's own drawing.
   expect(splitReply('Zwykłe zdanie.\n\nDrugie zdanie bez sekcji.')).toBeUndefined()
 })
@@ -643,7 +643,7 @@ test('siedem bloków jednego kształtu: linia stanu, Wyjaśnienie, decyzja i zad
   const reply = ['▶ Zaproszenia gotowe, sala nie.', '', '- **Lista gości gotowa.** Dwanaście osób.', '', '---', '**Zrobione**', '1. **Lista gotowa.** Sprawdzona.', '', '---', '**Czeka na innych**', '1. **Ania: czy sala jest wolna.** Przypomnę jutro.', '', '---', '**Jeszcze sprawdzam**', '1. **Catering.** Sprawdzam sam.', '', '---', '**Nie udało się**', '1. **Sala niezarezerwowana.** Brak dostępu.', '', '---', '**Zadania dla Ciebie**', '1. Daj dostęp do kalendarza – bez tego nie zarezerwuję sali.', '', '---', '**Pytania do Ciebie**', '**1. Wysłać dziś?**', 'Dlaczego to ważne: goście potrzebują tygodnia.', '- **A)** Tak – plus: szybciej; minus: ryzyko.', '- **B)** Nie – plus: pewność; minus: później.', '➜ Polecam 1A, bo czas.'].join('\n')
   expect(splitReply(reply)?.parts.map(p => p.kind)).toEqual(['plain', 'done', 'waiting', 'open', 'failed', 'todo', 'questions'])
   const ui = await $.ui.mount({ plugin: 'wyglad', surface: 'desktop', component: 'AssistantMessage', props: message(reply) })
-  for (const label of ['Wyjaśnienie', 'Czeka na Ciebie · decyzja', 'Czeka na Ciebie · zadanie', 'Nie udało się', 'Jeszcze sprawdzam', 'Czeka na innych', 'Zrobione']) {
+  for (const label of ['WYJAŚNIENIE', 'CZEKA NA CIEBIE · DECYZJA', 'CZEKA NA CIEBIE · ZADANIE', 'NIE UDAŁO SIĘ', 'JESZCZE SPRAWDZAM', 'CZEKA NA INNYCH', 'ZROBIONE']) {
     expect(await ui.find({ type: 'Text', text: label })).toBeDefined()
   }
   expect(await ui.find({ type: 'Text', text: '· czeka na Ciebie: 1 pytanie, 1 zadanie' })).toBeDefined()
