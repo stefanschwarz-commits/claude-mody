@@ -1,25 +1,15 @@
-# Mody dla zespołu (ELMI i ATERIMA): instalacja u pracownika
+# Biblioteki ELMI i ATERIMA SERVICES
 
-Mody działają tylko w aplikacji Claude na komputerze, w części do pracy z kodem (Claude Code). Nie działają w zwykłym czacie claude.ai ani w telefonie.
+## Dla pracownika
 
-## Które mody dla pracowników
-- **wyglad** – ramki z zadaniami i pytaniami, przyciski odpowiedzi. Rysuje je tylko wtedy, gdy Claude pisze w układzie odpowiedzi z instrukcji organizacji (patrz niżej).
-- **projekt** – pasek nad polem wpisywania: kolorowa nazwa organizacji, tytuł sesji, ostatnia aktywność, najpilniejsza sprawa z pliku STAN.md.
-- **dzwiek** – dźwięk, gdy Claude skończy albo o coś pyta (opcjonalnie).
-- Nie dla pracowników: **komputer** i **straznik** (blokady i narzędzia ustawione pod Stefana).
+W obu organizacjach `wyglad` 0.56.0, `projekt` 0.6.1, `kolory-firmy` 0.2.8 i skill `ładnie` są dodawane domyślnie. Każdy może je wyłączyć. `dzwiek` jest opcjonalny. Instalacja lokalna jest opisana w [README](README.md).
 
-## Instalacja
-Od wdrożenia (decyzja Stefana „1A”, 2026-12) mody **wyglad**, **projekt** i **kolory-firmy** są w bibliotece modów organizacji ELMI i ATERIMA jako „instalowane domyślnie”: pracownik nic nie instaluje, wystarczy, że raz zamknie i otworzy aplikację Claude. Kopia z biblioteki ustępuje kopii z tego repozytorium, gdy ktoś ma obie (komputer Stefana).
+W Claude Code sprawdź `/wyglad stan` i pasek projektu. Kolor organizacji na pasku to niebieski dla ELMI i czerwony dla ATERIMA. W ATERIMA wybierz markę odpowiednią dla sprawy, np. `/marka grupa`, `/marka work` albo `/marka med`. ELMI nie wymaga wyboru marki. Pasek powinien pokazać markę tylko raz.
 
-Ręcznie (tylko dzwiek albo poza biblioteką), w terminalu:
+[Skill ładnie](skills/uklad-odpowiedzi-zespol/SKILL.md) określa układ. Przy dostępnym `odhacz` mod rysuje ramki i przyciski w Code. Bez nakładki korzystaj z układu tekstowego. Zmiana instrukcji organizacji wymaga odrębnej akceptacji tekstu.
 
-```
-claude plugin marketplace add stefanschwarz-commits/claude-mody
-claude plugin install dzwiek@claude-mody
-```
+## Dla wydawcy
 
-## Układ odpowiedzi
-Ramki rysują się tylko wtedy, gdy Claude pisze w układzie odpowiedzi (linia ▶, sekcje „Zrobione”, „Zadania dla Ciebie”, „Pytania do Ciebie”). Układ daje umiejętność organizacji „ładnie” (`skills/uklad-odpowiedzi-zespol`); instrukcja organizacji odsyła do niej jednym zdaniem, bo pole ma limit 3000 znaków. Gdy Claude ma narzędzie `odhacz` (mod wyglad), pisze tekstem, a mod rysuje ramki. Zmiana instrukcji organizacji tylko po „tak” Stefana do konkretnego tekstu.
+Sprawdź treść skilla niezależnie od numeracji wersji w każdej bibliotece. Zachowaj nazwę `ładnie`. Pomiń wariant osobisty, `komputer` i `straznik`. Do paczek dołącz wyłącznie wymagane pliki wykonawcze i manifest. Wyklucz osobiste ścieżki, dane użytkowników, sesji i prywatne instrukcje. Sprawdź działanie obu motywów firmowych oraz brak motywu na koncie prywatnym.
 
-## Organizacje na pasku
-Pasek rozpoznaje organizację po jej numerze: ELMI niebieski, ATERIMA czerwony, konto prywatne zielone.
+Po testach użyj `Upload new version` przy istniejącej pozycji. Po publikacji odśwież bibliotekę i sprawdź wersję oraz `Everyone · added by default`. Zachowaj możliwość wyłączenia. Zweryfikuj nową sesję według README. W razie regresji wróć do poprzedniego wydania z historii lub zabezpieczonej kopii. Dla nowej pozycji przywróć brak dostępności bez usuwania.

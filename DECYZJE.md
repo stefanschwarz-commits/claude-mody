@@ -857,3 +857,9 @@ Zgoda nie obejmuje bibliotek organizacji ELMI i ATERIMA; tam zostaje 0.55.1 do o
 - Kolor aplikacji zachowują linki w tabelach, na listach numerowanych w Wyjaśnieniu i do sesji `#local_…` (rysuje je `Markdown`).
 - `size` i `weight` są w typach silnika od 2.1.309, w 2.1.293 ich nie ma – powiedzieć to Stefanowi przed pytaniem o biblioteki.
 Testy: 120 przechodzi. Wygląd w żywej sesji do sprawdzenia po restarcie aplikacji.
+
+## 2026-12-26 — CZ-803, etap 2
+
+W obu bibliotekach zaktualizowano `wyglad` do 0.56.0. W ATERIMA SERVICES dodano `projekt` 0.6.1 i podniesiono `kolory-firmy` do 0.2.8. ELMI miało już te dwie wersje. Te trzy mody i `ładnie` są dodawane domyślnie z możliwością wyłączenia. Zachowano opcjonalny dźwięk.
+
+Ujednolicono osobisty skill na trzech profilach z zachowaniem nazwy. Wyłączono zbędny duplikat. Reguła pomocnicza odsyła do układu generowanego ze źródła. Rozdzielono w dokumentacji publikację, lokalną instalację i wybór kopii przez Desktop. Potwierdzenie publikacji nie przesądza o odświeżeniu otwartych sesji.

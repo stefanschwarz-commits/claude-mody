@@ -1,104 +1,48 @@
 # Claude mody
 
-Własne mody (wtyczki) do Claude Code Stefana.
+Źródłem kodu i instrukcji jest [claude-mody, gałąź main](https://github.com/stefanschwarz-commits/claude-mody). Manifest katalogu jest w `.claude-plugin/marketplace.json`, wersja każdego moda w `plugins/<mod>/.claude-plugin/plugin.json`.
 
-**Jedyne źródło modów:** https://github.com/stefanschwarz-commits/claude-mody (gałąź `main`). Każda sesja Claude, na każdym koncie i komputerze, instaluje i aktualizuje mody wyłącznie stąd, żeby wszędzie były identyczne. Repozytorium jest publiczne (decyzja Stefana z 2026-10-22), więc instalacja nie wymaga logowania do GitHuba.
+## Co wybrać
 
-## Dla innych sesji i kont: gdzie są mody i jak je zainstalować
+| Mod | Wersja z 26.12.2026 | Zastosowanie | Dystrybucja |
+| --- | --- | --- | --- |
+| wyglad | 0.56.0 | Kolorowe ramki, nagłówki, linki, zadania i przyciski odpowiedzi | Osobisty i zespołowy |
+| projekt | 0.6.1 | Pasek projektu, sesji i aktywności, sprawy z `STAN.md` | Osobisty i zespołowy |
+| kolory-firmy | 0.2.8 | Kolorystyka organizacji i wybór marki | Tylko ELMI i ATERIMA SERVICES |
+| dzwiek | 0.1.0 | Sygnały końca pracy i prośby o zgodę | Osobisty, opcjonalny dla zespołu |
+| komputer | 0.2.0 | Pusta rejestracja. Znacznik 💻 dodaje osobny lokalny skrypt `znaczek-komputer.js` | Osobisty |
+| straznik | 0.1.0 | Ochrona dostosowana do lokalnego środowiska | Osobisty |
 
-Mody działają w programie Claude Code na komputerze, nie na koncie claude.ai. Na jednym komputerze są wspólne dla wszystkich kont, na które Stefan się loguje (Personal, ELMI, ATERIMA SERVICES). Na nowym komputerze trzeba je zainstalować raz, w terminalu (PowerShell na Windows, Terminal na Macu):
+**Jeden wariant instrukcji na użytkownika.** [ładnie-stefan](skills/uklad-odpowiedzi/SKILL.md) jest osobisty na Personal, ELMI i ATERIMA SERVICES. [ładnie](skills/uklad-odpowiedzi-zespol/SKILL.md) jest dla pracowników obu organizacji. Przy aktywnej wersji osobistej wyłącz zespołową u siebie. Numery wersji skilli są lokalne dla konta. Porównuj treść.
 
-```
+**Warunki działania.** W Claude Code z aktywnym `wyglad` i narzędziem `odhacz` obowiązuje część A, także przez telefon podłączony do tej sesji. Mod dodaje elementy graficzne i oznaczenia. W Code bez nakładki, Cowork, zwykłym czacie i na samodzielnym telefonie obowiązuje część B. Pola `size` i `weight` wymagają silnika od 2.1.309. Sprawdź silnik uruchomiony przez aplikację. Wersja CLI może się różnić.
+
+## Instalacja i aktualizacja
+
+**Pracownik** korzysta z [biblioteki organizacji](ZESPOL.md). **Instalacja lokalna** wymaga dodania katalogu raz. Przykład dla wyglądu w zakresie użytkownika.
+
+```sh
 claude plugin marketplace add stefanschwarz-commits/claude-mody
-claude plugin install dzwiek@claude-mody
-claude plugin install projekt@claude-mody
 claude plugin install wyglad@claude-mody
-claude plugin install komputer@claude-mody
-claude plugin install straznik@claude-mody
+claude plugin list
 ```
 
-Aktualizacja do najnowszej wersji (po każdej zmianie w repozytorium):
+Przed aktualizacją sprawdź wersję na main, historię, zakresy instalacji i możliwość powrotu. Dla zatwierdzonego wydania wykonaj `claude plugin marketplace update claude-mody` i `claude plugin update wyglad@claude-mody`. Dla istniejącej instalacji projektowej wykonaj aktualizację z `--scope project` w jej katalogu. Dla innych modów podstaw nazwę z tabeli. Zachowaj instalacje potrzebne do publikacji. Nie instaluj kolorów na Personal.
 
-```
-claude plugin marketplace update claude-mody
-claude plugin update dzwiek@claude-mody
-claude plugin update projekt@claude-mody
-claude plugin update wyglad@claude-mody
-claude plugin update komputer@claude-mody
-claude plugin update straznik@claude-mody
-```
+**Która kopia działa?** GitHub przechowuje źródło. Rejestr instalacji opisuje zakresy lokalne. Desktop przy kolizji potrafi wybrać wydanie organizacji (`Using remote`) nawet przy nowszej lokalnej wersji. Kopia wydawcy może mieć własny identyfikator. Foldery `rpm` i `plugins/synced` potwierdzają pobranie. Pozostaw je pod kontrolą aplikacji. Po zmianie kodu potrzebne są osobne publikacje w każdej bibliotece.
 
-Sprawdzenie, co jest zainstalowane i w jakiej wersji: `claude plugin list`.
+## Jak sprawdzić wynik
 
-Zasady dla sesji Claude:
-- Zmiany w modach robi się tylko w tym repozytorium (folder roboczy na komputerze Stefana: `C:\Projekty\claude-mody`), nigdy w ukrytej kopii, którą Claude Code trzyma u siebie, ani w kopii na OneDrive. Pełny tok pracy jest w `CLAUDE.md`.
-- Po zmianie: podbić wersję w `plugin.json` danego moda, dopisać decyzję do `DECYZJE.md`, wypchnąć na `main`, a potem na komputerze uruchomić polecenia aktualizacji powyżej.
-- Sesja w chmurze (claude.ai/code) może zmieniać kod i wypychać go, ale nie zainstaluje moda na komputerze Stefana; instalację robi sesja lokalna albo Stefan.
+Uruchom `claude plugin validate .` oraz `claude plugin test plugins/wyglad`, podmieniając nazwę dla kolejnych modów. W nowej sesji każdego profilu sprawdź dziennik wyboru kopii, `/wyglad stan`, dostępność `odhacz` i rzeczywistą odpowiedź. Na fikcyjnych danych sprawdź pojedyncze ramki, wybór opcji, numerację, link do pliku, pasek projektu i markę. Sprawdź też wariant bez nakładki. Test kodu i publikację raportuj oddzielnie od widoku użytkownika.
 
-Gotowy akapit do instrukcji współpracy (pole instrukcji w ustawieniach claude.ai jest jedno dla wszystkich kont Stefana, więc wkleja się je raz; zmiany instrukcji idą przez sesję „Instrukcje dla Claude”):
+Szczegóły wydawania i generowania reguły zawiera [CLAUDE.md](CLAUDE.md). Historię zachowuje [DECYZJE.md](DECYZJE.md).
 
-> MODY CLAUDE CODE. Moje mody (dźwięk, projekt, wygląd, komputer) są wyłącznie w https://github.com/stefanschwarz-commits/claude-mody; plik README mówi, jak je zainstalować i zaktualizować. Nie twórz kopii modów w innym miejscu. Zmiany modów zgłaszaj albo rób tylko w tym repozytorium.
-
-## dzwiek
-
-Krótki, miękki dźwięk, gdy Claude skończy pracę i czeka na Ciebie, oraz inny (dwa krótkie „pingi”), gdy prosi o zgodę, zadaje pytanie albo chce zatwierdzenia planu. Działa na Windows (PowerShell), macOS (afplay) i Linuksie.
-
-### Instalacja (raz, w terminalu: PowerShell albo Terminal na Macu)
-
-```
-claude plugin marketplace add stefanschwarz-commits/claude-mody
-claude plugin install dzwiek@claude-mody
-```
-
-Albo w sesji `claude` w terminalu:
-
-```
-/plugin install dzwiek --marketplace stefanschwarz-commits/claude-mody
-```
-
-### Obsługa
+## Przydatne polecenia
 
 - `/dzwiek test` – zagraj oba dźwięki
 - `/dzwiek off` – wycisz, `/dzwiek on` – włącz
 - całkowite wyłączenie: `claude plugin disable dzwiek@claude-mody`
-
-## projekt
-
-Pasek nad polem wpisywania: nazwa folderu projektu, ile spraw jest „w toku” (z pierwszą z nich), ile „dalej” i z kiedy jest plik STAN.md. Odświeża się po każdej odpowiedzi Claude'a. Rozumie STAN.md z nagłówkami, pogrubionymi etykietami („**W toku:** …”) albo tabelą z kolumną Status.
-
-```
-claude plugin install projekt@claude-mody
-```
-
 - `/stan` – stan projektu w tabeli
 - `/stan nowy` – zakłada pusty STAN.md w bieżącym folderze
 - pasek zwijasz znakiem `[-]` po jego prawej stronie
-
-## wyglad
-
-Odpowiedzi Claude'a w Claude Code, rysowane według sekcji odpowiedzi (linia ▶, potem Zrobione, Nie udało się, Niewyjaśnione, Do zrobienia przez Ciebie, Pytania do Ciebie, Dla informacji; kreski `---` między sekcjami nie są konieczne):
-- jasny pasek „▶ Nowa odpowiedź” zaznacza początek ostatniej odpowiedzi (starsze mają szary „▶ Odpowiedź”), pod nim wniosek;
-- „Do zrobienia przez Ciebie” w niebieskiej ramce: zadania z numerami, pogrubione „co zrobić”, szare „po co”; przedrostek „Zadanie N:” z instrukcji jest zdejmowany;
-- każde pytanie w niebieskiej karcie: opcje jako `1A`, `1B ★` (polecana z gwiazdką), przyciski `Wybierz 1A` wpisują odpowiedź w pole;
-- podsumowanie w osobnych ramkach z tytułem w środku: Zrobione (zielona), Nie udało się (czerwona), Niewyjaśnione (pomarańczowa), Dla informacji (szara); punkt ma pogrubiony wynik i szare rozwinięcie, linki są klikalne; blok do wklejenia stoi pod ramką w całości;
-- pasek nad polem wpisywania: ile zadań i pytań czeka, przyciski „↑ Początek odpowiedzi” i „Moje sprawy”;
-- linia stanu na dole: „czeka: 2 zadania, 1 pytanie”;
-- skrót „1 i 3 zrobiłem, 2 odpada”: mod dopisuje Claude'owi treść zadań o tych numerach, a Claude odhacza je narzędziem `odhacz` w panelu „Moje sprawy”;
-- krótkie komunikaty w trakcie pracy i kroki pracy zwinięte do jednej szarej linii; błędy zostają widoczne;
-- powiadomienie w rogu na koniec pracy, gdy coś na Ciebie czeka;
-- panel boczny „Moje sprawy” (`/sprawy` albo przycisk w pasku): zadania do odhaczenia i pytania, z odnośnikami ↗ do miejsca w odpowiedzi.
-
-```
-claude plugin install wyglad@claude-mody
-```
-
-- Wygląd jest włączony zawsze, bez wyłącznika; `/wyglad` (także `/wyglad stan`) tylko pokazuje stan
 - `/sprawy` – panel „Moje sprawy”
-
-## komputer
-
-Tytuł każdej sesji na komputerze zaczyna się od „💻 ” (sesje w chmurze zostają bez znaczka). Mod dopisuje znaczek tylko wtedy, gdy go brakuje, i nie zmienia reszty tytułu, więc dyspozytor poczty nadal znajduje sesje po dokładnym tytule. Nowa sesja dostaje tytuł od aplikacji po pierwszej wiadomości, więc znaczek pojawia się przy drugiej.
-
-```
-claude plugin install komputer@claude-mody
-```
