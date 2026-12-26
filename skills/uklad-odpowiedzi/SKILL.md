@@ -82,7 +82,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
    **Pytania do Ciebie**; między sekcjami linia `---`. Zrobione, nieudane i niewyjaśnione są w tabeli, nie w osobnych sekcjach.
 4. **Zadania dla Ciebie**: każde zadanie w osobnym akapicie zaczętym od „**Zadanie 1:** co zrobić”, a pod spodem jedno
    lub dwa zdania, co to znaczy, po co i co się stanie bez tego. Bez szacunku czasu w nawiasie. Jedno zadanie to jeden cel;
-   kilka czynności po kolei do jednego celu to kroki w tym samym zadaniu, oznaczone „K1A”, „K1B”, „K1C” (K jak krok),
+   kilka czynności po kolei do jednego celu to kroki w tym samym zadaniu, oznaczone „K1A”, „K1B”, „K1C” (K jak krok). Cyfra po K to zawsze numer zadania, także na karcie. Dla Zadania 4 pisz K4A, K4B, K4C. Przed odpowiedzią sprawdź każdy krok. Kroki to
    nie osobne zadania. Stefan odpowiada „1 zrobiłem” na całe zadanie, nie na krok. Zadania numerujesz od 1 w każdej
    odpowiedzi. Nic nie sklejaj: linia „**Zadanie 1:** co zrobić”, pusta linia, zdanie po co, pusta linia, każdy krok
    w osobnej linii z pogrubioną etykietą „**K1A**”, a między dwoma zadaniami pusta linia.
