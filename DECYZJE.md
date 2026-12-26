@@ -863,3 +863,9 @@ Testy: 120 przechodzi. Wygląd w żywej sesji do sprawdzenia po restarcie aplika
 W obu bibliotekach zaktualizowano `wyglad` do 0.56.0. W ATERIMA SERVICES dodano `projekt` 0.6.1 i podniesiono `kolory-firmy` do 0.2.8. ELMI miało już te dwie wersje. Te trzy mody i `ładnie` są dodawane domyślnie z możliwością wyłączenia. Zachowano opcjonalny dźwięk.
 
 Ujednolicono osobisty skill na trzech profilach z zachowaniem nazwy. Wyłączono zbędny duplikat. Reguła pomocnicza odsyła do układu generowanego ze źródła. Rozdzielono w dokumentacji publikację, lokalną instalację i wybór kopii przez Desktop. Potwierdzenie publikacji nie przesądza o odświeżeniu otwartych sesji.
+
+## 2026-12-26 — CZ-803, etap 3
+
+W ELMI podmieniono paczki `projekt` 0.6.1 i `kolory-firmy` 0.2.8 przez Upload new version. Panel przyjął te same numery wersji i zachował identyfikatory oraz automatyczne dodawanie z możliwością wyłączenia. Poprzednie wydania pozostają w historii. Nie zmieniano źródeł wykonawczych ani publikacji ATERIMA SERVICES.
+
+Paczki zespołowe pomijają dane autora, przypisanie konta prywatnego, testy i osobiste komentarze. Zachowano mapowania organizacyjne. Obie walidacje i 24 testy przeszły. Przy niezmienionym numerze wersji porównuj pliki pobrane przez Desktop z zawartością wydanego ZIP, a wybór silnika i efekt w sesji sprawdzaj osobno.
