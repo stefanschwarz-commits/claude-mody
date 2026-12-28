@@ -44,8 +44,9 @@ export function linkPaths(text: string): string {
     .join('\n')
 }
 
-export function firstLine(text: string): string {
-  return text.trim().split(/\r?\n/)[0]?.replace(/[*_`]/g, '') ?? ''
+// A work note on one faint line: all of its lines, so none of what was written is lost.
+export function progressLine(text: string): string {
+  return text.trim().split(/\r?\n/).map(line => line.trim()).filter(Boolean).join(' ').replace(/[*_`]/g, '')
 }
 
 function kindOf(line: string): Kind {
@@ -213,6 +214,13 @@ export function splitQuestions(body: string): Question[] {
     }
   }
 
+  // A table beside a list of options, or one with no option in it (prices, a comparison), is not the
+  // options: it stays whole in the question's text, and the options keep their lines and buttons (2026-12-28).
+  for (const q of out) {
+    if (q.table.length === 0 || (q.options.length === 0 && q.table.some(row => ROW.test(row)))) continue
+    q.text += `${q.text ? '\n\n' : ''}${q.table.join('\n')}`
+    q.table = []
+  }
   return out
 }
 

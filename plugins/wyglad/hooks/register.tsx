@@ -4,7 +4,7 @@ import type { EngineInterface, Register } from 'claude-code'
 import { copyOf, quiet } from './kopia'
 
 import type { Last, Sprawa, Stamp } from '../types'
-import { firstLine, isProgress, isYou, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
+import { isProgress, progressLine, isYou, lettersOf, linkPaths, optionsOf, splitQuestions, splitReply, tipOf } from './split'
 import type { Part, Reply } from './split'
 import { svgOf } from './icons'
 import { blocksOf, fileLinksOf, filesOf, hasMarks, inlineOf, leadOf, LINK, linkRe } from './zakreslacz'
@@ -195,6 +195,13 @@ function summaryOf(reply: Reply): Last {
   const isStructured = reply.parts.some(part => part.kind !== 'plain')
 
   return { headline: reply.headline, key: keyOf(reply.headline), todos: todos.length, questions: questions.length, isStructured }
+}
+
+// The newest matters that fit the engine's limit for a value kept with the conversation (100,000 characters).
+export function kept(list: Sprawa[]): Sprawa[] {
+  let out = list.slice(-100)
+  while (out.length > 1 && JSON.stringify(out).length > 90_000) out = out.slice(1)
+  return out
 }
 
 // One short line for a folded section: its first sentence.
@@ -636,8 +643,8 @@ export const register: Register = on => {
       hit.push(found.length > 0 ? { n: `„${input.tekst}”`, task: found[0] } : { n: `„${input.tekst}”` })
     }
     const ids = hit.flatMap(h => (h.task ? [h.task.id] : []))
-    await update($, doneTasks, list => (stan === 'otwarte' ? list.filter(id => !ids.includes(id)) : [...list.filter(id => !ids.includes(id)), ...ids]))
-    await update($, staleTasks, list => (stan === 'nieaktualne' ? [...list.filter(id => !ids.includes(id)), ...ids] : list.filter(id => !ids.includes(id))))
+    await update($, doneTasks, list => (stan === 'otwarte' ? list.filter(id => !ids.includes(id)) : [...list.filter(id => !ids.includes(id)), ...ids]), { lasts: 'transcript' })
+    await update($, staleTasks, list => (stan === 'nieaktualne' ? [...list.filter(id => !ids.includes(id)), ...ids] : list.filter(id => !ids.includes(id))), { lasts: 'transcript' })
     await $.ui.invalidate('ui.render')
     const lines = hit.map(h => (h.task ? `${h.n}. ${h.task.text} – ${stan}` : `${h.n}. brak takiego zadania`))
     const open = tasks.length - (await read($, doneTasks)).filter(id => tasks.some(t => t.id === id)).length
@@ -661,7 +668,7 @@ export const register: Register = on => {
         if (n > stamp.qBase && n <= stamp.qBase + stamp.questions) {
           notes.push(`${m[1]}${m[2]}: Pytanie ${n - stamp.qBase} z Twojej ostatniej odpowiedzi (u użytkownika numerowane narastająco jako ${n}), opcja ${m[2]}.`)
           const id = `${answer.key}:q${n - stamp.qBase}`
-          await update($, answered, all => ({ ...all, [id]: `${n}${m[2]}` }))
+          await update($, answered, all => ({ ...all, [id]: `${n}${m[2]}` }), { lasts: 'transcript' })
         }
       }
     }
@@ -697,7 +704,7 @@ export const register: Register = on => {
     const done = tasks.filter(one => ticked.includes(one.id))
     const replied = await read($, answered)
     const asks = list.filter(one => one.kind === 'question' && !replied[one.id])
-    const tick = (id: string) => () => void update($, doneTasks, l => (l.includes(id) ? l.filter(x => x !== id) : [...l, id]))
+    const tick = (id: string) => () => void update($, doneTasks, l => (l.includes(id) ? l.filter(x => x !== id) : [...l, id]), { lasts: 'transcript' })
     const jump = (target: string) => () => void $.ui.scroll({ to: { key: target }, block: 'start' }).catch(() => undefined)
     const answerOf = (id: string) => id.split(':')[0]
     // Decision (2026-12-06, Stefan: "Od razu"): a long list scrolls instead of being cut off.
@@ -777,13 +784,16 @@ export const register: Register = on => {
     if (await quiet($, 'wyglad')) return next(e)
     const done = await next(e)
     if (e.reason === 'answer' && e.agentId === undefined) {
-      await update($, finalText, () => e.answer.trim() || null)
+      // Kept with the conversation, like every value below: the app shuts an idle session down and starts it
+      // again on the next message, and a value written without `lasts` is gone then (2026-12-28).
+      // The end alone: it is compared with a message of at most 300 characters.
+      await update($, finalText, () => e.answer.trim().slice(-300) || null, { lasts: 'transcript' })
       const reply = splitReply(e.answer)
       const summary = reply ? summaryOf(reply) : null
-      await update($, last, () => summary)
+      await update($, last, () => summary, { lasts: 'transcript' })
       if (summary) {
         const at = await $.clock.now().catch(() => Date.now())
-        await update($, stamps, all => (all[summary.key] ? all : { ...all, [summary.key]: { n: Object.keys(all).length + 1, at, qBase: Object.values(all).reduce((sum, s) => sum + (s.questions ?? 0), 0), questions: summary.questions } }))
+        await update($, stamps, all => (all[summary.key] ? all : { ...all, [summary.key]: { n: Object.keys(all).length + 1, at, qBase: Object.values(all).reduce((sum, s) => sum + (s.questions ?? 0), 0), questions: summary.questions } }), { lasts: 'transcript' })
       }
       if (reply && summary) {
         const tasks: Sprawa[] = reply.parts
@@ -796,11 +806,11 @@ export const register: Register = on => {
           .filter(part => part.kind === 'questions')
           .flatMap(part => splitQuestions(part.body))
           .map(q => ({ id: `${summary.key}:q${q.number}`, kind: 'question' as const, text: `${qBase + Number(q.number)}. ${q.text.split(`\n\n`)[0].replace(/\*\*/g, '')}`, letters: lettersOf(q).map(l => `${qBase + Number(q.number)}${l}`), options: optionsOf(q).map(o => ({ ...o, id: `${qBase + Number(q.number)}${letterOfId(o.id)}` })) }))
-        await update($, sprawy, list => [
+        await update($, sprawy, list => kept([
           ...list.filter(one => one.kind === 'todo' && !tasks.some(t => t.id === one.id)),
           ...tasks,
           ...asks,
-        ].slice(-100))
+        ]), { lasts: 'transcript' })
       }
       const needs = summary ? needsOf(summary.todos, summary.questions) : ''
       if (needs) $.ui.toast(`Gotowe. Potrzebuję od Ciebie: ${needs}`, { timeoutMs: 8000 })
@@ -919,7 +929,7 @@ export const register: Register = on => {
     if (isProgress(text) && !isFinal) {
       return (
         <Box>
-          <Text dimColor italic>{`· ${firstLine(text)}`}</Text>
+          <Text dimColor italic>{`· ${progressLine(text)}`}</Text>
         </Box>
       )
     }
@@ -944,7 +954,7 @@ export const register: Register = on => {
     const isOpen = (await read($, openTexts)).includes(key)
     const tint = await tintOf($, e.surface)
     const ink = inkOf(tint)
-    const tick = (id: string) => () => void update($, doneTasks, list => (list.includes(id) ? list.filter(x => x !== id) : [...list, id]))
+    const tick = (id: string) => () => void update($, doneTasks, list => (list.includes(id) ? list.filter(x => x !== id) : [...list, id]), { lasts: 'transcript' })
     const fill = (value: string) => () => {
       void $.prompt.fill({ text: `${value} `, mode: 'append' }).catch(() => undefined)
     }

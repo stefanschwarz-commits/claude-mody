@@ -869,3 +869,13 @@ Ujednolicono osobisty skill na trzech profilach z zachowaniem nazwy. Wyłączono
 W ELMI podmieniono paczki `projekt` 0.6.1 i `kolory-firmy` 0.2.8 przez Upload new version. Panel przyjął te same numery wersji i zachował identyfikatory oraz automatyczne dodawanie z możliwością wyłączenia. Poprzednie wydania pozostają w historii. Nie zmieniano źródeł wykonawczych ani publikacji ATERIMA SERVICES.
 
 Paczki zespołowe pomijają dane autora, przypisanie konta prywatnego, testy i osobiste komentarze. Zachowano mapowania organizacyjne. Obie walidacje i 24 testy przeszły. Przy niezmienionym numerze wersji porównuj pliki pobrane przez Desktop z zawartością wydanego ZIP, a wybór silnika i efekt w sesji sprawdzaj osobno.
+
+## 2026-12-28 – mod wyglad 0.56.1: rozmowa pamięta zadania i odpowiedzi po wznowieniu (Stefan: „Tak, zainstaluj”)
+Powód: reklamacja Stefana (CZ-846, „Mod kompletnie się zjebał w wielu sesjach”). Aplikacja zamyka bezczynne rozmowy i wznawia je przy
+następnej wiadomości, a mod zapisywał stan bez `lasts: 'transcript'`, więc zapominał zadania, odpowiedzi i numery. Błąd stary, nie z 0.56.0.
+Najbardziej prawdopodobna, ale niepotwierdzona przyczyna reklamacji: ekranu Stefana nie widziano.
+Zgoda dotyczy konta Personal: GitHub i instalacja lokalna. Biblioteki ELMI i ATERIMA zostają na 0.56.0 do osobnego „tak”.
+- Stan (odhaczone i nieaktualne zadania, odpowiedzi, numery, lista spraw) zapisywany z rozmową; lista spraw przycinana do limitu silnika.
+- Tabela obok opcji pytania nie usuwa już opcji ani przycisków; krótka odpowiedź bez ▶ nie traci dalszych linii.
+Testy: 124 przechodzą na silnikach 2.1.337 i 2.1.358, w tym nowy `wznowienie.test.ts`.
+Nie naprawione: „Następny ruch” podaje numer z tekstu (1A), gdy ramka pokazuje kolejny (2A); tekst nad pytaniem dłuższy niż 40 linii chowa się pod „Pokaż więcej”.
