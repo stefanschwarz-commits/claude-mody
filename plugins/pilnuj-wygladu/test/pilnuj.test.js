@@ -5,7 +5,7 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 const { spawnSync } = require("child_process");
-const { analiza, maUmiejetnosc } = require("../src/pilnuj.js");
+const { analiza } = require("../src/pilnuj.js");
 const SKRYPT = path.join(__dirname, "..", "src", "pilnuj.js");
 
 const czlowiek = t => ({ type: "user", message: { content: t } });
@@ -16,19 +16,18 @@ const PROBA = narzedzie("Skill", { skill: "anthropic-skills:ładnie-stefan" });
 const SKILL = [PROBA, wynik()];
 const KARTA = narzedzie("mcp__visualize__show_widget");
 
-function dom(...sciezki) {
-  const d = fs.mkdtempSync(path.join(os.tmpdir(), "pilnuj-"));
-  for (const s of sciezki) fs.mkdirSync(path.join(d, s), { recursive: true });
-  return d;
-}
-const JAKO_UMIEJETNOSC = "skills/synced/konto/ładnie-stefan";
-const JAKO_WTYCZKA = "plugins/synced/konto/ładnie-stefan~g2/skills/ładnie-stefan";
-
-function uruchom(tryb, wpisy, { folder = dom(JAKO_UMIEJETNOSC), zdalnie = "true", wejscie = {} } = {}) {
-  const plik = path.join(folder, "zapis.jsonl");
+// Układ widziany w chmurze 2027-01-01: bez CLAUDE_CONFIG_DIR, wtyczka w plugins/synced/<a>_<b>/, umiejętność tylko na liście, bez folderu.
+function uruchom(tryb, wpisy, { zdalnie = "true", wejscie = {} } = {}) {
+  const dom = fs.mkdtempSync(path.join(os.tmpdir(), "pilnuj-"));
+  const wtyczka = path.join(dom, ".claude", "plugins", "synced", "a_b", "pilnuj-wygladu");
+  fs.mkdirSync(path.join(wtyczka, "src"), { recursive: true });
+  fs.copyFileSync(SKRYPT, path.join(wtyczka, "src", "pilnuj.js"));
+  const plik = path.join(dom, "zapis.jsonl");
   fs.writeFileSync(plik, zapis(...wpisy));
-  const env = { ...process.env, CLAUDE_CONFIG_DIR: folder, CLAUDE_CODE_REMOTE: zdalnie, CLAUDE_PLUGIN_ROOT: "" };
-  const r = spawnSync(process.execPath, [SKRYPT, tryb], { input: JSON.stringify({ transcript_path: plik, ...wejscie }), env, encoding: "utf8" });
+  const env = { ...process.env, HOME: dom, USERPROFILE: dom, CLAUDE_CODE_REMOTE: zdalnie, CLAUDE_PLUGIN_ROOT: wtyczka };
+  delete env.CLAUDE_CONFIG_DIR;
+  const r = spawnSync(process.execPath, [path.join(wtyczka, "src", "pilnuj.js"), tryb], { input: JSON.stringify({ transcript_path: plik, ...wejscie }), env, encoding: "utf8" });
+  fs.rmSync(dom, { recursive: true, force: true });
   assert.strictEqual(r.status, 0);
   return r.stdout ? JSON.parse(r.stdout) : null;
 }
@@ -50,21 +49,15 @@ test("odpowiedź bez karty wraca raz, z kartą przechodzi", () => {
 test("karta z poprzedniej tury się nie liczy", () => {
   assert.strictEqual(uruchom("koniec", [czlowiek("a"), KARTA, czlowiek("b")]).decision, "block");
 });
-test("milczy na komputerze i u osoby bez umiejętności", () => {
+test("milczy na komputerze", () => {
   assert.strictEqual(uruchom("koniec", [czlowiek("a")], { zdalnie: "" }), null);
-  assert.strictEqual(uruchom("wiadomosc", [czlowiek("a")], { folder: dom("skills/synced/konto/ładnie", "plugins/synced/konto/ładnie/skills/ładnie") }), null);
+  assert.strictEqual(uruchom("wiadomosc", [czlowiek("a")], { zdalnie: "" }), null);
 });
-test("umiejętność wgrana jako wtyczka (konto ATERIMA od 1.01.2027)", () => {
-  const folder = dom(JAKO_WTYCZKA);
-  assert.match(przypomnienie(uruchom("wiadomosc", [czlowiek("a")], { folder })), /wczytaj/);
-  assert.strictEqual(uruchom("koniec", [czlowiek("a")], { folder }).decision, "block");
-});
-test("umiejętność w folderze obok tej wtyczki", () => {
-  const d = dom("w/pilnuj-wygladu", "w/inna/skills/ładnie-stefan");
-  assert.ok(maUmiejetnosc({ CLAUDE_CONFIG_DIR: d, CLAUDE_PLUGIN_ROOT: path.join(d, "w/pilnuj-wygladu") }));
-});
-test("działa też pod nową nazwą „ladnie-stefan”", () => {
-  assert.ok(maUmiejetnosc({ CLAUDE_CONFIG_DIR: dom("skills/synced/konto/ladnie-stefan") }));
+test("działa, choć umiejętności nie ma w żadnym folderze, a bez niej na liście każe pominąć", () => {
+  assert.match(przypomnienie(uruchom("wiadomosc", [czlowiek("a")])), /nie ma umiejętności „ładnie-stefan”, pomiń/);
+  const r = uruchom("koniec", [czlowiek("a")]);
+  assert.strictEqual(r.decision, "block");
+  assert.match(r.reason, /nie ma umiejętności „ładnie-stefan”, pomiń/);
 });
 test("nieudane wczytanie się nie liczy, udane tak", () => {
   const po = (...w) => analiza(zapis(czlowiek("a"), PROBA, ...w)).odWczytania;

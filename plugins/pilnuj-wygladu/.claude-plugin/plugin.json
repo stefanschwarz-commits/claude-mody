@@ -1,6 +1,6 @@
 {
   "name": "pilnuj-wygladu",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Pilnuje karty „ładnie-stefan” w rozmowach w chmurze: każe wczytać umiejętność i zwraca odpowiedź bez karty do poprawki.",
   "author": { "name": "Stefan Schwarz" }
 }

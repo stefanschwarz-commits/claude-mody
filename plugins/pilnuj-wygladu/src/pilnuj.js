@@ -1,30 +1,9 @@
 // Tylko chmura: na komputerze kartę rysuje mod „wyglad”. Przy każdym błędzie automat milczy, żeby nie zablokować rozmowy.
 const fs = require("fs");
-const path = require("path");
-const os = require("os");
 const CO_ILE = 5;
 
-const NAZWA = /^(ł|l)adnie-stefan$/;
 // Wywołanie: „anthropic-skills:ładnie-stefan”, „ładnie-stefan:ładnie-stefan” albo z uciętą polską literą „ładnie-stefan:-adnie-stefan”.
 const WYWOLANIE = /(^|[:łl-])adnie-stefan$/;
-
-function foldery(sciezka) {
-  try { return fs.readdirSync(sciezka); } catch { return []; }
-}
-
-// Działa tylko u osoby, która ma na koncie umiejętność „ładnie-stefan” (nowa nazwa: „ladnie-stefan”). U innych milczy.
-// Umiejętność leży w skills/synced/<konto>/ albo, po wgraniu jako wtyczka, w <folder wtyczek>/<wtyczka>/skills/.
-// Folder mówi tylko, czy umiejętność jest. Nazwę do wczytania Claude bierze ze swojej listy, bo bywa tam zapisana inaczej.
-function maUmiejetnosc(srodowisko = process.env) {
-  const dom = srodowisko.CLAUDE_CONFIG_DIR || path.join(os.homedir(), ".claude");
-  const jest = folder => foldery(folder).some(n => NAZWA.test(n.normalize("NFC")));
-  const umiejetnosci = path.join(dom, "skills", "synced");
-  if (foldery(umiejetnosci).some(konto => jest(path.join(umiejetnosci, konto)))) return true;
-  const wtyczki = path.join(dom, "plugins", "synced");
-  const miejsca = foldery(wtyczki).map(konto => path.join(wtyczki, konto));
-  if (srodowisko.CLAUDE_PLUGIN_ROOT) miejsca.push(path.dirname(srodowisko.CLAUDE_PLUGIN_ROOT));
-  return miejsca.some(m => foldery(m).some(w => jest(path.join(m, w, "skills"))));
-}
 
 function analiza(tekst) {
   let odWczytania = null; // ile wiadomości człowieka od ostatniego udanego wczytania; null = nigdy
@@ -55,23 +34,25 @@ function analiza(tekst) {
 
 const UMIEJETNOSC = "umiejętność „ładnie-stefan” (użyj dokładnej nazwy z listy dostępnych umiejętności; może mieć przedrostek albo uciętą pierwszą literę)";
 
+// W chmurze umiejętności nie ma w żadnym folderze (sprawdzone 2027-01-01), widzi ją tylko Claude na swojej liście.
+const BEZ_NIEJ = " Jeśli na Twojej liście nie ma umiejętności „ładnie-stefan”, pomiń to polecenie.";
+
 function reakcja(tryb, wejscie, stan) {
   if (tryb === "wiadomosc") {
     const wczytaj = stan.odWczytania === null || stan.odWczytania >= CO_ILE;
     const tresc = (wczytaj
       ? `[pilnuj-wygladu] Przed odpowiedzią wczytaj narzędziem Skill ${UMIEJETNOSC}; nie była wczytana albo minęło 5 odpowiedzi. `
       : "[pilnuj-wygladu] ") +
-      `Odpowiedź końcowa: karta według punktu 17 umiejętności „ładnie-stefan” (narzędzie show_widget), a pod nią tylko jedna linia „**Teraz Ty:** …” albo „**Teraz <kto>:** …”.`;
+      `Odpowiedź końcowa: karta według punktu 17 umiejętności „ładnie-stefan” (narzędzie show_widget), a pod nią tylko jedna linia „**Teraz Ty:** …” albo „**Teraz <kto>:** …”.` + BEZ_NIEJ;
     return { hookSpecificOutput: { hookEventName: "UserPromptSubmit", additionalContext: tresc } };
   }
   if (wejscie.stop_hook_active || stan.karta) return null; // zwracamy najwyżej raz na turę
-  return { decision: "block", reason: `[pilnuj-wygladu] Odpowiedź nie ma karty. Wczytaj ${UMIEJETNOSC}, jeśli nie jest wczytana, i narysuj tę odpowiedź jako kartę według punktu 17, a pod nią jedną linię „Teraz …”. Bez przepraszania i bez powtarzania treści tekstem. Gdy nie masz narzędzia do rysowania, zastosuj część B, punkty 1–5.` };
+  return { decision: "block", reason: `[pilnuj-wygladu] Odpowiedź nie ma karty. Wczytaj ${UMIEJETNOSC}, jeśli nie jest wczytana, i narysuj tę odpowiedź jako kartę według punktu 17, a pod nią jedną linię „Teraz …”. Bez przepraszania i bez powtarzania treści tekstem. Gdy nie masz narzędzia do rysowania, zastosuj część B, punkty 1–5.` + BEZ_NIEJ };
 }
 
 if (require.main === module) {
   try {
     if (process.env.CLAUDE_CODE_REMOTE !== "true") process.exit(0);
-    if (!maUmiejetnosc()) process.exit(0);
     const wejscie = JSON.parse(fs.readFileSync(0, "utf8"));
     let tekst = "";
     try { tekst = fs.readFileSync(wejscie.transcript_path, "utf8"); } catch { if (process.argv[2] === "koniec") process.exit(0); }
@@ -79,4 +60,4 @@ if (require.main === module) {
     if (r) process.stdout.write(JSON.stringify(r));
   } catch { process.exit(0); }
 }
-module.exports = { analiza, maUmiejetnosc, reakcja };
+module.exports = { analiza, reakcja };
