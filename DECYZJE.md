@@ -879,3 +879,8 @@ Zgoda dotyczy konta Personal: GitHub i instalacja lokalna. Biblioteki ELMI i ATE
 - Tabela obok opcji pytania nie usuwa już opcji ani przycisków; krótka odpowiedź bez ▶ nie traci dalszych linii.
 Testy: 124 przechodzą na silnikach 2.1.337 i 2.1.358, w tym nowy `wznowienie.test.ts`.
 Nie naprawione: „Następny ruch” podaje numer z tekstu (1A), gdy ramka pokazuje kolejny (2A); tekst nad pytaniem dłuższy niż 40 linii chowa się pod „Pokaż więcej”.
+
+## 2027-01-01 – układ odpowiedzi: pytania i zadania zrozumiałe bez znajomości wątku (Stefan: „4A”)
+Powód: reklamacja Stefana na niezrozumiałe pytanie. Zgoda sprawdzona w zapisie rozmowy „Uwagi do zasad” (local_83cdafd5) i w dzienniku decyzji „Instrukcje Claude”; zdanie widział w pełnym brzmieniu.
+Dopisane słowo w słowo w `skills/uklad-odpowiedzi/SKILL.md`: część A, akapit „Pytania:”, i część B, punkt 5: „Pytania i zadania pisz dla kogoś, kto nie śledził wątku: najpierw co się stało (kto, co), potem co się dla Stefana zmieni, na przykładzie; bez słów z zasad i narzędzi.”
+Reguła `wyglad-uklad-odpowiedzi.md` przepisana skryptem `do-reguly.py`. Ściągawkę i automat robi sesja „Haki nazw sesji”. Kopie na claude.ai i skill zespołowy `ładnie` bez zmian; wgranie po osobnym „tak” Stefana.
