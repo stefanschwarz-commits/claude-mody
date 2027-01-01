@@ -12,6 +12,7 @@
 | dzwiek | 0.1.0 | Sygnały końca pracy i prośby o zgodę | Osobisty, opcjonalny dla zespołu |
 | komputer | 0.2.0 | Pusta rejestracja. Znacznik 💻 dodaje osobny lokalny skrypt `znaczek-komputer.js` | Osobisty |
 | straznik | 0.1.0 | Ochrona dostosowana do lokalnego środowiska | Osobisty |
+| pilnuj-wygladu | 0.1.3 | W chmurze (czat, Cowork) przypomina układ „ładnie-stefan” i cofa odpowiedź bez karty | Osobisty, wgrywany ręcznie na claude.ai |
 
 **Jeden wariant instrukcji na użytkownika.** [ładnie-stefan](skills/uklad-odpowiedzi/SKILL.md) jest osobisty na Personal, ELMI i ATERIMA SERVICES. [ładnie](skills/uklad-odpowiedzi-zespol/SKILL.md) jest dla pracowników obu organizacji. Przy aktywnej wersji osobistej wyłącz zespołową u siebie. Numery wersji skilli są lokalne dla konta. Porównuj treść.
 

@@ -889,3 +889,9 @@ Reguła `wyglad-uklad-odpowiedzi.md` przepisana skryptem `do-reguly.py`. Ściąg
 Słowa Stefana sprawdzone w zapisie sesji „Mody i skille” (local_eac94330); treść poprawki („inny kanał”) pokazała mu ta sama sesja 2026-12-30.
 Część B pkt 17: „zmiana na „w moim imieniu”, inny kanał, niejasny odbiorca” – wyrównanie z `zakaz-zgody-bez-tresci.md` pkt 4. Reguła przepisana skryptem `do-reguly.py`.
 Zgoda obejmuje osobisty skill na Personal, ELMI i ATERIMA. Nie obejmuje „Publish to org”, bibliotek organizacji, skilla zespołowego `ładnie` ani `wyglad` 0.56.1 tam. Wynik wgrania na każdym koncie: STAN.md.
+
+## 2027-01-01 – wtyczka „pilnuj-wygladu” 0.1.3 w repozytorium (CZ-845)
+Powód: Stefan 2026-12-28: „sesje nie ładują domyślnie umiejętności prawidłowo”. Wybrał „4A” (automat przypomina przy każdej wiadomości i cofa odpowiedź bez karty) i „5B” (także ELMI i konto prywatne) w wątku Centrum Projektów ATERIMA; zapis z karty, oryginału rozmowy nie sprawdzono. Kod 0.1.2 pobrany z kopii konta ATERIMA na komputerze i przeczytany w całości: czyta nazwy folderów i zapis rozmowy, nic nie wysyła.
+Czy nadal potrzebna: tak. Nowa rozmowa na koncie prywatnym (28.12) wczytała umiejętność bez automatu, ale reklamacja dotyczyła długiego wątku: jedno wczytanie na 26 odpowiedzi. Nowa treść skilla tego nie zmienia, a automat układu z 30.12 działa tylko w Claude Code na komputerze.
+Poprawka 0.1.3: 0.1.2 szukała umiejętności tylko w `skills/synced`. W kopii konta ATERIMA na komputerze „ładnie-stefan” leży teraz wyłącznie w `plugins/synced/…/skills`, a przy takim układzie 0.1.2 milczy (sprawdzone uruchomieniem). 0.1.3 szuka w obu miejscach i rozpoznaje nazwę z uciętą polską literą. Układu folderów w samej chmurze nie widziano.
+Poza `marketplace.json`, bo na komputerze jest zbędna. Testy: 10 w `plugins/pilnuj-wygladu/test`.

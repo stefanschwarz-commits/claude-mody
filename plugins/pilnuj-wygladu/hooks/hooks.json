@@ -1,0 +1,10 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      { "hooks": [ { "type": "command", "timeout": 15, "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/pilnuj.js\" wiadomosc || exit 0" } ] }
+    ],
+    "Stop": [
+      { "hooks": [ { "type": "command", "timeout": 15, "command": "node \"${CLAUDE_PLUGIN_ROOT}/src/pilnuj.js\" koniec || exit 0" } ] }
+    ]
+  }
+}
