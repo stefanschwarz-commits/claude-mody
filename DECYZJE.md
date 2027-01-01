@@ -884,3 +884,8 @@ Nie naprawione: „Następny ruch” podaje numer z tekstu (1A), gdy ramka pokaz
 Powód: reklamacja Stefana na niezrozumiałe pytanie. Zgoda sprawdzona w zapisie rozmowy „Uwagi do zasad” (local_83cdafd5) i w dzienniku decyzji „Instrukcje Claude”; zdanie widział w pełnym brzmieniu.
 Dopisane słowo w słowo w `skills/uklad-odpowiedzi/SKILL.md`: część A, akapit „Pytania:”, i część B, punkt 5: „Pytania i zadania pisz dla kogoś, kto nie śledził wątku: najpierw co się stało (kto, co), potem co się dla Stefana zmieni, na przykładzie; bez słów z zasad i narzędzi.”
 Reguła `wyglad-uklad-odpowiedzi.md` przepisana skryptem `do-reguly.py`. Ściągawkę i automat robi sesja „Haki nazw sesji”. Kopie na claude.ai i skill zespołowy `ładnie` bez zmian; wgranie po osobnym „tak” Stefana.
+
+## 2027-01-01 – ładnie-stefan: „inny kanał” i wgranie obu poprawek na claude.ai (Stefan: „Wgraj obie poprawki na claude.ai”)
+Słowa Stefana sprawdzone w zapisie sesji „Mody i skille” (local_eac94330); treść poprawki („inny kanał”) pokazała mu ta sama sesja 2026-12-30.
+Część B pkt 17: „zmiana na „w moim imieniu”, inny kanał, niejasny odbiorca” – wyrównanie z `zakaz-zgody-bez-tresci.md` pkt 4. Reguła przepisana skryptem `do-reguly.py`.
+Zgoda obejmuje osobisty skill na Personal, ELMI i ATERIMA. Nie obejmuje „Publish to org”, bibliotek organizacji, skilla zespołowego `ładnie` ani `wyglad` 0.56.1 tam. Wynik wgrania na każdym koncie: STAN.md.

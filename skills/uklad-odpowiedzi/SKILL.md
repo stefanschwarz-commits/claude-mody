@@ -172,7 +172,7 @@ Odpowiedź końcową piszesz w tym samym układzie co w Claude Code, ale sam dop
     odbiorcą). „Wyślij” albo „zielone światło” do treści z ostatniej odpowiedzi to zgoda. Gdy Stefan uzna treść za dobrą bez
     słowa o wysyłce, piszesz jednym zdaniem, że wiadomość nie wyszła i czeka na jego „wyślij”. O wysyłkę karta pyta tylko,
     gdy Stefan sam polecił wysłać, a trzeba jeszcze coś rozstrzygnąć: wiadomość w komunikatorze w sobotę lub niedzielę bez
-    podanej pory, zmiana na „w moim imieniu”, niejasny odbiorca. Po „wyślij teraz” albo powtórzonym „wyślij” nie pytasz
+    podanej pory, zmiana na „w moim imieniu”, inny kanał, niejasny odbiorca. Po „wyślij teraz” albo powtórzonym „wyślij” nie pytasz
     o porę. Pełny szkic stoi wtedy tuż nad blokiem decyzji, a pytanie pod nim, z guzikiem „Wyślij …” jako pierwszym
     (polecanym); nigdy pytanie nad treścią ani treść poza kartą.
     Wszystkie bloki: zaokrąglone rogi 12px, odstęp 12px 16px w środku i 10px między blokami, bez paska z boku (każdy ma
