@@ -2,7 +2,7 @@
 
 ## Dla pracownika
 
-W obu organizacjach `wyglad` 0.56.0, `projekt` 0.6.1, `kolory-firmy` 0.2.8 i skill `ładnie` są dodawane domyślnie. Każdy może je wyłączyć. `dzwiek` jest opcjonalny. Instalacja lokalna jest opisana w [README](README.md).
+W obu organizacjach `wyglad` 0.56.1, `projekt` 0.6.1, `kolory-firmy` 0.2.8 i skill `ładnie` są dodawane domyślnie. Każdy może je wyłączyć. `dzwiek` jest opcjonalny. Instalacja lokalna jest opisana w [README](README.md).
 
 W Claude Code sprawdź `/wyglad stan` i pasek projektu. Kolor organizacji na pasku to niebieski dla ELMI i czerwony dla ATERIMA. W ATERIMA wybierz markę odpowiednią dla sprawy, np. `/marka grupa`, `/marka work` albo `/marka med`. ELMI nie wymaga wyboru marki. Pasek powinien pokazać markę tylko raz.
 

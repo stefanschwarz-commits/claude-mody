@@ -4,9 +4,9 @@
 
 ## Co wybrać
 
-| Mod | Wersja z 26.12.2026 | Zastosowanie | Dystrybucja |
+| Mod | Wersja z 1.01.2027 | Zastosowanie | Dystrybucja |
 | --- | --- | --- | --- |
-| wyglad | 0.56.0 | Kolorowe ramki, nagłówki, linki, zadania i przyciski odpowiedzi | Osobisty i zespołowy |
+| wyglad | 0.56.1 | Kolorowe ramki, nagłówki, linki, zadania i przyciski odpowiedzi | Osobisty i zespołowy |
 | projekt | 0.6.1 | Pasek projektu, sesji i aktywności, sprawy z `STAN.md` | Osobisty i zespołowy |
 | kolory-firmy | 0.2.8 | Kolorystyka organizacji i wybór marki | Tylko ELMI i ATERIMA SERVICES |
 | dzwiek | 0.1.0 | Sygnały końca pracy i prośby o zgodę | Osobisty, opcjonalny dla zespołu |
