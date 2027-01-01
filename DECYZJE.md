@@ -895,3 +895,6 @@ Powód: Stefan 2026-12-28: „sesje nie ładują domyślnie umiejętności prawi
 Czy nadal potrzebna: tak. Nowa rozmowa na koncie prywatnym (28.12) wczytała umiejętność bez automatu, ale reklamacja dotyczyła długiego wątku: jedno wczytanie na 26 odpowiedzi. Nowa treść skilla tego nie zmienia, a automat układu z 30.12 działa tylko w Claude Code na komputerze.
 Poprawka 0.1.3: 0.1.2 szukała umiejętności tylko w `skills/synced`. W kopii konta ATERIMA na komputerze „ładnie-stefan” leży teraz wyłącznie w `plugins/synced/…/skills`, a przy takim układzie 0.1.2 milczy (sprawdzone uruchomieniem). 0.1.3 szuka w obu miejscach i rozpoznaje nazwę z uciętą polską literą. Układu folderów w samej chmurze nie widziano.
 Poza `marketplace.json`, bo na komputerze jest zbędna. Testy: 10 w `plugins/pilnuj-wygladu/test`.
+
+## 2027-01-01 – „pilnuj-wygladu” 0.1.4 zastępuje 0.1.3 (CZ-845)
+0.1.3 podawała Claude nazwę umiejętności wyprowadzoną z folderu, a na liście umiejętności bywa ona inna (w sesji Claude Code: „ładnie-stefan:-adnie-stefan”). 0.1.4 każe użyć dokładnej nazwy z listy, a wczytanie liczy dopiero, gdy się udało; dotąd nieudana próba wyciszała pełne przypomnienie na pięć wiadomości. 0.1.3 nie była wgrana na żadne konto. Testy: 11.
