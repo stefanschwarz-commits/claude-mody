@@ -898,3 +898,9 @@ Poza `marketplace.json`, bo na komputerze jest zbędna. Testy: 10 w `plugins/pil
 
 ## 2027-01-01 – „pilnuj-wygladu” 0.1.4 zastępuje 0.1.3 (CZ-845)
 0.1.3 podawała Claude nazwę umiejętności wyprowadzoną z folderu, a na liście umiejętności bywa ona inna (w sesji Claude Code: „ładnie-stefan:-adnie-stefan”). 0.1.4 każe użyć dokładnej nazwy z listy, a wczytanie liczy dopiero, gdy się udało; dotąd nieudana próba wyciszała pełne przypomnienie na pięć wiadomości. 0.1.3 nie była wgrana na żadne konto. Testy: 11.
+
+## 2027-01-01 – wyglad 0.56.1 w bibliotekach ELMI i ATERIMA SERVICES (Stefan: „1A”)
+Pytanie: „Wgrać naprawę ramek także na konta ELMI i ATERIMA, również dla ich zespołów?”, opcja A: „Tak, wgraj na oba konta”. Zgoda obejmuje tylko `wyglad` 0.56.1.
+Paczka zespołowa: `C:\Projekty\_skille\do-wgrania\wyglad-0.56.1-2027-01-01\wyglad-0.56.1.zip` (13 plików, SHA-256 504f8ca1…5a0d33). Zbudowana z wydanej paczki 0.56.0 i zmian 2bdb191..320a84a: bez testów, komentarzy, autora i przypisania konta prywatnego; poza tym kod równy repozytorium (porównane). 124 testy przechodzą na kodzie paczki.
+Identyfikatory do zachowania: ATERIMA plugin_01VbXajYom1crZgZRXzPZ71o, ELMI plugin_01YVAMDA8u4Pi3VDSosu7h92. Kopie poprzednich wersji: `kopie-przed` obok paczki; dla ELMI kopia 0.56.0 to ta sama paczka co ATERIMA, bo komputer pobrał tam tylko 0.55.1.
+Klika Stefan (przeglądarka wbudowana na claude.ai tylko czyta). Wynik na każdym koncie: STAN.md.
